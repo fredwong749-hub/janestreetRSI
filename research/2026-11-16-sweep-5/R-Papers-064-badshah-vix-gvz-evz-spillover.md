@@ -1,0 +1,6 @@
+note_id: R-Papers-064
+claim: Contemporaneous spill-over among the implied-volatility indices of equity (VIX), gold (GVZ) and the euro-dollar rate (EVZ) is strongly UNIDIRECTIONAL from VIX to GVZ and EVZ, identified through heteroskedasticity (Rigobon 2003). GVZ and EVZ spill over to each other bidirectionally. GVZ does not move VIX.
+source: Badshah, I. U., Frijns, B. and Tourani-Rad, A., "Contemporaneous Spill-Over Among Equity, Gold, and Exchange Rate Implied Volatility Indices", Journal of Futures Markets 33(6), 2013, 555-572 (DOI 10.1002/fut.21600), abstract via https://econpapers.repec.org/RePEc:wly:jfutmk:v:33:y:2013:i:6:p:555-572 and https://research.ou.nl/en/publications/contemporaneous-spill-over-among-equity-gold-and-exchange-rate-im/ . Retrieved 2026-11-16. The sample period and coefficients were not read (full text paywalled).
+grade: PRIMARY (peer-reviewed; abstract only).
+relevance: beat (b): GVZ (and by analogy OVX, VXEEM, VXTLT, now in `index_daily`) as an F3 carry gate or F1 feature for VIX/VX.
+usable_as: 证伪证据 for a "cross-asset IV leads VIX" mechanism: the identified direction is VIX → GVZ, not the reverse. No mechanism field may cite this paper for a GVZ → VX lead. Background for an F4 feature (a GVZ − VIX spread is a valid feature, but not a sourced state).

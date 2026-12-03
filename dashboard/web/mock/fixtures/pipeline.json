@@ -1,0 +1,272 @@
+{
+ "stages": [
+  {
+   "id": "verify_raw",
+   "name": "Verify raw",
+   "module": "src.etl.ingest",
+   "function": "verify_raw",
+   "description": "Check SHA256SUMS and CUTOFF.json before any read",
+   "inputs": [
+    "data/raw"
+   ],
+   "outputs": [
+    "verified raw"
+   ]
+  },
+  {
+   "id": "readers",
+   "name": "Readers",
+   "module": "src.etl.ingest",
+   "function": "read_source",
+   "description": "Per-source reader (SourceSpec registry) → frames with the nine contract columns",
+   "inputs": [
+    "verified raw"
+   ],
+   "outputs": [
+    "frames"
+   ]
+  },
+  {
+   "id": "split_quarantine",
+   "name": "Split quarantine",
+   "module": "src.etl.ingest",
+   "function": "split_quarantine",
+   "description": "Apply quarantine rules; salvageable rows keep a nulled OHLC",
+   "inputs": [
+    "frames"
+   ],
+   "outputs": [
+    "clean",
+    "quarantined"
+   ]
+  },
+  {
+   "id": "stamp_session_phase",
+   "name": "Stamp session phase",
+   "module": "src.etl.ingest",
+   "function": "stamp_session_phase",
+   "description": "Exchange-calendar session phase (RTH/ETH/closed) on bar rows",
+   "inputs": [
+    "clean"
+   ],
+   "outputs": [
+    "stamped"
+   ]
+  },
+  {
+   "id": "write_partitions",
+   "name": "Write partitions",
+   "module": "src.etl.ingest",
+   "function": "write_partitions",
+   "description": "Parquet by instrument / series, UTC timestamps",
+   "inputs": [
+    "stamped"
+   ],
+   "outputs": [
+    "data/canonical"
+   ]
+  },
+  {
+   "id": "write_quarantine",
+   "name": "Write quarantine",
+   "module": "src.etl.ingest",
+   "function": "write_quarantine",
+   "description": "data/quarantine/quarantine.parquet",
+   "inputs": [
+    "quarantined"
+   ],
+   "outputs": [
+    "quarantine.parquet"
+   ]
+  },
+  {
+   "id": "build_manifest",
+   "name": "Build manifest",
+   "module": "src.etl.ingest",
+   "function": "build_manifest",
+   "description": "Snapshot manifest: files, hashes, row counts, delays, recon",
+   "inputs": [
+    "data/canonical",
+    "quarantine.parquet"
+   ],
+   "outputs": [
+    "snapshot manifest"
+   ]
+  },
+  {
+   "id": "lockbox_guard",
+   "name": "Lockbox guard",
+   "module": "src.etl.ingest",
+   "function": "lockbox_guard",
+   "description": "Refuse any row after the cutoff",
+   "inputs": [
+    "snapshot manifest"
+   ],
+   "outputs": [
+    "snapshot"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "verify_raw",
+   "to": "readers"
+  },
+  {
+   "from": "readers",
+   "to": "split_quarantine"
+  },
+  {
+   "from": "split_quarantine",
+   "to": "stamp_session_phase"
+  },
+  {
+   "from": "stamp_session_phase",
+   "to": "write_partitions"
+  },
+  {
+   "from": "write_quarantine",
+   "to": "build_manifest"
+  },
+  {
+   "from": "build_manifest",
+   "to": "lockbox_guard"
+  },
+  {
+   "from": "split_quarantine",
+   "to": "write_quarantine"
+  },
+  {
+   "from": "write_quarantine",
+   "to": "build_manifest"
+  }
+ ],
+ "sources": [
+  {
+   "name": "cboe_vx_1m",
+   "reader": "read_vendor_csv",
+   "table": "bars_1m",
+   "rows": 137333333
+  },
+  {
+   "name": "es_1m_vendor",
+   "reader": "read_vendor_csv",
+   "table": "bars_1m",
+   "rows": 137333333
+  },
+  {
+   "name": "spx_1m",
+   "reader": "read_vendor_csv",
+   "table": "bars_1m",
+   "rows": 137333333
+  },
+  {
+   "name": "cboe_vx_daily",
+   "reader": "read_public_csv",
+   "table": "futures_daily",
+   "rows": 920000
+  },
+  {
+   "name": "cme_es_daily",
+   "reader": "read_vendor_csv",
+   "table": "futures_daily",
+   "rows": 920000
+  },
+  {
+   "name": "cboe_vx_stats",
+   "reader": "read_public_csv",
+   "table": "futures_stats",
+   "rows": 620000
+  },
+  {
+   "name": "cboe_index_daily",
+   "reader": "read_public_csv",
+   "table": "index_daily",
+   "rows": 30500
+  },
+  {
+   "name": "fred_vix",
+   "reader": "read_fred_api_dump",
+   "table": "index_daily",
+   "rows": 30500
+  },
+  {
+   "name": "fed_calendar",
+   "reader": "read_curated_yaml",
+   "table": "macro_events",
+   "rows": 2100
+  },
+  {
+   "name": "bls_calendar",
+   "reader": "read_curated_yaml",
+   "table": "macro_events",
+   "rows": 2100
+  },
+  {
+   "name": "mps_dataset",
+   "reader": "read_academic_csv",
+   "table": "macro_surprises",
+   "rows": 48000
+  },
+  {
+   "name": "nfp_surprises",
+   "reader": "read_academic_csv",
+   "table": "macro_surprises",
+   "rows": 48000
+  },
+  {
+   "name": "cboe_spx_eod",
+   "reader": "read_vendor_zip",
+   "table": "options_eod",
+   "rows": 105500000
+  },
+  {
+   "name": "cboe_vixo_eod",
+   "reader": "read_vendor_zip",
+   "table": "options_eod",
+   "rows": 105500000
+  },
+  {
+   "name": "spxw_1m_quotes",
+   "reader": "read_vendor_parquet",
+   "table": "options_quotes_1m",
+   "rows": 155000000
+  },
+  {
+   "name": "spxw_marks",
+   "reader": "read_vendor_parquet",
+   "table": "options_quotes_marks",
+   "rows": 22000000
+  },
+  {
+   "name": "cftc_tff",
+   "reader": "read_public_csv",
+   "table": "positioning_weekly",
+   "rows": 9400
+  },
+  {
+   "name": "fred_rates",
+   "reader": "read_fred_api_dump",
+   "table": "rates_daily",
+   "rows": 52000
+  },
+  {
+   "name": "es_1m_secondary",
+   "reader": "read_vendor_csv",
+   "table": "secondary_bars",
+   "rows": 4450000
+  },
+  {
+   "name": "vx_daily_secondary",
+   "reader": "read_public_csv",
+   "table": "secondary_bars",
+   "rows": 4450000
+  },
+  {
+   "name": "odx_events",
+   "reader": "read_curated_yaml",
+   "table": "macro_events",
+   "rows": 2100
+  }
+ ]
+}

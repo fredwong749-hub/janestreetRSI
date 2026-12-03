@@ -1,0 +1,45 @@
+{
+  "id": "v010",
+  "parent": "v006",
+  "title": "v006 with its log-combine weights (lc_a, lc_har, lc_iv, lc_smear) fitted point in time: expanding-window OLS refit weekly through ctx.fit_cache instead of v002's explore fit",
+  "hypothesis": "v006 maps its two readings, the HAR-RS log forecast and the option market's next-session implied variance IV2, to h_rth through a log-linear encompassing regression (Christensen & Prabhala 1998; Fleming 1998) whose four constants were fitted once by v002 on the whole explore zone, i.e. on sessions spread over the entire research period, including sessions after every forecast origin they are applied to. Two things follow. (1) Every explore number of v006 and of its children is partly in-sample, and the weights carry information no forecaster at the cutoff had: the average variance risk premium and the relative reliability of IV2 and HAR over the whole period. (2) The weights cannot adapt: the share of IV2 in the forecast and the level correction are the same at the start of the period, when option-implied variance was read off a thinner chain, and at the end. The re-expression replaces the four constants by the same regression fitted point in time: at each ISO week's first session, OLS of ln rv_rth(s+1) on [1, har_log_s, ln iv2_cc_s] over every earlier origin s (har_log_s = v006's HAR-RS forecast as v006 made it at s; iv2_cc_s = v006's implied_var read of s's chain), expanding window, with Duan's smearing of the residuals as the level term (Duan 1983). The mechanism of the forecast (multiplicative blend of HAR-RS and IV2) is unchanged; only who knows the weights changes. Expected: late in the period the point-in-time weights approach the explore weights (the regression is the same and the window spans most of the same sessions), so h_rth moves by a few percent with no systematic direction; early in the period the window is short and the weights differ more (more weight on HAR-RS, less on IV2); before 250 IV pairs exist (the option history in the store starts shortly before the research period) the forecast falls back to v006's own no-IV2 branch (HAR-RS alone). This version is not expected to beat v006; it is the H1.1 rule 2 re-expression that makes the next rounds' explore numbers out of sample. A decide loss of v010 vs v006 measures how much of v006's edge was the explore fit.",
+  "changes": [
+    {
+      "what": "combine: the four weights of the log combine ln h = lc_a + lc_har * har_log + lc_iv * ln iv2_cc + lc_smear come from a new point-in-time fit (fit_combine, ctx.fit_cache key combine:<week start>, refit W) instead of params.json; fit_combine rebuilds, from data dated before the week's anchor, v006's har_log for every past origin (har_rs_history: the HAR-RS fit as of each origin's own week) and v006's iv2_cc for every past session (iv2_history: implied_var's id window, chain de-duplication, candidate order and Black inversion, read one expiry month at a time), and runs the OLS of ln rv(s+1) on [1, har_log_s, ln iv2_cc_s] over every origin whose target is at or before the week's first session (v001's pair rule), lc_smear = Duan's ln mean exp(residual); fewer than MIN_HAR_PAIRS valid pairs -> no weights and v006's no-IV2 branch; params.json carries no numbers; combine also reports the fitted weights, n_combine, first_pair and fallback",
+      "problem": "v006's combine weights were fitted by v002 on the explore zone (sessions across the whole research period), so the forecast at an origin uses a regression estimated partly on sessions after that origin, and every explore result of v006 and its children is partly in-sample",
+      "expected_effect": "every sample with a valid IV2 changes h_rth by exp of the difference between the point-in-time and the explore combine, with no common sign; in the first years the window is short and the PIT weights lean more on HAR-RS than the explore fit does (a local check on one explore origin about two years into the period: lc_har 0.71, lc_iv 0.30 vs 0.36 / 0.65; h_rth 20 % lower), late in the period the window covers most of the same sessions and the weights come close (lc_har about 0.46, lc_iv about 0.55), so h_rth moves by a few percent; the weights drift slowly from week to week; origins before 250 valid IV pairs (about the first half-year of the research period) take h_rth = v006's predict.h_rth (HAR-RS alone); h_gap unchanged",
+      "how_to_check": "combine.lc_a / lc_har / lc_iv / lc_smear are present in the stage output and differ from v006's params.json values (-0.347, 0.362, 0.646, 0.185) by a little, and between samples of different weeks; combine.n_combine grows with the sample date; combine.fallback is true and combine.used_iv false on the earliest smoke date; fit_har, predict and implied_var outputs identical to v006's"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "event",
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.9,
+    "direction": "no common sign: h_rth moves by the difference between point-in-time and explore weights, by up to tens of percent early in the period, a few percent late; at the earliest origins h_rth = HAR-RS alone (v006's no-IV2 branch)"
+  },
+  "smoke_dates": [
+    "2013-07-08",
+    "2010-06-15",
+    "2016-03-01",
+    "2022-11-08",
+    "2023-03-10",
+    "2020-03-30",
+    "2015-10-29",
+    "2012-07-16"
+  ],
+  "created": "2026-11-18",
+  "author": "RSI-ROUND-009 (task_ac802ce9303a)",
+  "rules_revision": "H1.1",
+  "target": "h_rth",
+  "revision": "H1.1",
+  "constants": {
+    "inherited": 0,
+    "new": 0,
+    "pit": 10
+  },
+  "constants_detail": "inherited 0: v006's four explore-fitted lc_* are gone (params.json holds no number); new 0: the only threshold used, MIN_HAR_PAIRS, is v006's harness benchmark rule constant reused as the minimum pair count of the combine fit, and every other literal is an exchange, label, IV2 or structural constant copied verbatim; pit 10 = v006's 6 (HAR-RS: 5 OLS coefficients + Duan smearing) + the 4 combine weights (lc_a, lc_har, lc_iv OLS coefficients + lc_smear Duan smearing), all expanding window, weekly refit through ctx.fit_cache",
+  "stochastic": false
+}

@@ -1,0 +1,10 @@
+# STUB cost parameters for the engine (kind: stub). The real, versioned model is configs/costs.yaml (INFRA-B-000002).
+kind: stub
+version: stub-0
+instrument: ES
+tick: 0.25
+point_value: 50.0
+participation_cap: 0.10
+half_spread_ticks: {rth: 0.5, eth: 1.0, default: 1.0}
+sigma_daily: 0.01
+fee_per_contract: 2.0

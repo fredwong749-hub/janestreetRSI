@@ -1,0 +1,18 @@
+# Mixed-table toy run config (INFRA-B-000006; engine docs: docs/infra/engine.md 'Multi-table books').
+# One book: ES.c.0 1-minute bars (bars_1m, 60 s, run-level defaults) + VX.c.0 daily rows (futures_daily, 86400 s,
+# the Databento pub105 feed: the table carries two publisher feeds per date, a streamed instrument needs one).
+instruments:
+  - ES.c.0
+  - {name: VX.c.0, table: futures_daily, bar_seconds: 86400, source: databento.xcbf.vx_ohlcv_1d.pub105}
+start: 2024-01-02
+end: 2024-12-31
+table: bars_1m
+bar_seconds: 60
+costs: {path: configs/costs.yaml, version: costs-1.4.0}
+frictionless: false
+fill: {model: next_open, impact: sqrt_Y1, on_cap: reject, latency_bars: 1, max_wait_bars: 60}
+risk: {max_abs_position: 1, max_order_qty: 1}
+initial_cash: 1000000
+strategy_phases: [rth]
+tradable_phases: [rth]
+adv: {days: 20, fallback: 1000000}

@@ -1,0 +1,6 @@
+note_id: R-Papers-033
+claim: The HAR-RV model — daily realised volatility regressed on its own daily, weekly (5-day) and monthly (22-day) averages, motivated as an additive cascade of components from heterogeneous-horizon traders — is not formally long-memory yet reproduces long memory, fat tails and self-similarity in simulation and forecasts well out of sample.
+source: Corsi, F., "A Simple Approximate Long-Memory Model of Realized Volatility", Journal of Financial Econometrics 7(2), 2009, 174-196, DOI 10.1093/jjfinec/nbp001. Abstract via https://ideas.repec.org/a/oup/jfinec/v7y2009i2p174-196.html ; bibliographic record via https://api.crossref.org/works/10.1093/jjfinec/nbp001 . Full text paywalled: equations taken from the abstract's model description and the project's own implementation (docs/knowledge/F1/hypothesis_F1-000002.md), not from typeset pages. Retrieved 2026-11-15.
+grade: PRIMARY (abstract). The F1 debates already cite Corsi 2009 inline; this is its first §4.1 note.
+relevance: F1 (F1-000001 forecast component VALIDATED; F1-000002 `har4_log_fc_1d` registration); VOL-ML-001 benchmark.
+usable_as: mechanism evidence for the HAR lag structure as the benchmark every vol forecast must beat (QLIKE, DM); NOT evidence of any trading mapping (killed/F1-000001.md).

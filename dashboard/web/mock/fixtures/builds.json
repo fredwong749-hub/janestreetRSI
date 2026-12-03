@@ -1,0 +1,128 @@
+[
+ {
+  "ts": "2026-11-01T09:10:00.000Z",
+  "snapshot_id": "snap-c02c0b965e02",
+  "trigger": "new source",
+  "wall_s": 2877.8,
+  "peak_rss_gb": 7,
+  "source": "ledger",
+  "ref": "ledger seq 60"
+ },
+ {
+  "ts": "2026-11-02T10:10:00.000Z",
+  "snapshot_id": "snap-7dc96f776c84",
+  "trigger": "new source",
+  "wall_s": 1446.2,
+  "peak_rss_gb": 14.3,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-02_INFRA-A_A_dev.log"
+ },
+ {
+  "ts": "2026-11-03T11:10:00.000Z",
+  "snapshot_id": "snap-4814d92093ac",
+  "trigger": "INFRA-A rebuild",
+  "wall_s": 3689.2,
+  "peak_rss_gb": 16.2,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-03_INFRA-A_A_dev.log"
+ },
+ {
+  "ts": "2026-11-04T12:10:00.000Z",
+  "snapshot_id": "snap-76a8277347f5",
+  "trigger": "INFRA-A rebuild",
+  "wall_s": 3332.5,
+  "peak_rss_gb": 18.2,
+  "source": "ledger",
+  "ref": "ledger seq 81"
+ },
+ {
+  "ts": "2026-11-05T13:10:00.000Z",
+  "snapshot_id": "snap-486bacc5c2d8",
+  "trigger": "judge A11 reproduce",
+  "wall_s": 2334.5,
+  "peak_rss_gb": 7.9,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-05_INFRA-A_A_dev.log"
+ },
+ {
+  "ts": "2026-11-06T09:10:00.000Z",
+  "snapshot_id": "snap-3c5661974942",
+  "trigger": "quarantine rule change",
+  "wall_s": 3412.5,
+  "peak_rss_gb": 8.7,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-06_INFRA-A_A_dev.log"
+ },
+ {
+  "ts": "2026-11-07T10:10:00.000Z",
+  "snapshot_id": "snap-2f5da6e9921b",
+  "trigger": "INFRA-A rebuild",
+  "wall_s": 2916.2,
+  "peak_rss_gb": 12.1,
+  "source": "ledger",
+  "ref": "ledger seq 102"
+ },
+ {
+  "ts": "2026-11-08T11:10:00.000Z",
+  "snapshot_id": "snap-e1b0acf86b96",
+  "trigger": "judge A11 reproduce",
+  "wall_s": 3523.6,
+  "peak_rss_gb": 12.2,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-08_INFRA-A_A_dev.log"
+ },
+ {
+  "ts": "2026-11-09T12:10:00.000Z",
+  "snapshot_id": "snap-92ee93de02ea",
+  "trigger": "INFRA-A rebuild",
+  "wall_s": 2706.7,
+  "peak_rss_gb": 9.3,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-09_INFRA-A_A_dev.log"
+ },
+ {
+  "ts": "2026-11-10T13:10:00.000Z",
+  "snapshot_id": "snap-cb440fe2f7ec",
+  "trigger": "quarantine rule change",
+  "wall_s": 1524,
+  "peak_rss_gb": 15,
+  "source": "ledger",
+  "ref": "ledger seq 123"
+ },
+ {
+  "ts": "2026-11-11T09:10:00.000Z",
+  "snapshot_id": "snap-087f4c7109d7",
+  "trigger": "new source",
+  "wall_s": 3918.7,
+  "peak_rss_gb": 12.8,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-11_INFRA-A_A_dev.log"
+ },
+ {
+  "ts": "2026-11-12T10:10:00.000Z",
+  "snapshot_id": "snap-1f0a92c4b7d1",
+  "trigger": "new source",
+  "wall_s": 1535.9,
+  "peak_rss_gb": 12.2,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-12_INFRA-A_A_dev.log"
+ },
+ {
+  "ts": "2026-11-13T11:10:00.000Z",
+  "snapshot_id": "snap-8651b2bcef17",
+  "trigger": "new source",
+  "wall_s": 1555.4,
+  "peak_rss_gb": 15.5,
+  "source": "ledger",
+  "ref": "ledger seq 144"
+ },
+ {
+  "ts": "2026-11-14T12:10:00.000Z",
+  "snapshot_id": "snap-20163b17e003",
+  "trigger": "INFRA-A rebuild",
+  "wall_s": 1902.9,
+  "peak_rss_gb": 7,
+  "source": "gate-log",
+  "ref": "docs/audits/gates/2026-11-14_INFRA-A_A_dev.log"
+ }
+]

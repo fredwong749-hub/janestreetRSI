@@ -1,0 +1,489 @@
+{
+ "ts": "2026-11-22T07:34:21+00:00",
+ "judge_root": "/home/fredw/quant/harness-eval",
+ "workspace": "/home/fredw/orca/workspaces/quant-vol-rsi/prawn",
+ "argv": [
+  "/home/fredw/quant/harness-eval/eval/run.py",
+  "--component",
+  "D",
+  "--workspace",
+  "/home/fredw/orca/workspaces/quant-vol-rsi/prawn",
+  "--json",
+  "/tmp/harness-gates/f2-000012_D_frozen.json"
+ ],
+ "filtered": [],
+ "evaluator": "VERIFIED",
+ "ledger": {
+  "path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "canonical": true,
+  "canonical_path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "ok": true,
+  "n_records": 240,
+  "head_seq": 239,
+  "head_hash": "9f907bf1a65e4de318ce0a2ee3834fb62139181c11dbffa120878ed86ebc4e37",
+  "error": "",
+  "line_no": 0,
+  "head_check": "head ok (mirror seq 239, current seq 239)",
+  "n_total": 2,
+  "n_by_family": {
+   "F2_event": 1,
+   "RSI-R": 1
+  },
+  "append_only": true,
+  "append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+ },
+ "components": {
+  "D": {
+   "title": "Vol Strategy Research",
+   "version": "2.2",
+   "pass": 8,
+   "total": 14,
+   "scored_total": 13,
+   "not_implemented": 1,
+   "full_marks": false,
+   "filtered": [],
+   "peak_rss_mb": 7715.6,
+   "peak_rss_budget_mb": 8192,
+   "unvalidated": true,
+   "items": [
+    {
+     "id": "D1",
+     "title": "预注册在首次运行前 commit（机制、对面是谁、确切规则、成本版本、门槛、试验预算）",
+     "threshold": "预注册时间戳 < 该家族首条账本记录；账本 prereg 必填项齐全",
+     "status": "PASS",
+     "detail": "trial F2-000012 pre-registered at seq 230 (2026-11-21T08:03:48+00:00) before every result record; all D fields present | ledger append-only (chattr +a): SET",
+     "scored": true,
+     "elapsed_s": 1.09,
+     "peak_rss_mb": 170.6,
+     "judge_rss_mb": 170.6,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "trial_id": "F2-000012",
+      "prereg_seq": 230,
+      "prereg_ts": "2026-11-21T08:03:48+00:00",
+      "family": "F2_event",
+      "ledger_append_only": true,
+      "ledger_append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+     }
+    },
+    {
+     "id": "D2",
+     "title": "净 Sharpe（事件驱动、全成本、时段条件化、贵口径成本）",
+     "threshold": "CPCV 中位路径 ≥0.5 ◇（PLAN v1 由 0.8 下调）；2× 成本 ≥0.3；3× 成本 >0",
+     "status": "PASS",
+     "detail": "CPCV median net Sharpe 1x 0.762 / 2x 0.733 / 3x 0.703 (expensive convention) | 2x costs verified against a real 2x run (2x-cost linearity rule: cumulative |sum(judge-derived 2x - real 2x)| <= tol + the 2x cost of fill-range-clamp days (per-day cost columns exactly 2x, cost_as_cash moved) of the last 3 days, on every day of the window: cumulative max 2.76e-11, max daily 2.36e-11, tol 0.0174)",
+     "scored": true,
+     "elapsed_s": 1171.1,
+     "peak_rss_mb": 7715.6,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 7715.6,
+     "metrics": {
+      "candidate": "F2-000012 src.strategies.f2_prefomc_vix_gate",
+      "median_path_sharpe": {
+       "1x": 0.7622,
+       "2x": 0.7327,
+       "3x": 0.7029
+      },
+      "base_sharpe_1x_expensive": 0.7622,
+      "base_sharpe_engine_net": 0.7622,
+      "net_pnl_1x": 130769.58,
+      "costs_expensive_1x": 5480.42,
+      "n_days": 3723,
+      "cpcv": {
+       "n_groups": 6,
+       "k": 2,
+       "n_splits": 15,
+       "n_paths": 5,
+       "embargo_days": 5,
+       "degenerate": true,
+       "T": 3723
+      },
+      "cost_scaling_verified": {
+       "k": 2.0,
+       "days": 15,
+       "tol": 0.017448925620935304,
+       "actual_n_days": 15,
+       "max_abs_daily_diff": 2.3646862246096134e-11,
+       "max_abs_cum_diff": 2.7625901566352695e-11,
+       "end_cum_diff": 2.7625901566352695e-11,
+       "clamp_days": 2,
+       "nonlinear_cost_days": 0,
+       "clamp_in_flight_max": 158.78560186577408,
+       "worst_day": "2010-06-28",
+       "worst_cum_diff": 2.7625901566352695e-11,
+       "worst_allowance": 0.017448925620935304,
+       "lag_days": 3,
+       "ok": true,
+       "max_abs_diff": 2.7625901566352695e-11
+      },
+      "engine_seconds": 45.3
+     }
+    },
+    {
+     "id": "D3",
+     "title": "DSR（真实账本 N，相关性调整）",
+     "threshold": "≥0.95 ◆",
+     "status": "FAIL",
+     "detail": "DSR 0.0000 < 0.95 (SR 0.762, N_eff 4.5 of N_raw 5, SR0 2.101)",
+     "scored": true,
+     "elapsed_s": 1267.98,
+     "peak_rss_mb": 7715.6,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 7715.6,
+     "metrics": {
+      "dsr": 0.0,
+      "sr_annual": 0.7622,
+      "sr0_annual": 2.1007,
+      "T": 3723,
+      "skew": 12.108,
+      "kurt": 247.083,
+      "N_raw": 5,
+      "N_eff": 4.526,
+      "rho_bar": 0.1582,
+      "M_series": 4,
+      "var_sr": 3.1026,
+      "n_prereg": 5,
+      "n_gate2": 0,
+      "note": "1 near-duplicate grid series counted once in M",
+      "grid_used": true
+     }
+    },
+    {
+     "id": "D4",
+     "title": "PBO（CSCV, S=16）",
+     "threshold": "≤0.05 过（作者惯例）；0.05–0.10 需 DSR≥0.97 + lockbox 过；>0.10 毙",
+     "status": "FAIL",
+     "detail": "PBO 0.384 > 0.1: killed",
+     "scored": true,
+     "elapsed_s": 93.36,
+     "peak_rss_mb": 6816.1,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 6816.1,
+     "metrics": {
+      "grid_sharpes": [
+       0.762,
+       0.572
+      ],
+      "candidate_index": 0,
+      "candidate_is_rank": 1,
+      "sharpe_spread": 0.19,
+      "candidate_lead_over_best_alternative": 0.19,
+      "straw_man_grid": false,
+      "straw_man_margin": 1.0,
+      "alternatives_oos_sharpe_median": 0.6023,
+      "alternatives_oos_sharpe": {
+       "1": 0.6023
+      },
+      "straw_man_fail": false,
+      "near_duplicates": {},
+      "grid_dup_corr": 0.98,
+      "n_configs_declared": 2,
+      "n_configs_distinct": 2,
+      "S": 16,
+      "pbo": 0.3841,
+      "n_configs": 2,
+      "n_combinations": 12870,
+      "mean_logit": 0.161
+     }
+    },
+    {
+     "id": "D5",
+     "title": "CPCV 分布",
+     "threshold": "≥80% 路径净 Sharpe >0 ◇；最差路径 > −0.5 ◇；报完整分布",
+     "status": "PASS",
+     "detail": "5 paths: min 0.762 median 0.762 max 0.762, 100% positive (degenerate: fits_in_sample false, every path is the base series)",
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "paths": [
+       0.7622,
+       0.7622,
+       0.7622,
+       0.7622,
+       0.7622
+      ],
+      "min": 0.7622,
+      "median": 0.7622,
+      "max": 0.7622,
+      "positive_frac": 1.0,
+      "path_pnl": [
+       130769.58,
+       130769.58,
+       130769.58,
+       130769.58,
+       130769.58
+      ],
+      "n_groups": 6,
+      "k": 2,
+      "n_splits": 15,
+      "n_paths": 5,
+      "embargo_days": 5,
+      "degenerate": true,
+      "T": 3723
+     }
+    },
+    {
+     "id": "D6",
+     "title": "HLZ 削减",
+     "threshold": "t ≥3.0 ◆；haircut 后 Sharpe >0 并报告削减比例（削 >60% 标记 research-only）",
+     "status": "FAIL",
+     "detail": "t = 2.93 < 3.0",
+     "scored": true,
+     "elapsed_s": 0.01,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "t": 2.929,
+      "sr_annual": 0.7622,
+      "sr_haircut": 0.6211,
+      "haircut_frac": 0.1851,
+      "t_adj": 2.387,
+      "research_only": false,
+      "N_raw": 5,
+      "N_eff": 4.526,
+      "rho_bar": 0.1582,
+      "M_series": 4,
+      "var_sr": 3.1026,
+      "n_prereg": 5,
+      "n_gate2": 0,
+      "note": "1 near-duplicate grid series counted once in M"
+     }
+    },
+    {
+     "id": "D7",
+     "title": "MinBTL/MinTRL",
+     "threshold": "回测长度 ≥ MinBTL(N, SR) 且 ≥ MinTRL ◆（N = 账本相关性调整后独立试验数）",
+     "status": "PASS",
+     "detail": "14.77y >= MinBTL 2.448y and T 3723 >= MinTRL 658.8 days (SR* 0.0; MinTRL at SR* 0: 658.8, at SR* 0.5: 5561.0)",
+     "scored": true,
+     "elapsed_s": 0.01,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "years": 14.774,
+      "T": 3723,
+      "sr_annual": 0.7622,
+      "mintrl_benchmark_sr_annual": 0.0,
+      "N_raw": 5,
+      "N_eff": 4.526,
+      "rho_bar": 0.1582,
+      "M_series": 4,
+      "var_sr": 3.1026,
+      "n_prereg": 5,
+      "n_gate2": 0,
+      "note": "1 near-duplicate grid series counted once in M",
+      "minbtl_years": 2.448,
+      "mintrl_days": 658.8,
+      "n_used": 5,
+      "mintrl_days_sr0": 658.8,
+      "mintrl_days_sr05": 5561.0
+     }
+    },
+    {
+     "id": "D8",
+     "title": "Lockbox 一次性验收（2025-07-01 起封存）",
+     "threshold": "净 Sharpe ≥0.5 ◇ 且 PnL >0，并报告该窗口 Sharpe 标准误；看后不许改参；失败家族退役",
+     "status": "FAIL",
+     "detail": "lockbox acceptance not run: one-shot, human-triggered (EVAL_LOCKBOX=1); lockbox store absent at /home/fredw/quant/harness-eval/lockbox/canonical",
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "lockbox_root": "/home/fredw/quant/harness-eval/lockbox",
+      "lockbox_tables": [],
+      "trigger_env": "EVAL_LOCKBOX",
+      "lockbox_start": "2025-07-01"
+     }
+    },
+    {
+     "id": "D9",
+     "title": "尾部（卖 vol 感知）",
+     "threshold": "10% 波动目标下最大回撤 ≤15% ◇；1 日 ES97.5 受控或明示对冲；偏度必报，裸卖 vol 偏度 <−2 必须有尾部对冲",
+     "status": "PASS",
+     "detail": "DD 9.5% at 10% vol, ES97.5 5.53% (controlled), skew 12.11",
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "vol_target": 0.1,
+      "scale_to_target": 8.6106,
+      "max_drawdown_at_target": 0.0951,
+      "dd_gaussian_null_p": 0.9635,
+      "dd_null_draws": 2000,
+      "es975_1d_at_target": 0.0553,
+      "es975_limit": 0.1028,
+      "es975_basis": "in_market_days",
+      "in_market_frac": 0.0317,
+      "n_active_days": 118,
+      "sigma_in_market": 0.03426,
+      "es975_controlled": true,
+      "skew": 12.108,
+      "skew_main_book": 12.108,
+      "exposure": "directional",
+      "tail_hedge_declared": false,
+      "tail_hedge_fills": 0,
+      "hedge_coverage_tail": 0.0,
+      "hedge_notional_frac": 0.0,
+      "hedge_effect": {
+       "pass": false,
+       "tail_days": 0,
+       "hedge_tail_pnl": 0.0,
+       "main_tail_loss": 0.0,
+       "cover_frac": null,
+       "hedge_pnl_total": 0.0,
+       "instruments": [],
+       "unmarked_days": 0,
+       "basis": "tagged fills marked to per-instrument settlement; tail = worst-2.5% in-market days of the main book (ex-hedge)"
+      },
+      "hedge_present": false,
+      "hedge_rule": {
+       "min_tail_cover": 0.25,
+       "coverage_lookback_days": 20,
+       "coverage_and_notional": "informational"
+      },
+      "n_days": 3723
+     }
+    },
+    {
+     "id": "D10",
+     "title": "PnL 集中度与 regime",
+     "threshold": "前 5 天 PnL ≤ max(总 PnL 的 25%, 1.5 × 同活跃日数/均值/标准差的高斯零假设中位份额) ◇（v2.2，2026-11-15 人决定\"执行全部\"；活跃日 < 40 时退回 25% 固定线）；≥60% 年份为正 ◇；分 regime 表必备",
+     "status": "FAIL",
+     "detail": "top-5 days 54% of total PnL > max(25%, 1.5 x Gaussian-null 35.7%) = 54% (n_active_days 118)",
+     "scored": true,
+     "elapsed_s": 1.43,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "total_pnl": 130769.58,
+      "top5_pnl": 70629.94,
+      "top5_frac": 0.5401,
+      "n_active_days": 118,
+      "top5_frac_gaussian_null": 0.3568,
+      "top5_null_draws": 2000,
+      "top5_null_mult": 1.5,
+      "top5_rule": "gaussian_null",
+      "top5_limit_fixed": 0.25,
+      "top5_limit_gaussian_null": 0.5352,
+      "top5_verdict_fixed": "FAIL",
+      "top5_verdict_gaussian_null": "FAIL",
+      "positive_years_frac": 0.688,
+      "n_full_years": 16,
+      "regime_source": "VIX close terciles (canonical index_daily)",
+      "regime_table": [
+       {
+        "regime": "VIX 14.4-19.1",
+        "days": 1241,
+        "pnl": 42441.3,
+        "sharpe": 0.776
+       },
+       {
+        "regime": "VIX<14.4",
+        "days": 1239,
+        "pnl": -3221.64,
+        "sharpe": -0.382
+       },
+       {
+        "regime": "VIX>=19.1",
+        "days": 1243,
+        "pnl": 91549.92,
+        "sharpe": 1.115
+       }
+      ]
+     }
+    },
+    {
+     "id": "D11",
+     "title": "容量曲线",
+     "threshold": "0.25×–4× 曲线必备；拟用规模 ≤ Sharpe 减半规模；参与率在上限内",
+     "status": "PASS",
+     "detail": "curve 0.25x..4x Sharpe [0.77, 0.76, 0.76, 0.76, 0.75], halving size 4.0x, intended 1x, no cap rejections",
+     "scored": true,
+     "elapsed_s": 181.5,
+     "peak_rss_mb": 6842.7,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 6842.7,
+     "metrics": {
+      "sharpe_halving_size": 4.0,
+      "intended_size_mult": 1.0,
+      "participation_cap": 0.1,
+      "ref_sharpe_0.25x": 0.7659,
+      "size_scaling_ratio": 16.0,
+      "size_scaling_ok": true,
+      "size_scaling_rule": "median qty 4x/0.25x >= 8, or 0.25x on the 1-contract floor and 4x >= 3.5 x 1x"
+     }
+    },
+    {
+     "id": "D12",
+     "title": "PnL 分解对账（vol 交易）",
+     "threshold": "隐含支付 − 实现收割 − 对冲成本 − 价差/费用 = 净 PnL，残差 ≤ 毛 PnL 的 1% ◇",
+     "status": "PASS",
+     "detail": "delta-one reconciliation: judge net 130770 = engine net 130770, gross 136250, costs 5480 (residual <= 1%)",
+     "scored": true,
+     "elapsed_s": 0.35,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "judge": {
+       "net": 130769.58,
+       "gross": 136250.0,
+       "costs": 5480.42,
+       "fees": 1099.76,
+       "cost_as_cash": 707.7,
+       "mtm_end": 0.0
+      },
+      "engine_net": 130769.58,
+      "engine_gross": 136250.0,
+      "tolerance": 1362.5,
+      "instruments": [
+       "ES.c.0"
+      ],
+      "attribution": "delta_one",
+      "path": "delta_one"
+     }
+    },
+    {
+     "id": "D13",
+     "title": "过好审计触发（日均 ≥0.4% 或 Sharpe ≥3）",
+     "threshold": "泄露审计（A3/A4/B3/B4 重跑 + 人工读代码）filed 且通过，否则 UNVALIDATED",
+     "status": "PASS",
+     "detail": "not triggered: daily mean 0.0035% < 0.40% and Sharpe 0.76 < 3; look-ahead probe clean: future_rows identical, in_window identical, prefix_invariance identical (90 orders, 90 fills, 2977 days before 2022-06-22; extra run 49.4s)",
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {
+      "daily_mean": 3.5e-05,
+      "sharpe": 0.7622,
+      "triggered": false
+     }
+    },
+    {
+     "id": "D14",
+     "title": "纸面晋级（人工门，不计分）",
+     "threshold": "生产 OMS 路径 paper ≥20 交易日，实际成本/滑点在模型 2× 内",
+     "status": "NOT_IMPLEMENTED",
+     "detail": "human gate: paper trading through the production OMS path for >= 20 trading days with realised costs/slippage within 2x of the model, signed off by a person; never scored by code",
+     "scored": false,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 4747.8,
+     "judge_rss_mb": 4747.8,
+     "player_rss_mb": 0.0,
+     "metrics": {}
+    }
+   ]
+  }
+ }
+}

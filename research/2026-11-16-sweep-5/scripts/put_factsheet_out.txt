@@ -1,0 +1,5 @@
+2011-2023          PUT  7.11 %/yr  SPXTR 12.98 %/yr  annual-OLS beta 0.45 intercept +1.06 pp  PUT>SPXTR years 3/13
+2016-2023          PUT  6.65 %/yr  SPXTR 13.24 %/yr  annual-OLS beta 0.53 intercept -0.68 pp  PUT>SPXTR years 1/8
+2011-2023 ex-2020  PUT  7.54 %/yr  SPXTR 12.54 %/yr  annual-OLS beta 0.47 intercept +1.50 pp  PUT>SPXTR years 3/12
+2011-2023 ex-2022  PUT  8.45 %/yr  SPXTR 16.05 %/yr  annual-OLS beta 0.44 intercept +1.31 pp  PUT>SPXTR years 2/12
+2011-2024          PUT  7.84 %/yr  SPXTR 13.80 %/yr  annual-OLS beta 0.47 intercept +1.16 pp  PUT>SPXTR years 3/14

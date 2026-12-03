@@ -1,0 +1,1217 @@
+{
+ "rows": [
+  {
+   "id": "F1-000001",
+   "family": "F1",
+   "title": "HAR4 forecast of SPX 10:00→10:00 variance (opening-window regressor)",
+   "status": "killed"
+  },
+  {
+   "id": "F1-000002",
+   "family": "F1",
+   "title": "F1 mapping closure: no trading mapping of the validated HAR forecast",
+   "status": "closed"
+  },
+  {
+   "id": "F1-000003",
+   "family": "F1",
+   "title": "Delta-hedged ATM SPX straddle held to the SET, sign and size from the HAR forecast",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000001",
+   "family": "F2",
+   "title": "ES last-half-hour timing on the sign of the SPX rest-of-day return",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000002",
+   "family": "F2",
+   "title": "ES month-end liquidity cycle (Etula et al. 2020)",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000003",
+   "family": "F2",
+   "title": "Pre-FOMC announcement drift (Lucca & Moench 2015): long 1 ES",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000004",
+   "family": "F2",
+   "title": "Pre-NFP overnight heightened-uncertainty premium",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000005",
+   "family": "F2",
+   "title": "Daily-active overnight-drift windows on ES",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000006",
+   "family": "F2",
+   "title": "ES third-Friday SOQ price spike",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000007",
+   "family": "F2",
+   "title": "FOMC-cycle even weeks",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000008",
+   "family": "F2",
+   "title": "Post-FOMC monetary momentum",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000009",
+   "family": "F2",
+   "title": "Weekly ES timing on CFTC dealer net-positioning extremes",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000010",
+   "family": "F2",
+   "title": "Weekly ES timing on the option-implied futures basis",
+   "status": "killed"
+  },
+  {
+   "id": "F2-000011",
+   "family": "F2",
+   "title": "SPXW event-IV gap gated pre-FOMC drift",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000001",
+   "family": "F3",
+   "title": "Weekly short of the nearest VX contract (≥ 10 trading days to expiry)",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000002",
+   "family": "F3",
+   "title": "F3 carry closure: no fixed-size short-VX book with a VX/ES-only hedge",
+   "status": "closed"
+  },
+  {
+   "id": "F3-000003",
+   "family": "F3",
+   "title": "VIX premium state (Cheng 2019)",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000004",
+   "family": "F3",
+   "title": "Non-univariate VIX-at-expiry forecast",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000005",
+   "family": "F3",
+   "title": "Front-month SPX-root variance risk premium held to the SET",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000006",
+   "family": "F3",
+   "title": "Model-free variance premium on the wing",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000007",
+   "family": "F3",
+   "title": "Static skew premium (KNS 2013 §4.4)",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000008",
+   "family": "F3",
+   "title": "SET-weekend variance premium",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000009",
+   "family": "F3",
+   "title": "SET-eve premium to the SOQ",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000010",
+   "family": "F3",
+   "title": "Scheduled-release (FOMC + CPI) variance premium on the front",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000011",
+   "family": "F3",
+   "title": "Event-spanning SPXW variance (Londono-Samadi)",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000012",
+   "family": "F3",
+   "title": "Vol-of-vol premium (HSST 2019 Table 6B)",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000013",
+   "family": "F3",
+   "title": "Last-day SPXW put premium",
+   "status": "killed"
+  },
+  {
+   "id": "F3-000014",
+   "family": "F3",
+   "title": "VVIX (vol-of-vol) state → next-week same-contract VX return, Stage 1",
+   "status": "killed"
+  },
+  {
+   "id": "F4-000001",
+   "family": "F4",
+   "title": "Gradient-boosted next-day VX return on the feature registry (ML candidate)",
+   "status": "held"
+  }
+ ],
+ "columns": [
+  {
+   "sample": "whole"
+  },
+  {
+   "sample": "post-2016"
+  },
+  {
+   "sample": "post-2017"
+  },
+  {
+   "sample": "ex-2020"
+  },
+  {
+   "sample": "ex-2022"
+  },
+  {
+   "sample": "clause reading"
+  }
+ ],
+ "cells": [
+  {
+   "row": "F1-000001",
+   "col": "whole",
+   "value": 0.34,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = 0.34 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000001",
+   "col": "post-2016",
+   "value": 1.79,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = 1.79 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000001",
+   "col": "ex-2022",
+   "value": 0.24,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2022): t = 0.24 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000002",
+   "col": "whole",
+   "value": -0.33,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -0.33 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000002",
+   "col": "post-2016",
+   "value": -1.47,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -1.47 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000002",
+   "col": "post-2017",
+   "value": 0.26,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = 0.26 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000002",
+   "col": "ex-2020",
+   "value": -0.84,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2020): t = -0.84 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000002",
+   "col": "ex-2022",
+   "value": 1.36,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (ex-2022): t = 1.36 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000003",
+   "col": "whole",
+   "value": 0.6,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = 0.60 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000003",
+   "col": "post-2016",
+   "value": 0.08,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = 0.08 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000003",
+   "col": "post-2017",
+   "value": -0.47,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = -0.47 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000003",
+   "col": "ex-2020",
+   "value": 0.6,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2020): t = 0.60 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000003",
+   "col": "ex-2022",
+   "value": -1.17,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (ex-2022): t = -1.17 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F1-000003",
+   "col": "clause reading",
+   "value": -1.24,
+   "verdict": "FAIL",
+   "line_id": "K1f",
+   "text": "K1 (clause reading): t = -1.24 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000001",
+   "col": "whole",
+   "value": -1.85,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -1.85 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000001",
+   "col": "post-2017",
+   "value": -1.42,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = -1.42 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000001",
+   "col": "ex-2020",
+   "value": -0.99,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = -0.99 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000001",
+   "col": "ex-2022",
+   "value": -1.64,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2022): t = -1.64 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000001",
+   "col": "clause reading",
+   "value": 1.26,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (clause reading): t = 1.26 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000002",
+   "col": "whole",
+   "value": -0.17,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -0.17 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000002",
+   "col": "post-2016",
+   "value": -1.28,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -1.28 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000002",
+   "col": "ex-2022",
+   "value": 0.98,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2022): t = 0.98 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000002",
+   "col": "clause reading",
+   "value": -3.37,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (clause reading): t = -3.37 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000003",
+   "col": "whole",
+   "value": 1.03,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = 1.03 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000003",
+   "col": "post-2016",
+   "value": -0.04,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -0.04 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000003",
+   "col": "post-2017",
+   "value": 2.31,
+   "verdict": "PASS",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = 2.31 vs pre-registered t ≥ 2 → PASS"
+  },
+  {
+   "row": "F2-000003",
+   "col": "ex-2020",
+   "value": 4.56,
+   "verdict": "PASS",
+   "line_id": "K1d",
+   "text": "K1 (ex-2020): t = 4.56 vs pre-registered t ≥ 2 → PASS"
+  },
+  {
+   "row": "F2-000003",
+   "col": "ex-2022",
+   "value": 0.15,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (ex-2022): t = 0.15 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000003",
+   "col": "clause reading",
+   "value": 0.62,
+   "verdict": "FAIL",
+   "line_id": "K1f",
+   "text": "K1 (clause reading): t = 0.62 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000004",
+   "col": "post-2016",
+   "value": -1.17,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (post-2016): t = -1.17 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000004",
+   "col": "post-2017",
+   "value": -0.2,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = -0.20 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000004",
+   "col": "ex-2020",
+   "value": 1.63,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = 1.63 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000004",
+   "col": "ex-2022",
+   "value": 1.15,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2022): t = 1.15 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000005",
+   "col": "whole",
+   "value": 0.66,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = 0.66 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000005",
+   "col": "post-2016",
+   "value": -3.29,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -3.29 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000005",
+   "col": "post-2017",
+   "value": 0.28,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = 0.28 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000005",
+   "col": "clause reading",
+   "value": 1.73,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (clause reading): t = 1.73 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000006",
+   "col": "whole",
+   "value": 1.43,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = 1.43 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000006",
+   "col": "post-2016",
+   "value": 2.5,
+   "verdict": "PASS",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = 2.50 vs pre-registered t ≥ 2 → PASS"
+  },
+  {
+   "row": "F2-000006",
+   "col": "post-2017",
+   "value": 1.62,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = 1.62 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000006",
+   "col": "ex-2022",
+   "value": 1.41,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2022): t = 1.41 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000007",
+   "col": "whole",
+   "value": -0.64,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -0.64 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000007",
+   "col": "post-2016",
+   "value": 1.66,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = 1.66 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000007",
+   "col": "post-2017",
+   "value": -0.92,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = -0.92 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000007",
+   "col": "ex-2020",
+   "value": -0.65,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2020): t = -0.65 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000007",
+   "col": "ex-2022",
+   "value": 0.03,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (ex-2022): t = 0.03 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000007",
+   "col": "clause reading",
+   "value": 2.81,
+   "verdict": "PASS",
+   "line_id": "K1f",
+   "text": "K1 (clause reading): t = 2.81 vs pre-registered t ≥ 2 → PASS"
+  },
+  {
+   "row": "F2-000008",
+   "col": "whole",
+   "value": -0.7,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -0.70 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000008",
+   "col": "post-2017",
+   "value": 1.55,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = 1.55 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000008",
+   "col": "ex-2020",
+   "value": -1.06,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = -1.06 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000008",
+   "col": "clause reading",
+   "value": -0.36,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (clause reading): t = -0.36 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000009",
+   "col": "whole",
+   "value": 0.38,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = 0.38 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000009",
+   "col": "post-2016",
+   "value": -0.6,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -0.60 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000009",
+   "col": "ex-2020",
+   "value": 0.31,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = 0.31 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000009",
+   "col": "clause reading",
+   "value": 1.53,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (clause reading): t = 1.53 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000010",
+   "col": "whole",
+   "value": -1.12,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -1.12 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000010",
+   "col": "post-2016",
+   "value": -0.4,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -0.40 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000010",
+   "col": "ex-2020",
+   "value": -1.31,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = -1.31 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000011",
+   "col": "whole",
+   "value": 2.24,
+   "verdict": "PASS",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = 2.24 vs pre-registered t ≥ 2 → PASS"
+  },
+  {
+   "row": "F2-000011",
+   "col": "post-2016",
+   "value": 3.33,
+   "verdict": "PASS",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = 3.33 vs pre-registered t ≥ 2 → PASS"
+  },
+  {
+   "row": "F2-000011",
+   "col": "ex-2020",
+   "value": 1.9,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = 1.90 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F2-000011",
+   "col": "ex-2022",
+   "value": 2.05,
+   "verdict": "PASS",
+   "line_id": "K1d",
+   "text": "K1 (ex-2022): t = 2.05 vs pre-registered t ≥ 2 → PASS"
+  },
+  {
+   "row": "F2-000011",
+   "col": "clause reading",
+   "value": 1.82,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (clause reading): t = 1.82 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000001",
+   "col": "post-2016",
+   "value": 1.23,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (post-2016): t = 1.23 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000001",
+   "col": "post-2017",
+   "value": -0.62,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = -0.62 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000001",
+   "col": "ex-2020",
+   "value": -2.54,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = -2.54 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000001",
+   "col": "ex-2022",
+   "value": -0.1,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2022): t = -0.10 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000001",
+   "col": "clause reading",
+   "value": -0.51,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (clause reading): t = -0.51 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000002",
+   "col": "whole",
+   "value": -0.98,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -0.98 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000002",
+   "col": "post-2016",
+   "value": -1.04,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -1.04 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000002",
+   "col": "post-2017",
+   "value": 1.31,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = 1.31 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000002",
+   "col": "ex-2020",
+   "value": 1.09,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2020): t = 1.09 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000002",
+   "col": "ex-2022",
+   "value": 3.15,
+   "verdict": "PASS",
+   "line_id": "K1e",
+   "text": "K1 (ex-2022): t = 3.15 vs pre-registered t ≥ 2 → PASS"
+  },
+  {
+   "row": "F3-000002",
+   "col": "clause reading",
+   "value": -0.64,
+   "verdict": "FAIL",
+   "line_id": "K1f",
+   "text": "K1 (clause reading): t = -0.64 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000003",
+   "col": "post-2016",
+   "value": -1.7,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (post-2016): t = -1.70 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000003",
+   "col": "ex-2020",
+   "value": -3.45,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (ex-2020): t = -3.45 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000003",
+   "col": "clause reading",
+   "value": -0.6,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (clause reading): t = -0.60 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000004",
+   "col": "whole",
+   "value": -1.55,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -1.55 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000004",
+   "col": "post-2016",
+   "value": 0.68,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = 0.68 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000004",
+   "col": "ex-2022",
+   "value": -2.3,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2022): t = -2.30 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000004",
+   "col": "clause reading",
+   "value": 0.9,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (clause reading): t = 0.90 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000005",
+   "col": "whole",
+   "value": -0.66,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -0.66 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000005",
+   "col": "post-2017",
+   "value": 0.66,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = 0.66 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000005",
+   "col": "ex-2022",
+   "value": -1.1,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2022): t = -1.10 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000005",
+   "col": "clause reading",
+   "value": -0.41,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (clause reading): t = -0.41 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000006",
+   "col": "post-2016",
+   "value": -0.4,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (post-2016): t = -0.40 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000006",
+   "col": "ex-2022",
+   "value": -1.51,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (ex-2022): t = -1.51 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000006",
+   "col": "clause reading",
+   "value": -1.16,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (clause reading): t = -1.16 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000007",
+   "col": "whole",
+   "value": -0.61,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -0.61 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000007",
+   "col": "post-2017",
+   "value": 0.48,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = 0.48 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000007",
+   "col": "ex-2020",
+   "value": 0.87,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = 0.87 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000007",
+   "col": "ex-2022",
+   "value": 0.52,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2022): t = 0.52 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000007",
+   "col": "clause reading",
+   "value": 0.16,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (clause reading): t = 0.16 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000008",
+   "col": "whole",
+   "value": -2.11,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -2.11 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000008",
+   "col": "post-2016",
+   "value": -1.4,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -1.40 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000008",
+   "col": "ex-2022",
+   "value": 1.77,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2022): t = 1.77 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000008",
+   "col": "clause reading",
+   "value": -2.77,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (clause reading): t = -2.77 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000009",
+   "col": "whole",
+   "value": -1.25,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -1.25 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000009",
+   "col": "post-2016",
+   "value": -3.25,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -3.25 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000009",
+   "col": "post-2017",
+   "value": -1.86,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = -1.86 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000009",
+   "col": "ex-2020",
+   "value": -0.66,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2020): t = -0.66 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000009",
+   "col": "ex-2022",
+   "value": -0.62,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (ex-2022): t = -0.62 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000010",
+   "col": "whole",
+   "value": -4.11,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -4.11 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000010",
+   "col": "post-2017",
+   "value": 1.76,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = 1.76 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000010",
+   "col": "ex-2022",
+   "value": -2.13,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2022): t = -2.13 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000010",
+   "col": "clause reading",
+   "value": 1.15,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (clause reading): t = 1.15 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000011",
+   "col": "whole",
+   "value": -2,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -2.00 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000011",
+   "col": "post-2017",
+   "value": -0.81,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = -0.81 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000011",
+   "col": "ex-2020",
+   "value": -0.06,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = -0.06 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000011",
+   "col": "ex-2022",
+   "value": -1.92,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2022): t = -1.92 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000012",
+   "col": "whole",
+   "value": -3.12,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -3.12 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000012",
+   "col": "post-2016",
+   "value": 1.78,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = 1.78 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000012",
+   "col": "post-2017",
+   "value": -0.32,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = -0.32 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000012",
+   "col": "ex-2020",
+   "value": 0.53,
+   "verdict": "FAIL",
+   "line_id": "K1d",
+   "text": "K1 (ex-2020): t = 0.53 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000012",
+   "col": "clause reading",
+   "value": -0.2,
+   "verdict": "FAIL",
+   "line_id": "K1e",
+   "text": "K1 (clause reading): t = -0.20 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000013",
+   "col": "whole",
+   "value": 0.47,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = 0.47 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000013",
+   "col": "post-2017",
+   "value": 0.31,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2017): t = 0.31 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000013",
+   "col": "ex-2020",
+   "value": 0.52,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (ex-2020): t = 0.52 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000014",
+   "col": "whole",
+   "value": -0.02,
+   "verdict": "FAIL",
+   "line_id": "K1a",
+   "text": "K1 (whole): t = -0.02 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000014",
+   "col": "post-2016",
+   "value": -0.17,
+   "verdict": "FAIL",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): t = -0.17 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F3-000014",
+   "col": "post-2017",
+   "value": -0.41,
+   "verdict": "FAIL",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): t = -0.41 vs pre-registered t ≥ 2 → FAIL"
+  },
+  {
+   "row": "F4-000001",
+   "col": "whole",
+   "value": null,
+   "verdict": "NA",
+   "line_id": "K1a",
+   "text": "K1 (whole): not run — no pre-registered trial"
+  },
+  {
+   "row": "F4-000001",
+   "col": "post-2016",
+   "value": null,
+   "verdict": "NA",
+   "line_id": "K1b",
+   "text": "K1 (post-2016): not run — no pre-registered trial"
+  },
+  {
+   "row": "F4-000001",
+   "col": "post-2017",
+   "value": null,
+   "verdict": "NA",
+   "line_id": "K1c",
+   "text": "K1 (post-2017): not run — no pre-registered trial"
+  },
+  {
+   "row": "F4-000001",
+   "col": "ex-2020",
+   "value": null,
+   "verdict": "NA",
+   "line_id": "K1d",
+   "text": "K1 (ex-2020): not run — no pre-registered trial"
+  },
+  {
+   "row": "F4-000001",
+   "col": "ex-2022",
+   "value": null,
+   "verdict": "NA",
+   "line_id": "K1e",
+   "text": "K1 (ex-2022): not run — no pre-registered trial"
+  },
+  {
+   "row": "F4-000001",
+   "col": "clause reading",
+   "value": null,
+   "verdict": "NA",
+   "line_id": "K1f",
+   "text": "K1 (clause reading): not run — no pre-registered trial"
+  }
+ ],
+ "legend": "K1 pre-registered primary statistic (t); threshold t ≥ 2.0; samples per card (MOCK fixture)"
+}

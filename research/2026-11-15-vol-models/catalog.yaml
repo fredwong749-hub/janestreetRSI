@@ -1,0 +1,214 @@
+# Machine-readable volatility-model catalogue (docs/architecture/09 layer L7; checklist V7 / V10).
+#
+# This file is the registry form of CATALOG.md + MODEL-MAP.md. The prose files stay the human reference;
+# this file is what the framework reads (dashboard, Vol Modeler, the RSI write-back step). It holds no data,
+# no numbers measured on the store, and no post-2025-06-30 fact.
+#
+# Validated by scripts/check_catalog.py (also run by tests/test_vol_catalog.py):
+#   - every model id has a "### <id>." section in CATALOG.md and a row in MODEL-MAP.md §1;
+#   - every clause key used anywhere is defined under `clauses` and its card file exists;
+#   - status `registered` <=> `registry_name` exists in features/registry.yaml;
+#   - every feature declares an available_at_rule and the Store tables it reads (V1 precondition);
+#   - every target and payoff declares its killed-card clauses (V2), every target names its payoff, and every
+#     scored target names the 0x gate that must be reported before any model (K0);
+#   - every `tried` entry (the RSI write-back, V10) carries round, reference, verdict and do_not_retry_unless.
+#
+# Write-back protocol (docs/09 §4 step 6): a round that fits or kills something APPENDS to that item's `tried`
+# list (never edits earlier entries) and, for a new model / feature / payoff, ADDS an item. Changing a schema
+# field below is a framework change (INFRA task), not a round.
+
+schema_version: 1
+source_task: VOL-RESEARCH-001
+written: "2026-11-15"
+store_snapshot_ref: f37e6dd   # registry.yaml / store.md state the statuses were checked against
+
+enums:
+  family: [a_realised, b_har, c_garch, d_sv_rough, e_implied_vrp, f_ml, g_regime, h_evaluation]
+  status: [registered, script, sibling, vendor, not_implemented, covered]
+  role: [feature, target_block, benchmark, learner, plumbing, evaluation, reserve, none]
+  verdict: [validated, killed, duplicate, downgraded, inconclusive, adopted, rolled_back]
+
+# Store shorthand -> canonical tables (docs/infra/store.md) and their PIT availability rule.
+# These rules decide what a feature can see at decision time T (A13 / B3).
+store_inputs:
+  B1:  {table: bars_1m, instruments: [SPX], available: "bar open t + 61 s (ASSUMED)"}
+  ES1: {table: bars_1m, instruments: [ES.c.0, "ES.F.*"], available: "bar open t + 61 s (ASSUMED)"}
+  ID:  {table: index_daily, instruments: [VIX, VVIX, VIX3M, VIX9D, VIX6M, VIX1D, SKEW, SPX.SET], available: "trade date 16:30 America/New_York (ASSUMED); SPX.SET expiration date 10:30 America/New_York"}
+  OE:  {table: options_eod, instruments: ["SPXO.<SPX|SPXW>.*", "VIXO.<VIX|VIXW>.*"], available: "next UTC day 00:00:01 (86,401 s, ASSUMED)"}
+  OD:  {table: options_daily, instruments: ["SPXO.SPX.*"], available: "next UTC day 00:00:01 (ASSUMED)"}
+  OQ:  {table: options_quotes_1m, instruments: ["SPXO.*"], available: "sample minute + 1 s (ASSUMED); 132 cycle days only"}
+  FD:  {table: futures_daily, instruments: ["VX.F.*"], available: "next calendar day 08:00 America/Chicago (ASSUMED)"}
+  RD:  {table: rates_daily, instruments: [rates], available: "next UTC day 00:00:01 (ASSUMED); 2022-H2 only"}
+  ME:  {table: macro_events, instruments: [MACRO.FOMC], available: "release date - 60 days (scheduled rows)"}
+
+# PIT consequence the framework must enforce (found while writing this file; not in MODEL-MAP at b5b255c):
+# no daily table is visible at the 16:00 ET close of its own trade date (ID 16:30 NY, OE next UTC day,
+# FD next morning). A decision taken at 16:00 on day t sees ID/OE/FD rows of day t-1 at the latest.
+# Every daily feature below is therefore "as of the previous session" for a 16:00 book, and the P1 fill at
+# day-t 16:00 quotes is an engine fill question (INFRA), not a feature input.
+pit_note_daily_lag: "features from ID/OE/FD/OD enter a 16:00 decision with a one-session lag"
+
+clauses:
+  K-F1-1:   {card: docs/knowledge/F1/killed/F1-000001.md, gist: "no delta-one ES exposure scaling, with or without a forecast"}
+  K-F1-2:   {card: docs/knowledge/F1/killed/F1-000002.md, gist: "no mapping inside {ES, VX}; forecast survives as a feature"}
+  K-F1-3r:  {card: docs/knowledge/F1/killed/F1-000003.md, gist: "payoff gross positive at 0x on real quotes BEFORE any forecast; sqrt-impact cost lines"}
+  K-F3-1:   {card: docs/knowledge/F3/killed/F3-000001.md, gist: "VX roll-threshold (term-slope) short dead; no rule conditioning on the term-structure slope"}
+  K-F3-2:   {card: docs/knowledge/F3/killed/F3-000002.md, gist: "no fixed-size short-VX book with a VX/ES-only hedge or sizing overlay; retry needs options / variance-swap proxy in the tradable set"}
+  K-F3-3:   {card: docs/knowledge/F3/killed/F3-000003.md, gist: "VIX premium state (Cheng 2019) dead; univariate ln-VIX projection forecast fails"}
+  K-F3-4:   {card: docs/knowledge/F3/killed/F3-000004.md, gist: "no implied term structure regressor without a spike mechanism; payoff held to expiry"}
+  K-F3-5:   {card: docs/knowledge/F3/killed/F3-000005.md, gist: "premium measured on the book's own short strikes, skew-inclusive, NW t>=2 on 2020-25 and 2022-25"}
+  K-F3-6r:  {card: docs/knowledge/F3/killed/F3-000006.md, gist: "SPX monthly 1/K strip dead; (a) own-strike premium on new data (b) rebound-paying tail hedge (c) quotes every session"}
+  K-F3-7:   {card: docs/knowledge/F3/killed/F3-000007.md, gist: "static skew trade dead; skew premium lives in the daily-rebalanced swap"}
+  K-F3-8:   {card: docs/knowledge/F3/killed/F3-000008.md, gist: "SET-weekend / overnight put premium dead on this data; retry only on new weekends"}
+  K-F3-10:  {card: docs/knowledge/F3/killed/F3-000010.md, gist: "release premia priced and taken back"}
+  K-F3-11:  {card: docs/knowledge/F3/killed/F3-000011.md, gist: "release-keyed calendar dead"}
+  K-F3-12:  {card: docs/knowledge/F3/killed/F3-000012.md, gist: "VX-hedged short VIX puts: hedge cost kills net; VIXO INFRA first"}
+  K-F3-13:  {card: docs/knowledge/F3/killed/F3-000013.md, gist: "near-the-money last-day SPXW puts dead; F3-OPT-O' clean test needs 2024-25"}
+  K-F3-14:  {card: docs/knowledge/F3/killed/F3-000014.md, gist: "VVIX dead as VX state; Stage-1 needs OOS R2 gain beside lambda"}
+  F4-CONTRACT: {card: ../harness-eval-dev/docs/f4_candidate_contract.md, gist: "MODEL_SPEC/FEATURES/FIT/MODEL_BYTES/STRATEGY; n_configs_fitted counts seeds", external: true}
+
+# ---------------------------------------------------------------- models (MODEL-MAP §1, one per row)
+# tried: RSI write-back list; empty until a round touches the item.
+models:
+  - {id: a1,  name: "realised variance, RTH 1-min (30-min window)", family: a_realised, inputs: [B1], status: registered, registry_name: rv_rth_30m, cost_lines: 0, role: feature, clauses: [K-F1-1], notes: [], tried: []}
+  - {id: a1p, catalog_id: a1, name: "RV 10:00->10:00 chain, 1/5/22-day", family: a_realised, inputs: [B1, ES1], status: registered, registry_name: rv_1010_1d, cost_lines: 250, role: target_block, clauses: [K-F1-2], notes: [], tried: []}
+  - {id: a2,  name: "bipower variation / jump share", family: a_realised, inputs: [B1], status: registered, registry_name: jump_share_22d, cost_lines: 40, role: feature, clauses: [K-F1-1], notes: [R-Papers-034, R-Papers-035], tried: []}
+  - {id: a3,  name: "threshold RV", family: a_realised, inputs: [B1], status: not_implemented, cost_lines: 50, role: none, clauses: [], notes: [], tried: []}
+  - {id: a4,  name: "Lee-Mykland / Ait-Sahalia-Jacod jump tests", family: a_realised, inputs: [B1], status: not_implemented, cost_lines: 120, role: reserve, clauses: [K-F3-10, K-F3-11], notes: [R-Papers-036, R-Papers-037], tried: []}
+  - {id: a5,  name: "realised semivariance", family: a_realised, inputs: [B1], status: registered, registry_name: rs_neg_share_5d, cost_lines: 30, role: feature, clauses: [K-F3-7], notes: [R-Papers-039], tried: []}
+  - {id: a6,  name: "realised kernel / TSRV", family: a_realised, inputs: [B1, ES1], status: not_implemented, cost_lines: 50, role: none, clauses: [], notes: [R-Papers-038], tried: []}
+  - {id: a7,  name: "Parkinson / GK / RS / YZ range estimators", family: a_realised, inputs: [B1, ID, FD], status: not_implemented, cost_lines: 30, role: none, clauses: [K-F3-14], notes: [], tried: []}
+  - {id: a8,  name: "overnight / intraday split", family: a_realised, inputs: [B1, ES1], status: registered, registry_name: overnight_share_22d, cost_lines: 60, role: feature, clauses: [K-F3-8, K-F3-6r], notes: [], tried: []}
+  - {id: a9,  name: "realised quarticity", family: a_realised, inputs: [B1], status: registered, registry_name: rq_ratio, cost_lines: 10, role: feature, clauses: [], notes: [R-Papers-040], tried: []}
+  - {id: b1,  name: "HAR-RV (level)", family: b_har, inputs: [B1], status: script, cost_lines: 0, role: benchmark, clauses: [K-F1-1, K-F3-4], notes: [R-Papers-033], tried: []}
+  - id: b2
+    name: "log-HAR4 (opening window)"
+    family: b_har
+    inputs: [B1]
+    status: registered
+    registry_name: har4_log_fc_1d
+    cost_lines: 180
+    role: benchmark
+    clauses: [K-F1-1, K-F1-2, K-F1-3r]
+    notes: [R-Papers-033]
+    tried:
+      - {round: F1-000001, ref: docs/knowledge/F1/killed/F1-000001.md, verdict: validated, summary: "forecast validated (QLIKE 0.2557, 14/14 years vs random walk); its delta-one mapping killed", do_not_retry_unless: "K-F1-1"}
+  - {id: b3,  name: "HAR-J / HAR-CJ", family: b_har, inputs: [B1], status: not_implemented, cost_lines: 80, role: benchmark, clauses: [K-F1-1], notes: [R-Papers-034], tried: []}
+  - {id: b4,  name: "SHAR", family: b_har, inputs: [B1], status: not_implemented, cost_lines: 40, role: benchmark, clauses: [K-F1-1], notes: [R-Papers-039], tried: []}
+  - {id: b5,  name: "HARQ", family: b_har, inputs: [B1], status: not_implemented, cost_lines: 30, role: benchmark, clauses: [K-F1-1], notes: [R-Papers-040], tried: []}
+  - {id: b6,  name: "HAR-IV", family: b_har, inputs: [B1, ID, OE], status: not_implemented, cost_lines: 40, role: benchmark, clauses: [K-F3-4, K-F3-14], notes: [R-Papers-041], tried: []}
+  - {id: b7,  name: "ridge / LASSO HAR", family: b_har, inputs: [B1], status: not_implemented, cost_lines: 60, role: benchmark, clauses: [K-F1-1], notes: [R-Papers-053], tried: []}
+  - {id: c1-c5, catalog_id: [c1, c2, c3, c4, c5], name: "ARCH, GARCH, EGARCH, GJR, APARCH", family: c_garch, inputs: [B1], status: not_implemented, cost_lines: 100, role: benchmark, clauses: [K-F1-1], notes: [R-Papers-044], tried: []}
+  - {id: c6,  name: "FIGARCH / HYGARCH", family: c_garch, inputs: [B1], status: not_implemented, cost_lines: 150, role: none, clauses: [], notes: [R-Papers-045], tried: [{round: VOL-RESEARCH-001, ref: research/2026-11-15-vol-models/README.md, verdict: downgraded, summary: "long memory is spurious under rough vol; HAR/RFSV cover it", do_not_retry_unless: "a source shows long-memory GARCH beats HAR/RFSV on index RV out of sample"}]}
+  - {id: c7,  name: "GARCH-M", family: c_garch, inputs: [B1], status: not_implemented, cost_lines: 80, role: none, clauses: [K-F1-1], notes: [], tried: [{round: VOL-RESEARCH-001, ref: research/2026-11-15-vol-models/README.md, verdict: duplicate, summary: "GARCH-in-mean ES timing is F1-000001's mapping", do_not_retry_unless: "K-F1-1"}]}
+  - {id: c8,  name: "GARCH-MIDAS", family: c_garch, inputs: [B1], status: not_implemented, cost_lines: 200, role: none, clauses: [], notes: [], tried: []}
+  - {id: c9,  name: "Realized GARCH", family: c_garch, inputs: [B1], status: not_implemented, cost_lines: 150, role: benchmark, clauses: [], notes: [R-Papers-042], tried: []}
+  - {id: c10, name: "HEAVY", family: c_garch, inputs: [B1], status: not_implemented, cost_lines: 120, role: benchmark, clauses: [], notes: [R-Papers-043], tried: []}
+  - {id: c11, name: "MS-GARCH", family: c_garch, inputs: [B1], status: not_implemented, cost_lines: 250, role: none, clauses: [K-F3-3], notes: [], tried: []}
+  - {id: c12, name: "DCC", family: c_garch, inputs: [ES1, FD], status: not_implemented, cost_lines: 150, role: none, clauses: [K-F3-2, K-F1-2], notes: [], tried: []}
+  - {id: d1,  name: "Taylor SV", family: d_sv_rough, inputs: [B1], status: not_implemented, cost_lines: 150, role: none, clauses: [], notes: [], tried: []}
+  - {id: d2,  name: "Heston calibration", family: d_sv_rough, inputs: [OE], status: not_implemented, cost_lines: 250, role: none, clauses: [K-F1-3r, K-F3-5], notes: [], tried: []}
+  - {id: d3,  name: "Bates (SVJ)", family: d_sv_rough, inputs: [OE], status: not_implemented, cost_lines: 300, role: none, clauses: [K-F3-13], notes: [], tried: []}
+  - {id: d4,  name: "SABR", family: d_sv_rough, inputs: [OE], status: not_implemented, cost_lines: 80, role: none, clauses: [K-F3-7], notes: [], tried: []}
+  - {id: d5,  name: "3/2 model", family: d_sv_rough, inputs: [OE], status: not_implemented, cost_lines: 300, role: none, clauses: [K-F3-12], notes: [], tried: []}
+  - {id: d6,  name: "rough vol: H estimate + RFSV forecast", family: d_sv_rough, inputs: [B1], status: not_implemented, cost_lines: 60, role: benchmark, clauses: [K-F1-1], notes: [R-Papers-045], tried: []}
+  - {id: d6p, catalog_id: d6, name: "rBergomi / rough Heston calibration", family: d_sv_rough, inputs: [OE], status: not_implemented, cost_lines: 400, role: none, clauses: [K-F1-3r], notes: [R-Papers-046], tried: []}
+  - {id: e1,  name: "BS IV surface", family: e_implied_vrp, inputs: [OE, OD, OQ], status: vendor, cost_lines: 80, role: plumbing, clauses: [K-F3-5], notes: [], tried: []}
+  - {id: e2,  name: "SVI / SSVI", family: e_implied_vrp, inputs: [OE], status: not_implemented, cost_lines: 150, role: reserve, clauses: [K-F3-7], notes: [R-Papers-047], tried: []}
+  - {id: e3,  name: "model-free IV at horizon h (Cboe formula)", family: e_implied_vrp, inputs: [OE, ID], status: registered, registry_name: mfiv_h, cost_lines: 200, role: feature, clauses: [K-F3-6r, K-F3-5], notes: [R-Events-002, R-Papers-048], tried: []}
+  - id: e4
+    name: "VRP (IV^2 - E[RV]) ex ante"
+    family: e_implied_vrp
+    inputs: [OE, B1]
+    status: script
+    cost_lines: 40
+    role: feature
+    clauses: [K-F3-5, K-F1-3r]
+    notes: [R-Papers-054]
+    tried:
+      - {round: F1-000003, ref: docs/knowledge/F1/killed/F1-000003.md, verdict: killed, summary: "sigma_ATM-based gap had no dollar power (b 0.013, t 0.66); Stage 1 stands", do_not_retry_unless: "K-F1-3r"}
+  - {id: e5,  name: "term structure VIX9D/VIX3M; VX slope", family: e_implied_vrp, inputs: [ID, FD], status: registered, registry_name: vix_term_state, cost_lines: 0, role: feature, clauses: [K-F3-4], notes: [], tried: []}
+  - id: e6
+    name: "VVIX"
+    family: e_implied_vrp
+    inputs: [ID, OE]
+    status: not_implemented
+    cost_lines: 20
+    role: reserve
+    clauses: [K-F3-14]
+    notes: []
+    tried:
+      - {round: F3-000014, ref: docs/knowledge/F3/killed/F3-000014.md, verdict: killed, summary: "dead as a VX-return state", do_not_retry_unless: "K-F3-14 (OOS R2 gain beside lambda)"}
+  - {id: e7,  name: "SKEW index / BKM / KNS skew", family: e_implied_vrp, inputs: [ID, OE], status: registered, registry_name: skew_index, cost_lines: 20, role: feature, clauses: [K-F3-7], notes: [], tried: []}
+  - {id: e8,  name: "implied forward / r - q from parity", family: e_implied_vrp, inputs: [OE, OQ], status: script, cost_lines: 0, role: plumbing, clauses: [], notes: [], tried: []}
+  - {id: f1,  name: "XGBoost / LightGBM", family: f_ml, inputs: [], status: sibling, cost_lines: 0, role: learner, clauses: [K-F1-1, K-F1-3r, K-F3-14, F4-CONTRACT], notes: [R-Papers-051, R-Papers-052], tried: [{round: VOL-RESEARCH-001, ref: research/2026-11-15-vol-models/README.md, verdict: duplicate, summary: "ML vol forecast -> vol-managed/timed ES is F1-000001's mapping", do_not_retry_unless: "K-F1-1"}]}
+  - {id: f2,  name: "random forest", family: f_ml, inputs: [], status: not_implemented, cost_lines: 20, role: reserve, clauses: [F4-CONTRACT], notes: [], tried: []}
+  - {id: f3,  name: "ridge / LASSO HAR (ML view)", family: f_ml, inputs: [B1], status: covered, covered_by: b7, cost_lines: 0, role: benchmark, clauses: [K-F1-1], notes: [R-Papers-053], tried: []}
+  - {id: f4-f5, catalog_id: [f4, f5], name: "LSTM / GRU / transformer", family: f_ml, inputs: [], status: not_implemented, cost_lines: 300, role: none, clauses: [F4-CONTRACT], notes: [R-Papers-056], tried: []}
+  - {id: g1-g2, catalog_id: [g1, g2], name: "Markov switching / HMM", family: g_regime, inputs: [B1, ID], status: not_implemented, cost_lines: 120, role: none, clauses: [K-F3-3], notes: [], tried: []}
+  - {id: g3,  name: "threshold / STAR", family: g_regime, inputs: [], status: covered, covered_by: f1, cost_lines: 0, role: none, clauses: [K-F3-1], notes: [], tried: []}
+  - {id: h1-h6, catalog_id: [h1, h2, h3, h4, h5, h6], name: "MZ, QLIKE, DM, MCS, encompassing, SPA", family: h_evaluation, inputs: [], status: script, cost_lines: 150, role: evaluation, clauses: [K-F3-14], notes: [R-Papers-049, R-Papers-050], tried: []}
+  - {id: h7,  name: "option-payoff economic test", family: h_evaluation, inputs: [OE, ID], status: script, cost_lines: 0, role: evaluation, clauses: [K-F1-3r], notes: [], tried: []}
+
+# ---------------------------------------------------------------- L1 features (MODEL-MAP §2.2)
+# available_at_rule: the PIT rule a registry.yaml entry would carry, derived from store_inputs. For
+# `proposed` features it is a PROPOSAL; INFRA-A owns the final wording at registration (A12).
+# INFRA-A-000017 (2026-11-16): all twelve are registered; features/registry.yaml carries the final rule and output
+# definition (deviations from the proposals are listed in docs/infra/features.md "vol-agent L1 features").
+features:
+  - {rank: 1,  id: vrp_gap_h, from_models: [e3, e4, b2], inputs: [OE, B1], status: registered, cost_lines: 40, depends_on: [mfiv_h, har4_log_fc_1d], clauses: [K-F3-5, K-F1-3r],
+     available_at_rule: "max of its inputs' rules: the OE chain of trade date D is usable at T iff D+1 00:00:01 UTC <= T; har4 as its own entry"}
+  - {rank: 2,  id: har4_log_fc_1d, from_models: [b2], inputs: [B1], status: registered, cost_lines: 430, clauses: [K-F1-2],
+     available_at_rule: "B1 bar open t usable iff t + 61 s <= T; the 10:00 chain value of session s is usable from s 10:01:01 ET"}
+  - {rank: 3,  id: mfiv_h, from_models: [e3], inputs: [OE], status: registered, cost_lines: 200, clauses: [K-F3-6r],
+     available_at_rule: "OE chain of trade date D usable at T iff D+1 00:00:01 UTC <= T (one-session lag at a 16:00 ET decision)"}
+  - {rank: 4,  id: vix_term_state, from_models: [e5], inputs: [ID], status: registered, cost_lines: 0, clauses: [K-F3-4],
+     available_at_rule: "as features/registry.yaml (ID row of D usable from D 16:30 America/New_York); NaN before 2013-11-15"}
+  - {rank: 5,  id: rv_ratio_d_m, from_models: [a1p], inputs: [B1], status: registered, cost_lines: 20, depends_on: [har4_log_fc_1d], clauses: [K-F1-1],
+     available_at_rule: "B1 bar open t usable iff t + 61 s <= T"}
+  - {rank: 6,  id: rs_neg_share_5d, from_models: [a5], inputs: [B1], status: registered, cost_lines: 30, clauses: [K-F3-7],
+     available_at_rule: "B1 bar open t usable iff t + 61 s <= T"}
+  - {rank: 7,  id: jump_share_22d, from_models: [a2], inputs: [B1], status: registered, cost_lines: 40, clauses: [],
+     available_at_rule: "B1 bar open t usable iff t + 61 s <= T"}
+  - {rank: 8,  id: rq_ratio, from_models: [a9], inputs: [B1], status: registered, cost_lines: 10, clauses: [],
+     available_at_rule: "B1 bar open t usable iff t + 61 s <= T"}
+  - {rank: 9,  id: skew_index, from_models: [e7], inputs: [ID], status: registered, cost_lines: 20, clauses: [K-F3-7],
+     available_at_rule: "ID SKEW row of D usable from D 16:30 America/New_York (one-session lag at a 16:00 ET decision)"}
+  - {rank: 10, id: overnight_share_22d, from_models: [a8], inputs: [B1, ES1], status: registered, cost_lines: 60, clauses: [K-F3-8],
+     available_at_rule: "B1 / ES1 bar open t usable iff t + 61 s <= T; NaN before 2010-06-07"}
+  - {rank: 11, id: rv_rth_30m, from_models: [a1], inputs: [B1], status: registered, cost_lines: 0, clauses: [],
+     available_at_rule: "as features/registry.yaml"}
+  - {rank: 12, id: days_to_next_fomc, from_models: [], inputs: [ME], status: registered, cost_lines: 0, clauses: [K-F3-10, K-F3-11],
+     available_at_rule: "as features/registry.yaml"}
+
+# ---------------------------------------------------------------- L3 payoffs
+payoffs:
+  - id: P1
+    name: "short SPXW-weekly model-free variance strip"
+    definition: "Cboe e3 weights over quoted OTM strikes of the next SPXW weekly expiry, sold at the 16:00 bid, held to PM cash settlement, delta-hedged at closes"
+    inputs: [OE, B1]
+    sample: "2011-2023 (OE SPXW)"
+    clauses: [K-F3-5, K-F3-6r, K-F3-13, K-F3-10, K-F3-11, K-F1-3r]
+    not_dead_because:
+      - "not the SPX-root monthly 1/K band (K-F3-6r)"
+      - "not ATM (K-F3-5)"
+      - "not near-the-money last-day (K-F3-13)"
+      - "not release-keyed (K-F3-10/11)"
+    gate_0x:
+      id: K0
+      rule: "unconditional gross at 0x, NW t >= 2 on its own sold strikes, at bids, dollar-weighted, on 2011-2023 AND post-2016; 2020 and 2022 reported separately; rules committed by a panel before any number is seen"
+      status: not_run
+    expected_obstacles: ["D9/DD10 tail (K-F3-6r(b): no rebound-paying hedge source found)", "engine lacks SPXW PM settlement, OE quote fills, SPXW ADV"]
+    tried: []
+
+# ---------------------------------------------------------------- L2 targets (MODEL-MAP §2.1)
+targets:
+  - {id: T1, name: "weekly variance-premium realisation", payoff: P1, scored: true, requires_gate: K0, clauses: [K-F1-3r, K-F3-5],
+     definition: "ln RV(t, E_k] - ln IV2_MF(t, E_k), E_k next SPXW PM expiry; IV2 from e3 on the decision-time-visible chain",
+     sizing: "{0, 1} short or flat, never long (K-F1-3r)", tried: []}
+  - {id: T2, name: "5-session ln RV", payoff: null, scored: false, clauses: [K-F1-1],
+     definition: "ln RV(t, t+5] on the 10:00 chain", note: "forecast quality only; maps to no book (K-F1-1)", tried: []}
+  - {id: T3, name: "1-session variance premium", payoff: P1, scored: false, report_only: true, clauses: [K-F3-13],
+     definition: "ln RV(t, t+1] - ln IV2_MF(t, next-session SPXW expiry)", note: "BLOCKED-BY-DATA for a clean test (2024-25 SPXW)", tried: []}
+
+benchmarks: [b2, b6, b7, c1-c5, c10]

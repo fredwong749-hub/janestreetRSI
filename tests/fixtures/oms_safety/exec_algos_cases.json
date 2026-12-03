@@ -1,0 +1,27 @@
+{
+  "_doc": "Hand-computed child schedules. Cap = costs.yaml participation_cap = 0.10 at the time of writing (the test asserts that and recomputes nothing from it). Tolerance: 0 lots on every child (schedules are exact integers). Extra tolerances checked in the test: uncapped TWAP max-min <= 1 lot; uncapped VWAP |cum child - Q*cum share| <= 0.5 lot.",
+  "cases": [
+    {"name": "twap_even",            "algo": "TWAP", "qty": 100, "volumes": [1000, 1000, 1000, 1000], "expect": [25, 25, 25, 25], "unscheduled": 0,
+     "why": "100/4 = 25; cap per bucket floor(0.1*1000) = 100"},
+    {"name": "twap_remainder_early", "algo": "TWAP", "qty": 10,  "volumes": [500, 500, 500],          "expect": [4, 3, 3],        "unscheduled": 0,
+     "why": "10 = 3*3 + 1, remainder lot to bucket 0"},
+    {"name": "twap_capped_rollfwd",  "algo": "TWAP", "qty": 100, "volumes": [100, 2000, 2000, 2000],  "expect": [10, 40, 25, 25], "unscheduled": 0,
+     "why": "targets 25 each; bucket 0 cap floor(0.1*100)=10, 15 rolls into bucket 1 -> 40"},
+    {"name": "twap_unschedulable",   "algo": "TWAP", "qty": 100, "volumes": [100, 100],               "expect": [10, 10],         "unscheduled": 80,
+     "why": "caps 10 + 10; 80 lots cannot be placed without breaking the cap"},
+    {"name": "vwap_profile",         "algo": "VWAP", "qty": 100, "volumes": [3000, 1000, 1000, 5000], "expect": [30, 10, 10, 50], "unscheduled": 0,
+     "why": "cum shares .3 .4 .5 1.0 -> cum targets 30 40 50 100"},
+    {"name": "vwap_rounding",        "algo": "VWAP", "qty": 7,   "volumes": [1000, 1000, 1000],       "expect": [2, 3, 2],        "unscheduled": 0,
+     "why": "cum targets rhu(7/3)=2, rhu(14/3)=5, 7"},
+    {"name": "vwap_at_cap",          "algo": "VWAP", "qty": 100, "volumes": [200, 800],               "expect": [20, 80],         "unscheduled": 0,
+     "why": "targets 20, 80 equal the caps floor(20), floor(80) exactly (boundary)"},
+    {"name": "vwap_over_cap",        "algo": "VWAP", "qty": 101, "volumes": [200, 800],               "expect": [20, 80],         "unscheduled": 1,
+     "why": "cum targets rhu(20.2)=20, 101 -> [20, 81]; bucket 1 cap 80 -> 1 lot unscheduled"},
+    {"name": "pov_10pct",            "algo": "POV",  "qty": 200, "rate": 0.10, "volumes": [1000, 55, 9, 300], "expect": [100, 5, 0, 30], "unscheduled": 65,
+     "why": "floor(100), floor(5.5), floor(0.9), floor(30); 200-135 = 65 left at end of window"},
+    {"name": "pov_completes",        "algo": "POV",  "qty": 110, "rate": 0.10, "volumes": [1000, 55, 9, 300], "expect": [100, 5, 0, 5],  "unscheduled": 0,
+     "why": "remaining caps the last bucket at 5"},
+    {"name": "pov_5pct",             "algo": "POV",  "qty": 1000, "rate": 0.05, "volumes": [1000, 1000],      "expect": [50, 50],        "unscheduled": 900,
+     "why": "floor(0.05*1000) = 50 per bucket"}
+  ]
+}

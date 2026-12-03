@@ -1,0 +1,161 @@
+{
+ "cutoff_utc": "2025-06-30T23:59:59Z",
+ "generated_at": "2026-11-09T11:20:00Z",
+ "sha256sums_lines": 14532,
+ "sources": [
+  {
+   "path": "data/raw/cboe_vx_1m/",
+   "sha256_full": "f79d5e568b06d6af7ff47e86fb96a49aabdfa19f152a56901aadededea6a13ca",
+   "rows_kept": 8167948,
+   "rows_dropped": 2531,
+   "public_file": true
+  },
+  {
+   "path": "data/raw/es_1m_vendor/",
+   "sha256_full": "49d80d5f8d829e9c7005ebfa467e32dd07a359f8ee9fe68915def58b6c2f8744",
+   "rows_kept": 5739257,
+   "rows_dropped": 9834,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/spx_1m/",
+   "sha256_full": "b6d066d7ecf761ad4df0196230a08c972e1fb5aff2a33a06f4a492ca0370a079",
+   "rows_kept": 7313636,
+   "rows_dropped": 7483,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/cboe_vx_daily/",
+   "sha256_full": "2af8f7e3099ab1e2c6d112e89b167987983a14f497a265d6c9b96396509b9ec8",
+   "rows_kept": 5382152,
+   "rows_dropped": 9704,
+   "public_file": true
+  },
+  {
+   "path": "data/raw/cme_es_daily/",
+   "sha256_full": "1a41c6f0805cc7fa5f0803868639f45bbe35b73da334ec6b67527c31fc92d7b7",
+   "rows_kept": 472698,
+   "rows_dropped": 5501,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/cboe_vx_stats/",
+   "sha256_full": "11cc689d19de3cbcfcbc28425ca506813b4440ce45460a9be5ea1ed2ba9f347e",
+   "rows_kept": 1057556,
+   "rows_dropped": 11013,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/cboe_index_daily/",
+   "sha256_full": "739bfa08d7eacf10a09b0886a651b98c998202e22e62aeb612275456153f6053",
+   "rows_kept": 963236,
+   "rows_dropped": 18139,
+   "public_file": true
+  },
+  {
+   "path": "data/raw/fred_vix/",
+   "sha256_full": "36f8a5178d885493994a0744a1a84241d41fb4722faf59acc53f11f7994e2203",
+   "rows_kept": 6542476,
+   "rows_dropped": 12593,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/fed_calendar/",
+   "sha256_full": "7474c793a426e841b0214752be4198602650af288e3506d069d34c4e1c9c8a0c",
+   "rows_kept": 2028623,
+   "rows_dropped": 4208,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/bls_calendar/",
+   "sha256_full": "39bede1b49a5651761ed31f2cce89bba7dfbb1e55aaae7559f4eddba7158a86a",
+   "rows_kept": 5462435,
+   "rows_dropped": 9580,
+   "public_file": true
+  },
+  {
+   "path": "data/raw/mps_dataset/",
+   "sha256_full": "823adb71616cd1ed99477552c34fc6301708cfd1125de9a51f59da0c764174f1",
+   "rows_kept": 352107,
+   "rows_dropped": 4026,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/nfp_surprises/",
+   "sha256_full": "e6f87c08a9125b9ed01fa4d0123222f0bde3852ee65973d95b0001c708466b00",
+   "rows_kept": 7025102,
+   "rows_dropped": 16742,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/cboe_spx_eod/",
+   "sha256_full": "fad5a26006f66cb6820010b4828497d756091e25707634d553cb04058960635e",
+   "rows_kept": 2953653,
+   "rows_dropped": 15455,
+   "public_file": true
+  },
+  {
+   "path": "data/raw/cboe_vixo_eod/",
+   "sha256_full": "38f3c8fe92c303f235a7f46cc4481a004ce391b92f3362004e7b83e5cbcac7e3",
+   "rows_kept": 2636297,
+   "rows_dropped": 909,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/spxw_1m_quotes/",
+   "sha256_full": "235ea6d98e1d95709694c5aa3c780a6b1e4998da6c0335fa2a5e44c08460af8b",
+   "rows_kept": 6629256,
+   "rows_dropped": 1279,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/spxw_marks/",
+   "sha256_full": "77336edd98595530fca26eba6d876814f72cf00e67a152dc0192d2b871acf4ec",
+   "rows_kept": 5681483,
+   "rows_dropped": 8446,
+   "public_file": true
+  },
+  {
+   "path": "data/raw/cftc_tff/",
+   "sha256_full": "fe6f5c15ce2a9f83e8fb39b2ef4f1b78ba693729dc2d6560da0d2140d0311ba9",
+   "rows_kept": 3102152,
+   "rows_dropped": 16257,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/fred_rates/",
+   "sha256_full": "a107809941cf1c7b69af006fe29adebe77d2293eb6b5498b38b8661cbd4312fa",
+   "rows_kept": 7592056,
+   "rows_dropped": 12958,
+   "public_file": false
+  },
+  {
+   "path": "data/raw/es_1m_secondary/",
+   "sha256_full": "06062bdf7644b855b23f3a85229597965ed5b8ccd974efad5ceeb6a6584f32ee",
+   "rows_kept": 6060385,
+   "rows_dropped": 13188,
+   "public_file": true,
+   "added": "2026-11-12"
+  },
+  {
+   "path": "data/raw/vx_daily_secondary/",
+   "sha256_full": "a2c808657946dd01d73297f9d10edaa0d2e76dafc2ec065b7dac639fb7812745",
+   "rows_kept": 406231,
+   "rows_dropped": 1839,
+   "public_file": false,
+   "added": "2026-11-12"
+  },
+  {
+   "path": "data/raw/odx_events/",
+   "sha256_full": "61384908e775b4afffa73c6ffa5cdc4b0c196182bd21029591fe08ce746b2bae",
+   "rows_kept": 2661289,
+   "rows_dropped": 15184,
+   "public_file": false,
+   "added": "2026-11-12"
+  }
+ ],
+ "notes": [
+  "Everything after 2025-06-30 is cut at ingest (lockbox_guard).",
+  "CUTOFF.json is judge-checked; SHA256SUMS lists every raw file."
+ ]
+}

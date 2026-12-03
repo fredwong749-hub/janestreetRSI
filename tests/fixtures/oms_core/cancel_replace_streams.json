@@ -1,0 +1,6789 @@
+{
+ "cancel/coalesce_while_replace_pending": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "pending_replace",
+    "A",
+    "A2",
+    8,
+    "4999.75"
+   ],
+   [
+    "cancel",
+    "A",
+    "pending"
+   ]
+  ]
+ },
+ "cancel/filled": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 10,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "cl_ord_id": "A.cxlX3",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    10,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "immediate"
+   ]
+  ]
+ },
+ "cancel/finished": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "4",
+    "CANCELED"
+   ],
+   [
+    "CANCELED",
+    "CANCEL_REJECT",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "cl_ord_id": "A.cxlX3",
+    "msg_type": "9",
+    "ord_status": "4",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "immediate"
+   ],
+   [
+    "cancel",
+    "A",
+    "pending"
+   ]
+  ]
+ },
+ "cancel/immediate/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "immediate"
+   ]
+  ]
+ },
+ "cancel/immediate/one_left": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    9,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 9,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    9,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "immediate"
+   ]
+  ]
+ },
+ "cancel/immediate/partial": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    3,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "immediate"
+   ]
+  ]
+ },
+ "cancel/late_full_fill/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 10,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "A.cxlX4",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "late_full_fill"
+   ]
+  ]
+ },
+ "cancel/late_full_fill/one_left": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 9,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 1,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "cl_ord_id": "A.cxlX5",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    9,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "late_full_fill"
+   ]
+  ]
+ },
+ "cancel/late_full_fill/partial": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 7,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "cl_ord_id": "A.cxlX5",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "late_full_fill"
+   ]
+  ]
+ },
+ "cancel/late_partial_fill/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "F",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    5,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 5,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 5,
+    "leaves_qty": 5,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 5,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "cancel/late_partial_fill/one_left": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 9,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 1,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "cl_ord_id": "A.cxlX5",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    9,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "cancel/late_partial_fill/partial": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "F",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    6,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 6,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 6,
+    "exec_id": "X5",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 5
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "cancel/pending/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "pending"
+   ]
+  ]
+ },
+ "cancel/pending/one_left": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    9,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 9,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    9,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "pending"
+   ]
+  ]
+ },
+ "cancel/pending/partial": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    3,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "pending"
+   ]
+  ]
+ },
+ "cancel/queued_before_ack": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "pending"
+   ],
+   [
+    "accept",
+    "A"
+   ]
+  ]
+ },
+ "cancel/queued_then_rejected": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "8",
+    "REJECTED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "8",
+    10,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "8",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "8",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "venue reject",
+    "transact_time": 1
+   }
+  ],
+  "refused": [
+   [
+    "A",
+    "queued_request",
+    "order rejected"
+   ]
+  ],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "pending"
+   ],
+   [
+    "reject",
+    "A"
+   ]
+  ]
+ },
+ "cancel/refused_while_pending_reject_mode": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ]
+  ],
+  "final": {
+   "A": [
+    "6",
+    10,
+    0,
+    10,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   }
+  ],
+  "refused": [
+   [
+    "A",
+    "cancel",
+    "request already pending"
+   ]
+  ],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "pending_cancel",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "reject"
+   ]
+  ]
+ },
+ "cancel/reject/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "CANCEL_REJECT",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "A": [
+    "0",
+    10,
+    0,
+    10,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "cl_ord_id": "A.cxlX3",
+    "msg_type": "9",
+    "ord_status": "0",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "reject"
+   ]
+  ]
+ },
+ "cancel/reject/one_left": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "CANCEL_REJECT",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    10,
+    9,
+    1,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 9,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 9,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 1,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "A.cxlX4",
+    "msg_type": "9",
+    "ord_status": "1",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    9,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "reject"
+   ]
+  ]
+ },
+ "cancel/reject/partial": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "CANCEL_REJECT",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    10,
+    3,
+    7,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "A.cxlX4",
+    "msg_type": "9",
+    "ord_status": "1",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "cancel",
+    "A",
+    "reject"
+   ]
+  ]
+ },
+ "replace/below_filled": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "CANCEL_REJECT",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    10,
+    5,
+    5,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 5,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 5,
+    "leaves_qty": 5,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "cl_ord_id": "A.cxlX3",
+    "msg_type": "9",
+    "ord_status": "1",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    5,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    4,
+    "4999.75",
+    "pending"
+   ]
+  ]
+ },
+ "replace/duplicate_new_id": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "CANCEL_REJECT",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "A": [
+    "0",
+    10,
+    0,
+    10,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "cl_ord_id": "A.cxlX2",
+    "msg_type": "9",
+    "ord_status": "0",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A",
+    8,
+    "4999.75",
+    "immediate"
+   ]
+  ]
+ },
+ "replace/finished": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "4",
+    "CANCELED"
+   ],
+   [
+    "CANCELED",
+    "CANCEL_REJECT",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    10,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "cl_ord_id": "A.cxlX3",
+    "msg_type": "9",
+    "ord_status": "4",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "cancel",
+    "A",
+    "immediate"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "pending"
+   ]
+  ]
+ },
+ "replace/immediate/chained": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "5",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "5",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    9,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 8,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A3",
+    "cum_qty": 0,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 9,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 9,
+    "orig_cl_ord_id": "A2",
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A3",
+    "cum_qty": 0,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 9,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "immediate"
+   ],
+   [
+    "replace",
+    "A",
+    "A3",
+    9,
+    "5000.00",
+    "immediate"
+   ],
+   [
+    "cancel",
+    "A",
+    "immediate"
+   ]
+  ]
+ },
+ "replace/immediate/market": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "5",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "B": [
+    "0",
+    6,
+    0,
+    6,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 4,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 6,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 6,
+    "orig_cl_ord_id": "B",
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 2
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "B"
+   ],
+   [
+    "accept",
+    "B"
+   ],
+   [
+    "replace",
+    "B",
+    "B2",
+    6,
+    null,
+    "immediate"
+   ]
+  ]
+ },
+ "replace/immediate/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "5",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "A": [
+    "0",
+    8,
+    0,
+    8,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 8,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "immediate"
+   ]
+  ]
+ },
+ "replace/immediate/partial_to_cum": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "5",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    3,
+    3,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 3,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    3,
+    "4999.75",
+    "immediate"
+   ]
+  ]
+ },
+ "replace/immediate/partial_up": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "5",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    12,
+    3,
+    9,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 9,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 12,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    12,
+    "4999.75",
+    "immediate"
+   ]
+  ]
+ },
+ "replace/late_full_fill/chained": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 10,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "A.cxlX4",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   },
+   {
+    "cl_ord_id": "A.cxlX5",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   },
+   {
+    "cl_ord_id": "A.cxlX6",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "late_full_fill"
+   ],
+   [
+    "replace",
+    "A",
+    "A3",
+    9,
+    "5000.00",
+    "late_full_fill"
+   ],
+   [
+    "cancel",
+    "A",
+    "late_full_fill"
+   ]
+  ]
+ },
+ "replace/late_full_fill/market": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "B": [
+    "2",
+    4,
+    4,
+    0,
+    "20.0000000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 4,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 4,
+    "orig_cl_ord_id": "B",
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "20.0000000000",
+    "cl_ord_id": "B",
+    "cum_qty": 4,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "VX",
+    "last_px": "20",
+    "last_qty": 4,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 4,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "B.cxlX4",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "B",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "B"
+   ],
+   [
+    "accept",
+    "B"
+   ],
+   [
+    "replace",
+    "B",
+    "B2",
+    6,
+    null,
+    "late_full_fill"
+   ]
+  ]
+ },
+ "replace/late_full_fill/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 10,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "A.cxlX4",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "late_full_fill"
+   ]
+  ]
+ },
+ "replace/late_full_fill/partial_to_cum": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 7,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "cl_ord_id": "A.cxlX5",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    3,
+    "4999.75",
+    "late_full_fill"
+   ]
+  ]
+ },
+ "replace/late_full_fill/partial_up": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "FILLED"
+   ],
+   [
+    "FILLED",
+    "CANCEL_REJECT",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    10,
+    10,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 10,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 7,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "cl_ord_id": "A.cxlX5",
+    "msg_type": "9",
+    "ord_status": "2",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    12,
+    "4999.75",
+    "late_full_fill"
+   ]
+  ]
+ },
+ "replace/late_partial_fill/chained": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "F",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    9,
+    7,
+    0,
+    "5000.1428571429"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 5,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 5,
+    "leaves_qty": 5,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 5,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 3,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A3",
+    "cum_qty": 5,
+    "exec_id": "X5",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 3,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A2",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 5
+   },
+   {
+    "avg_px": "5000.1666666667",
+    "cl_ord_id": "A2",
+    "cum_qty": 6,
+    "exec_id": "X6",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "4999.75",
+    "last_qty": 1,
+    "leaves_qty": 2,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 8,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 6
+   },
+   {
+    "avg_px": "5000.1666666667",
+    "cl_ord_id": "A3",
+    "cum_qty": 6,
+    "exec_id": "X7",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 3,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 9,
+    "orig_cl_ord_id": "A2",
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 7
+   },
+   {
+    "avg_px": "5000.1666666667",
+    "cl_ord_id": "A3",
+    "cum_qty": 6,
+    "exec_id": "X8",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 3,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 9,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 8
+   },
+   {
+    "avg_px": "5000.1428571429",
+    "cl_ord_id": "A3",
+    "cum_qty": 7,
+    "exec_id": "X9",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.00",
+    "last_qty": 1,
+    "leaves_qty": 2,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 9,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 9
+   },
+   {
+    "avg_px": "5000.1428571429",
+    "cl_ord_id": "A3",
+    "cum_qty": 7,
+    "exec_id": "X10",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 9,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 10
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "late_partial_fill"
+   ],
+   [
+    "replace",
+    "A",
+    "A3",
+    9,
+    "5000.00",
+    "late_partial_fill"
+   ],
+   [
+    "cancel",
+    "A",
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "replace/late_partial_fill/market": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "B": [
+    "1",
+    6,
+    2,
+    4,
+    "20.0000000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 4,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 4,
+    "orig_cl_ord_id": "B",
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "20.0000000000",
+    "cl_ord_id": "B",
+    "cum_qty": 2,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "VX",
+    "last_px": "20",
+    "last_qty": 2,
+    "leaves_qty": 2,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 4,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "20.0000000000",
+    "cl_ord_id": "B2",
+    "cum_qty": 2,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 6,
+    "orig_cl_ord_id": "B",
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "B"
+   ],
+   [
+    "accept",
+    "B"
+   ],
+   [
+    "replace",
+    "B",
+    "B2",
+    6,
+    null,
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "replace/late_partial_fill/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    8,
+    5,
+    3,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 5,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 5,
+    "leaves_qty": 5,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 5,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 3,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "replace/late_partial_fill/partial_to_cum": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "CANCEL_REJECT",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    10,
+    6,
+    4,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 6,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "cl_ord_id": "A2",
+    "msg_type": "9",
+    "ord_status": "1",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    3,
+    "4999.75",
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "replace/late_partial_fill/partial_up": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    12,
+    6,
+    6,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 6,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 6,
+    "exec_id": "X5",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 6,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 12,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 5
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    12,
+    "4999.75",
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "replace/late_partial_fill_overtakes_qty": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "CANCEL_REJECT",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    10,
+    6,
+    4,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 6,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "cl_ord_id": "A2",
+    "msg_type": "9",
+    "ord_status": "1",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    5,
+    "4999.75",
+    "late_partial_fill"
+   ]
+  ]
+ },
+ "replace/pending/chained": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "4",
+    "CANCELED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "4",
+    9,
+    0,
+    0,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 8,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A3",
+    "cum_qty": 0,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 8,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A2",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A3",
+    "cum_qty": 0,
+    "exec_id": "X5",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 9,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 9,
+    "orig_cl_ord_id": "A2",
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 5
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A3",
+    "cum_qty": 0,
+    "exec_id": "X6",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 9,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 9,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 6
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A3",
+    "cum_qty": 0,
+    "exec_id": "X7",
+    "exec_ref_id": null,
+    "exec_type": "4",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "4",
+    "order_qty": 9,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.00",
+    "side": "1",
+    "text": "",
+    "transact_time": 7
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "pending"
+   ],
+   [
+    "replace",
+    "A",
+    "A3",
+    9,
+    "5000.00",
+    "pending"
+   ],
+   [
+    "cancel",
+    "A",
+    "pending"
+   ]
+  ]
+ },
+ "replace/pending/market": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "B": [
+    "0",
+    6,
+    0,
+    6,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 4,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 4,
+    "orig_cl_ord_id": "B",
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B2",
+    "cum_qty": 0,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 6,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 6,
+    "orig_cl_ord_id": "B",
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "B"
+   ],
+   [
+    "accept",
+    "B"
+   ],
+   [
+    "replace",
+    "B",
+    "B2",
+    6,
+    null,
+    "pending"
+   ]
+  ]
+ },
+ "replace/pending/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "A": [
+    "0",
+    8,
+    0,
+    8,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 8,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "pending"
+   ]
+  ]
+ },
+ "replace/pending/partial_to_cum": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "2",
+    3,
+    3,
+    0,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 0,
+    "msg_type": "8",
+    "ord_status": "2",
+    "order_qty": 3,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    3,
+    "4999.75",
+    "pending"
+   ]
+  ]
+ },
+ "replace/pending/partial_up": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    12,
+    3,
+    9,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 9,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 12,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    12,
+    "4999.75",
+    "pending"
+   ]
+  ]
+ },
+ "replace/queued_before_ack": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "F",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "5",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    8,
+    5,
+    3,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 5,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 5,
+    "leaves_qty": 5,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 5,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "5",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 3,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 8,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "4999.75",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "late_partial_fill"
+   ],
+   [
+    "accept",
+    "A"
+   ]
+  ]
+ },
+ "replace/refused_while_pending": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ]
+  ],
+  "final": {
+   "A": [
+    "6",
+    10,
+    0,
+    10,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   }
+  ],
+  "refused": [
+   [
+    "A",
+    "replace",
+    "request already pending"
+   ]
+  ],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "pending_cancel",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "immediate"
+   ]
+  ]
+ },
+ "replace/reject/chained": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "CANCEL_REJECT",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "CANCEL_REJECT",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "6",
+    "PENDING_CANCEL"
+   ],
+   [
+    "PENDING_CANCEL",
+    "CANCEL_REJECT",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "A": [
+    "0",
+    10,
+    0,
+    10,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "cl_ord_id": "A2",
+    "msg_type": "9",
+    "ord_status": "0",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A3",
+    "cum_qty": 0,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "A3",
+    "msg_type": "9",
+    "ord_status": "0",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X4",
+    "exec_ref_id": null,
+    "exec_type": "6",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "6",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 4
+   },
+   {
+    "cl_ord_id": "A.cxlX5",
+    "msg_type": "9",
+    "ord_status": "0",
+    "orig_cl_ord_id": "A",
+    "response_to": "1",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "reject"
+   ],
+   [
+    "replace",
+    "A",
+    "A3",
+    9,
+    "5000.00",
+    "reject"
+   ],
+   [
+    "cancel",
+    "A",
+    "reject"
+   ]
+  ]
+ },
+ "replace/reject/market": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "CANCEL_REJECT",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "B": [
+    "0",
+    4,
+    0,
+    4,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 4,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "B2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "VX",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 4,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 4,
+    "orig_cl_ord_id": "B",
+    "poss_dup": false,
+    "price": null,
+    "side": "2",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "cl_ord_id": "B2",
+    "msg_type": "9",
+    "ord_status": "0",
+    "orig_cl_ord_id": "B",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "B"
+   ],
+   [
+    "accept",
+    "B"
+   ],
+   [
+    "replace",
+    "B",
+    "B2",
+    6,
+    null,
+    "reject"
+   ]
+  ]
+ },
+ "replace/reject/new": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "CANCEL_REJECT",
+    "NEW"
+   ]
+  ],
+  "final": {
+   "A": [
+    "0",
+    10,
+    0,
+    10,
+    "0"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A2",
+    "cum_qty": 0,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "cl_ord_id": "A2",
+    "msg_type": "9",
+    "ord_status": "0",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    8,
+    "4999.75",
+    "reject"
+   ]
+  ]
+ },
+ "replace/reject/partial_to_cum": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "CANCEL_REJECT",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    10,
+    3,
+    7,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "A2",
+    "msg_type": "9",
+    "ord_status": "1",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    3,
+    "4999.75",
+    "reject"
+   ]
+  ]
+ },
+ "replace/reject/partial_up": {
+  "edges": [
+   [
+    "PENDING_NEW",
+    "0",
+    "NEW"
+   ],
+   [
+    "NEW",
+    "F",
+    "PARTIALLY_FILLED"
+   ],
+   [
+    "PARTIALLY_FILLED",
+    "E",
+    "PENDING_REPLACE"
+   ],
+   [
+    "PENDING_REPLACE",
+    "CANCEL_REJECT",
+    "PARTIALLY_FILLED"
+   ]
+  ],
+  "final": {
+   "A": [
+    "1",
+    10,
+    3,
+    7,
+    "5000.2500000000"
+   ]
+  },
+  "messages": [
+   {
+    "avg_px": "0",
+    "cl_ord_id": "A",
+    "cum_qty": 0,
+    "exec_id": "X1",
+    "exec_ref_id": null,
+    "exec_type": "0",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 10,
+    "msg_type": "8",
+    "ord_status": "0",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 1
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A",
+    "cum_qty": 3,
+    "exec_id": "X2",
+    "exec_ref_id": null,
+    "exec_type": "F",
+    "instrument": "ES",
+    "last_px": "5000.25",
+    "last_qty": 3,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "1",
+    "order_qty": 10,
+    "orig_cl_ord_id": null,
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 2
+   },
+   {
+    "avg_px": "5000.2500000000",
+    "cl_ord_id": "A2",
+    "cum_qty": 3,
+    "exec_id": "X3",
+    "exec_ref_id": null,
+    "exec_type": "E",
+    "instrument": "ES",
+    "last_px": null,
+    "last_qty": 0,
+    "leaves_qty": 7,
+    "msg_type": "8",
+    "ord_status": "E",
+    "order_qty": 10,
+    "orig_cl_ord_id": "A",
+    "poss_dup": false,
+    "price": "5000.25",
+    "side": "1",
+    "text": "",
+    "transact_time": 3
+   },
+   {
+    "cl_ord_id": "A2",
+    "msg_type": "9",
+    "ord_status": "1",
+    "orig_cl_ord_id": "A",
+    "response_to": "2",
+    "text": "too late / refused"
+   }
+  ],
+  "refused": [],
+  "steps": [
+   [
+    "submit",
+    "A"
+   ],
+   [
+    "accept",
+    "A"
+   ],
+   [
+    "fill",
+    "A",
+    3,
+    "5000.25"
+   ],
+   [
+    "replace",
+    "A",
+    "A2",
+    12,
+    "4999.75",
+    "reject"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "description": "Hand-written FIX session with hand-computed final positions/cash (multiplier 1, cash = -signed_qty*px). G1: buy 10 ES, fills 4@5000.00 (X1) and 6@4999.50 (X2), X1 busted, X2 corrected to 5@4999.75 -> long 5, cash -24998.75, PARTIALLY_FILLED cum 5 avg 4999.75. G2: sell 3 VX filled 3@20.05 -> short 3, cash +60.15. G3 rejected.",
+  "orders": [
+    {"cl_ord_id": "G1", "instrument": "ES", "side": "1", "qty": 10, "ord_type": "2", "limit_price": "5000.00", "tif": "0"},
+    {"cl_ord_id": "G2", "instrument": "VX", "side": "2", "qty": 3, "ord_type": "2", "limit_price": "20.00", "tif": "0"},
+    {"cl_ord_id": "G3", "instrument": "ES", "side": "2", "qty": 2, "ord_type": "1", "limit_price": null, "tif": "0"}
+  ],
+  "messages": [
+    {"msg_type": "8", "exec_id": "N1", "exec_type": "0", "ord_status": "0", "cl_ord_id": "G1", "instrument": "ES", "side": "1", "order_qty": 10, "cum_qty": 0, "leaves_qty": 10, "avg_px": "0", "price": "5000.00"},
+    {"msg_type": "8", "exec_id": "N2", "exec_type": "0", "ord_status": "0", "cl_ord_id": "G2", "instrument": "VX", "side": "2", "order_qty": 3, "cum_qty": 0, "leaves_qty": 3, "avg_px": "0", "price": "20.00"},
+    {"msg_type": "8", "exec_id": "R3", "exec_type": "8", "ord_status": "8", "cl_ord_id": "G3", "instrument": "ES", "side": "2", "order_qty": 2, "cum_qty": 0, "leaves_qty": 0, "avg_px": "0", "text": "price band"},
+    {"msg_type": "8", "exec_id": "X1", "exec_type": "F", "ord_status": "1", "cl_ord_id": "G1", "instrument": "ES", "side": "1", "order_qty": 10, "cum_qty": 4, "leaves_qty": 6, "avg_px": "5000.00", "last_qty": 4, "last_px": "5000.00"},
+    {"msg_type": "8", "exec_id": "X1", "exec_type": "F", "ord_status": "1", "cl_ord_id": "G1", "instrument": "ES", "side": "1", "order_qty": 10, "cum_qty": 4, "leaves_qty": 6, "avg_px": "5000.00", "last_qty": 4, "last_px": "5000.00", "poss_dup": true},
+    {"msg_type": "8", "exec_id": "X2", "exec_type": "F", "ord_status": "2", "cl_ord_id": "G1", "instrument": "ES", "side": "1", "order_qty": 10, "cum_qty": 10, "leaves_qty": 0, "avg_px": "4999.70", "last_qty": 6, "last_px": "4999.50"},
+    {"msg_type": "8", "exec_id": "X3", "exec_type": "F", "ord_status": "2", "cl_ord_id": "G2", "instrument": "VX", "side": "2", "order_qty": 3, "cum_qty": 3, "leaves_qty": 0, "avg_px": "20.05", "last_qty": 3, "last_px": "20.05"},
+    {"msg_type": "8", "exec_id": "H1", "exec_type": "H", "ord_status": "1", "cl_ord_id": "G1", "instrument": "ES", "side": "1", "order_qty": 10, "cum_qty": 6, "leaves_qty": 4, "avg_px": "4999.50", "exec_ref_id": "X1"},
+    {"msg_type": "8", "exec_id": "X2", "exec_type": "F", "ord_status": "2", "cl_ord_id": "G1", "instrument": "ES", "side": "1", "order_qty": 10, "cum_qty": 10, "leaves_qty": 0, "avg_px": "4999.70", "last_qty": 6, "last_px": "4999.50", "poss_dup": true},
+    {"msg_type": "8", "exec_id": "C1", "exec_type": "G", "ord_status": "1", "cl_ord_id": "G1", "instrument": "ES", "side": "1", "order_qty": 10, "cum_qty": 5, "leaves_qty": 5, "avg_px": "4999.75", "last_qty": 5, "last_px": "4999.75", "exec_ref_id": "X2"},
+    {"msg_type": "8", "exec_id": "H1", "exec_type": "H", "ord_status": "1", "cl_ord_id": "G1", "instrument": "ES", "side": "1", "order_qty": 10, "cum_qty": 6, "leaves_qty": 4, "avg_px": "4999.50", "exec_ref_id": "X1", "poss_dup": true}
+  ],
+  "expected": {
+    "positions": {"ES": 5, "VX": -3},
+    "cash": {"ES": "-24998.75", "VX": "60.15"},
+    "orders": {
+      "G1": ["1", 10, 5, 5, "4999.7500000000"],
+      "G2": ["2", 3, 3, 0, "20.0500000000"],
+      "G3": ["8", 2, 0, 0, "0"]
+    },
+    "outcomes": ["applied", "applied", "applied", "applied", "duplicate", "applied", "applied", "applied", "duplicate", "applied", "duplicate"]
+  }
+}

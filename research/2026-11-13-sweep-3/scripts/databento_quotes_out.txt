@@ -1,0 +1,26 @@
+# Databento metadata.get_cost / get_billable_size (free, read-only), run 2026-11-14 03:40-03:50 UTC (2026-11-13 PST) by scripts/quote.sh; end dates exclusive; no batch.submit_job, no timeseries.get_range.
+# label|dataset|schema|symbols|stype_in|start|end|USD|billable bytes
+Q3|OPRA.PILLAR|ohlcv-1d|SPXW.OPT|parent|2020-01-01|2025-07-01|USD 217.845001816750|bytes 389848816
+Q4|OPRA.PILLAR|ohlcv-1d|SPXW.OPT|parent|2022-07-01|2025-07-01|USD 135.964237153530|bytes 243317480
+Q5|OPRA.PILLAR|cbbo-1m|SPXW.OPT|parent|2022-07-01|2025-07-01|USD 655.213575065136|bytes 351765109600
+Q6|OPRA.PILLAR|cbbo-1m|SPXW.OPT|parent|2024-07-01|2025-07-01|USD 246.308548450470|bytes 132235895040
+Q7|XCBF.PITCH|ohlcv-1m|VX.FUT|parent|2018-11-04|2025-07-01|USD 1756.327096372843|bytes 754336744
+Q8|XCBF.PITCH|ohlcv-1m|VX.c.0|continuous|2018-11-04|2025-07-01|USD 309.480000287294|bytes 132920648
+Q9|XCBF.PITCH|bbo-1m|VX.FUT|parent|2018-11-04|2025-07-01|USD 3365.808740258217|bytes 4015566240
+Q10|OPRA.PILLAR|statistics|SPX.OPT|parent|2020-01-01|2025-07-01|USD 50.227728784084|bytes 4902873920
+Q11|OPRA.PILLAR|statistics|SPXW.OPT|parent|2020-01-01|2025-07-01|USD 104.606604278088|bytes 10210953280
+Q12|OPRA.PILLAR|ohlcv-1d|SPX.OPT|parent|2013-04-01|2020-01-01|USD 39.822131395340|bytes 71264480
+Q13|OPRA.PILLAR|cbbo-1m|SPX.OPT|parent|2013-04-01|2020-01-01|USD 296.457159519196|bytes 159159225600
+Q14|GLBX.MDP3|trades|ES.c.0|continuous|2014-01-01|2025-07-01|USD 1222.837205171585|bytes 46893266112
+Q15|GLBX.MDP3|ohlcv-1m|VX.c.0|continuous|2018-11-04|2025-07-01|USD {"detail":{"case":"symbology_invalid_request","message":"None of the symbols could be resolved","status_code":422,"docs":"https://databento.com/docs/api-reference-historical/basics/symbology","payload":null}}|bytes {"detail":{"case":"symbology_invalid_request","message":"None of the symbols could be resolved","status_code":422,"docs":"https://databento.com/docs/api-reference-historical/basics/symbology","payload":null}}
+Q16|OPRA.PILLAR|cbbo-1m|VIX.OPT|parent|2020-01-01|2025-07-01|USD 69.664805233479|bytes 37401007520
+Q17|OPRA.PILLAR|ohlcv-1d|VIX.OPT|parent|2013-04-01|2025-07-01|USD 28.694164752960|bytes 51350208
+Q18|XCBF.PITCH|ohlcv-1m|VX.c.0|continuous|2022-07-01|2025-07-01|USD 132.500007748604|bytes 56908320
+Q19|XCBF.PITCH|ohlcv-1m|VX.c.0,VX.c.1|continuous|2018-11-04|2025-07-01|USD 599.052794277668|bytes 257291216
+Q20|GLBX.MDP3|trades|ES.c.0|continuous|2022-07-01|2025-07-01|USD 409.996927678585|bytes 15722530320
+Q21|GLBX.MDP3|ohlcv-1h|ES.c.0|continuous|2014-01-01|2025-07-01|USD 0.672126114368|bytes 3798368
+Q22|OPRA.PILLAR|cbbo-1m|SPX.OPT|parent|2025-01-02|2025-01-03|USD 0.468313694000|bytes 251424000
+Q23|XCBF.PITCH|ohlcv-1d|VX.FUT|parent|2018-11-04|2025-07-01|USD 57.532243430614|bytes 6863864
+Q24|OPRA.PILLAR|cbbo-1m|SPX.OPT|parent|2022-07-14|2022-07-15|USD 0.446346402168|bytes 239630400
+Q25|OPRA.PILLAR|cbbo-1m|SPXW.OPT|parent|2025-01-02|2025-01-03|USD 0.994201004505|bytes 533757600
+Q26|OPRA.PILLAR|cbbo-1m|SPX.OPT|parent|2024-06-20|2024-06-21|USD 0.490401685238|bytes 263282400

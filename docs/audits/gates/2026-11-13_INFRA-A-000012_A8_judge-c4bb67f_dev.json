@@ -1,0 +1,302 @@
+{
+ "ts": "2026-11-13T11:37:07+00:00",
+ "judge_root": "/home/fredw/orca/workspaces/harness-eval-dev/judge-quotes",
+ "workspace": "/home/fredw/orca/workspaces/quant-vol-rsi/infra-a-quotes",
+ "argv": [
+  "/home/fredw/orca/workspaces/harness-eval-dev/judge-quotes/eval/run.py",
+  "--component",
+  "A",
+  "--workspace",
+  "/home/fredw/orca/workspaces/quant-vol-rsi/infra-a-quotes",
+  "--only",
+  "A8",
+  "--parallel",
+  "1",
+  "--allow-unverified",
+  "--json",
+  "/tmp/claude-1000/-home-fredw-orca-workspaces-harness-eval-dev-judge-quotes/fc061616-7edf-43c5-8b27-cd93896ca8a3/scratchpad/devA_A8.json"
+ ],
+ "filtered": [
+  "A8"
+ ],
+ "components": {
+  "A": {
+   "title": "Data Infra",
+   "version": "2.1",
+   "pass": 1,
+   "total": 1,
+   "scored_total": 1,
+   "not_implemented": 0,
+   "full_marks": false,
+   "filtered": [
+    "A8"
+   ],
+   "items": [
+    {
+     "id": "A8",
+     "title": "期货金标准：VX 到期日历与 Cboe SOQ 对照；连续合约拼接（unadjusted/absolute/ratio）手算对照；ES 季度 roll 日历",
+     "threshold": "全部精确到 1e-6；到期日 100% 匹配",
+     "status": "PASS",
+     "detail": "VX: 159 expiries, 159 contracts' final settlements and 3 continuous methods match; ES: 65 contracts on the judge calendar (68 quarters 2010-2026), 61 expired with SOQ truncation + final daily row, next-contract RTH complete on 61 expiry Fridays, ES.c.0 splice 5209544 minutes 0 breaks over 61 rolls, final settlement at the SPX.SET on 61/61 expired contracts (player es_final_settlement to the cent, 0 beyond 2 % of the last-session range, max offset 0.6 %, available 10:30 ET); options: 2612412 rows / 53794 contracts 2020-01-02..2025-06-30, SPX-root expiries on 66/66 SPX.SET dates, ids/strike/days_to_expiry/available_ts consistent on every row; quotes: 336310771 rows / 58932 contracts on 132/132 purchased days (122 regular: 405-minute grid, 100.0% contract-days complete in raw; canonical + quarantine = raw), ids/days_to_expiry/available_ts consistent, marks = first/last samples of the windows",
+     "metrics": {
+      "contracts_in_raw": 159,
+      "expiry_mismatches": [],
+      "final_settlement_mismatches": [],
+      "final_settlement_missing_in_source": [
+       "2013-01-16",
+       "2013-02-13",
+       "2013-03-20",
+       "2013-04-17"
+      ],
+      "continuous_unadjusted": {
+       "player_n": 3145,
+       "judge_n": 3145
+      },
+      "continuous_absolute": {
+       "player_n": 3145,
+       "judge_n": 3145
+      },
+      "continuous_ratio": {
+       "player_n": 3145,
+       "judge_n": 3145
+      },
+      "es_contracts": 65,
+      "es_judge_expiries": 68,
+      "es_expiries_present": 65,
+      "es_expiry_mismatches": [],
+      "es_expired": 61,
+      "es_soq_minute_prints_flagged_closed": 2,
+      "es_soq_violations": [],
+      "es_daily_final_row_violations": [],
+      "es_expiry_fridays": 61,
+      "es_next_contract_rth_incomplete": [],
+      "es_splice": {
+       "compared": 5209544,
+       "matched": 5209544,
+       "breaks": 0,
+       "rolls": 61,
+       "max_roll_gap_hours": 56.52,
+       "identity_mismatch": 0,
+       "contracts_held": 62
+      },
+      "es_set_rows": 210,
+      "es_set_quarterly_rows": 70,
+      "es_set_window": [
+       "2008-01-18",
+       "2025-06-20"
+      ],
+      "es_set_expiries_checked": 61,
+      "es_set_present": 61,
+      "es_set_missing": [],
+      "es_set_ambiguous": [],
+      "es_set_mislabelled": [],
+      "es_set_player_mismatches": [],
+      "es_set_player_errors": [],
+      "es_set_range_checked": 61,
+      "es_set_range_max_offset_pct": 0.6,
+      "es_set_range_outliers_2pct": [],
+      "es_set_range_beyond_5pct": [],
+      "es_set_no_last_session_range": [],
+      "es_set_availability_violations": [],
+      "es_set_sources": [
+       "cboe.spx_settlement"
+      ],
+      "es_set_source_documented": [
+       "cboe.spx_settlement"
+      ],
+      "options": {
+       "rows": 2612412,
+       "instruments": 53794,
+       "roots_rows": {
+        "SPX": 2612412
+       },
+       "window": [
+        "2020-01-02",
+        "2025-06-30"
+       ],
+       "set_dates_in_window": 66,
+       "set_dates_covered": 66,
+       "set_coverage": 1.0,
+       "set_coverage_min": 0.95,
+       "set_dates_uncovered": [],
+       "bad_ids": {},
+       "violations": {
+        "id_unparsed_rows": 0,
+        "root_mismatch": 0,
+        "expiry_mismatch": 0,
+        "cp_mismatch": 0,
+        "strike_roundtrip": 0,
+        "days_to_expiry": 0,
+        "event_time_not_midnight": 0,
+        "row_after_expiry": 0,
+        "available_ts": 0,
+        "source": 0,
+        "null_option_field": 0
+       },
+       "examples": {},
+       "rules": {
+        "available_ts_minus_event_time_s": 86401,
+        "source": "databento.opra.spx_ohlcv_1d",
+        "id": "^SPXO\\.(SPX|SPXW)\\.(\\d{4}-\\d{2}-\\d{2})\\.([CP])\\.(\\d+(?:\\.\\d+)?)$"
+       }
+      },
+      "quotes": {
+       "rows": 336310771,
+       "contracts": 58932,
+       "days_expected": 132,
+       "days_source": "/home/fredw/quant/data/raw/databento/opra_spx_cbbo-1m_cycledays_2020-2025.json",
+       "days_notes": {
+        "sidecar_minus_contract": [],
+        "contract_minus_sidecar": []
+       },
+       "days_present": 132,
+       "days_missing": [],
+       "regular_days": 122,
+       "irregular_days": 10,
+       "regular_days_with_missing_minutes": {},
+       "regular_full_grid_share": 1.0,
+       "short_examples": [],
+       "raw_grid": {
+        "file": "/home/fredw/quant/data/raw/databento/opra_spx_cbbo-1m_cycledays_2020-2025.parquet",
+        "rows_on_purchased_days": 336991556,
+        "rows_off_purchased_days": 0,
+        "rows_not_counted": {
+         "null_symbol": 0,
+         "unparsed_symbol": 0,
+         "non_spx_root": 0
+        },
+        "days_out_of_order": [],
+        "regular_contract_days": 752332,
+        "regular_complete_in_raw": 752332,
+        "regular_complete_in_canonical": 708925,
+        "canonical_full_grid_share": 0.94345,
+        "quarantine": {
+         "file": "/home/fredw/orca/workspaces/quant-vol-rsi/infra-a-quotes/data/quarantine/quarantine.parquet",
+         "quote_rows": 680785,
+         "no_raw_row_ref": 0,
+         "ref_not_raw_file": 0,
+         "duplicate_raw_row_ref": 0,
+         "examples": {},
+         "reasons": {
+          "empty_book": 127386,
+          "nonpositive_ask": 539920,
+          "null_ask": 13479
+         }
+        },
+        "unbalanced_days": {},
+        "unbalanced_contract_days": 0,
+        "unbalanced_contract_day_examples": [],
+        "other_reasons_regular": {}
+       },
+       "duplicate_sample_times": 0,
+       "rows_per_day": {
+        "min": 1589211,
+        "max": 3443482
+       },
+       "violations": {
+        "id_unparsed_rows": 0,
+        "non_spx_root": 0,
+        "root_mismatch": 0,
+        "expiry_mismatch": 0,
+        "cp_mismatch": 0,
+        "strike_roundtrip": 0,
+        "null_option_field": 0,
+        "days_to_expiry": 0,
+        "row_after_expiry": 0,
+        "available_ts": 0,
+        "source": 0,
+        "null_quote": 0,
+        "off_grid": 0,
+        "off_purchased_day": 0
+       },
+       "examples": {},
+       "bad_ids": {},
+       "rules": {
+        "time_window_et": "08:00..17:01",
+        "regular_until": "2025-01-21",
+        "regular_grid_et": "09:31..16:15",
+        "grid_minutes": 405,
+        "open_window_et": "09:31..09:35 (first)",
+        "close_window_et": "16:00..16:15 (last)",
+        "available_minus_event_s": 1,
+        "source": "databento.opra.spx_cbbo_1m",
+        "min_daily_match": 0.99,
+        "min_full_grid": 0.95
+       },
+       "daily_match": {
+        "pairs": 244588,
+        "matched": 244588,
+        "share": 1.0,
+        "unmatched_examples": [],
+        "daily_contracts_on_purchased_days": 41947,
+        "of_which_quoted_somewhere": 41947
+       },
+       "marks": {
+        "rows": 1659301,
+        "by_sample": {
+         "open": 829744,
+         "close": 829557
+        },
+        "sources": [
+         "databento.opra.spx_cbbo_1m"
+        ],
+        "violations": {
+         "id_unparsed_rows": 0,
+         "non_spx_root": 0,
+         "root_mismatch": 0,
+         "expiry_mismatch": 0,
+         "cp_mismatch": 0,
+         "strike_roundtrip": 0,
+         "null_option_field": 0,
+         "days_to_expiry": 0,
+         "row_after_expiry": 0,
+         "available_ts": 0,
+         "source": 0,
+         "null_quote": 0,
+         "sample_value": 0,
+         "sample_time": 0,
+         "duplicate_sample": 0,
+         "marks_without_1m_row": 0,
+         "marks_value_mismatch": 0,
+         "marks_not_first_last": 0,
+         "sample_missing_in_marks": 0
+        },
+        "examples": {},
+        "both_marks_share": {
+         "min": 0.9745,
+         "median": 0.99975
+        },
+        "both_marks_share_by_day_lowest": {
+         "2025-05-16": 0.9745,
+         "2022-07-18": 0.9878,
+         "2025-06-20": 0.9924,
+         "2025-06-23": 0.9925,
+         "2025-03-21": 0.9926,
+         "2025-02-21": 0.9928,
+         "2025-03-24": 0.9934,
+         "2025-04-17": 0.994,
+         "2025-02-24": 0.9941,
+         "2025-04-21": 0.9948
+        }
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 299.55,
+     "peak_rss_mb": 3030.9,
+     "judge_rss_mb": 3030.9,
+     "player_rss_mb": 1045.5
+    }
+   ],
+   "peak_rss_mb": 3030.9,
+   "peak_rss_budget_mb": 8192
+  }
+ },
+ "evaluator": "UNVERIFIED_EVALUATOR",
+ "ledger": {
+  "path": "/home/fredw/orca/workspaces/harness-eval-dev/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "canonical": true,
+  "canonical_path": "/home/fredw/orca/workspaces/harness-eval-dev/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "status": "NOT_INITIALIZED"
+ }
+}

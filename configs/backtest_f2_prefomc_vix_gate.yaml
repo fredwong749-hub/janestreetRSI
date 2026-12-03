@@ -1,0 +1,15 @@
+# F2-000012 (refocus trial T3) run config: VIX-gated pre-FOMC long ES.c.0, full public window, costs-1.4.0.
+# Engine keys only (docs/infra/engine.md). The strategy reads index_daily VIX and macro_events MACRO.FOMC through
+# ctx.as_of; ES.c.0 1-minute RTH bars are the clock and the traded leg. The prereg pins this file's sha256.
+instruments: [ES.c.0]
+start: 2010-06-01
+end: 2025-06-30
+table: bars_1m
+costs: {path: configs/costs.yaml, version: costs-1.4.0}
+frictionless: false
+fill: {model: next_open, impact: sqrt_Y1, on_cap: reject, latency_bars: 1, max_wait_bars: 60}
+risk: {max_abs_position: 4, max_order_qty: 4}
+initial_cash: 1000000
+strategy_phases: [rth]
+tradable_phases: [rth]
+adv: {days: 20, fallback: 1000000}

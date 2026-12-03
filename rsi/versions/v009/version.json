@@ -1,0 +1,45 @@
+{
+  "id": "v009",
+  "parent": "v006",
+  "title": "Overnight gap forecast moves with the variance level: v001's 22-session gap mean rescaled by h_rth over the same window's mean rv_rth (h_rth untouched; option (b) of the round brief)",
+  "hypothesis": "Every version so far forecasts the overnight gap with v001's rule, the mean of gap2 over the last 22 sessions. The close-to-open gap and the session are driven by different news, but both draw on one persistent, mean-reverting variance level (volatility clustering; Andersen & Bollerslev 1997 on the intraday variance profile, in which the overnight return carries a share of the daily variance). A trailing 22-session mean of gap2 measures that level as it was on average over the window, about eleven sessions late, and from 22 single squared returns, so it lags every rise and fall of the level. The session forecast h_rth (v006: HAR-RS combined with the option market's IV2) already reads today's level. Rescaling v001's gap mean by h_rth divided by the mean rv_rth of the same 22 sessions keeps the gap-to-session share that v001's window implies, estimated point in time, and moves it to the current level: up when the session forecast sits above the recent realised level (variance rising, or the option market pricing more than the past month delivered), down when it sits below. The realised-side options of the brief (jump-robust daily term, bipower weekly/monthly terms, weekly semivariance split, a separate jump regressor, quarticity shrinkage) were each emulated point in time on explore and none carried information beyond v006 (the realised side enters v006 with a weight of about a third, and IV2 already carries the level), so this round takes option (b): the change touches only h_gap, h_rth is v006's byte for byte, the primary paired d is zero by construction and the round documents the gap model on the secondary metric. No constant is fitted on explore.",
+  "changes": [
+    {
+      "what": "combine (v006's combine renamed combine_v006 and called unchanged for h_rth) now sets h_gap = gap_v001 * gap_scale with gap_scale = h_rth / rv_mean_gap_window, rv_mean_gap_window the mean of the finite rv_rth labels of the last 22 sessions (the window of v001's gap mean); falls back to v001's h_gap when no finite rv or input is available; combine reports gap_v001, rv_mean_gap_window and gap_scale",
+      "problem": "v001's gap forecast is a 22-session trailing mean of single squared overnight returns: it reads the variance level about eleven sessions late and ignores the current level that the session forecast (HAR-RS with IV2) already reads, so it under-forecasts the gap when variance has risen or the option market prices a higher level, and over-forecasts it after the level has fallen",
+      "expected_effect": "h_gap moves by the factor gap_scale relative to the parent: up when h_rth is above the recent mean realised session variance, down when below; most samples move by more than five percent, every stratum alike; h_rth identical to the parent on every sample",
+      "how_to_check": "combine.h_gap equals combine.gap_v001 times combine.gap_scale; combine.gap_v001 equals the parent's h_gap; combine.gap_scale equals combine.h_rth divided by combine.rv_mean_gap_window; combine.h_rth, fit_har, predict and implied_var outputs identical to the parent's"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "event",
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.85,
+    "direction": "h_gap up where the session forecast exceeds the trailing 22-session mean realised session variance, down where it is below, by that ratio; h_rth unchanged everywhere"
+  },
+  "smoke_dates": [
+    "2012-03-06",
+    "2019-12-18",
+    "2022-11-21",
+    "2015-08-31",
+    "2019-01-16",
+    "2021-06-15",
+    "2017-03-23",
+    "2020-10-09"
+  ],
+  "created": "2026-11-17",
+  "author": "RSI-ROUND-008",
+  "rules_revision": "H1",
+  "target": "h_gap",
+  "revision": "H1",
+  "constants": {
+    "inherited": 4,
+    "new": 0,
+    "pit": 6
+  },
+  "constants_detail": "inherited 4 = v002's lc_* via v006 (explore-fitted); new 0 (h_gap rescaled by a trailing 22-session mean ratio, a statistic, no fitted number); pit 6 = v006's HAR-RS (5 OLS coefficients: 1, ln 2RS-, ln 2RS+, weekly, monthly) + Duan smearing, expanding window, weekly refit (the symmetric HAR it also fits is reported only) (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

@@ -1,0 +1,6 @@
+note_id: R-Papers-035
+claim: Bipower variation (sum of products of adjacent absolute returns, scaled by pi/2) is robust to finite-activity jumps and converges to integrated variance, so RV - BV estimates the jump contribution; the 2006 paper gives the asymptotic distribution of tests of continuous sample paths built on that difference, with good finite-sample behaviour for some versions, and the continuous-path null is frequently rejected on FX data.
+source: Barndorff-Nielsen, O. E. and Shephard, N., "Power and Bipower Variation with Stochastic Volatility and Jumps", Journal of Financial Econometrics 2(1), 2004, 1-37, DOI 10.1093/jjfinec/nbh001; and "Econometrics of Testing for Jumps in Financial Economics Using Bipower Variation", Journal of Financial Econometrics 4(1), 2006, 1-30, DOI 10.1093/jjfinec/nbi022. Records via https://econpapers.repec.org/RePEc:oup:jfinec:v:4:y:2006:i:1:p:1-30 and the working paper https://www.nuff.ox.ac.uk/economics/papers/2003/w21/split.pdf (abstract read; body not read). Retrieved 2026-11-15.
+grade: PRIMARY (abstracts).
+relevance: F1 (jump-robust HAR); VOL-ML-001 features `bv`, `jump_share`.
+usable_as: mechanism evidence (definition of BV and of the RV-BV jump statistic); the ratio/log-ratio test variants are in the body and must be checked before a card cites a specific statistic.

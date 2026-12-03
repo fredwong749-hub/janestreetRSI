@@ -1,0 +1,6 @@
+note_id: R-Papers-026
+claim: Volatility-of-volatility is a priced risk separate from volatility: delta-hedged VIX option gains are negative on average, most strongly for OTM VIX puts (moneyness 0.80–0.90: −2.44 % of the VIX per month, NW t −3.24, negative 77 % of months; −67.3 % of the option price, t −3.07) and ATM-ish calls (0.90–1.00: −0.70 % of the index, t −2.33), 2006-02..2016-12 monthly; VIX and VVIX both forecast delta-hedged option payoffs negatively.
+source: Huang, D., Schlag, C., Shaliastovich, I. & Thimme, J. (2019), "Volatility-of-Volatility Risk", Journal of Financial and Quantitative Analysis 54(6), 2423–2452 (abstract: https://ideas.repec.org/a/cup/jfinqa/v54y2019i6p2423-2452_5.html ); numbers from the SAFE working paper SSRN 3183610, Table 6 Panel B (empirical deltas) and p. 22–23, https://publikationen.ub.uni-frankfurt.de/files/46676/SSRN-id3183610.pdf . Retrieved 2026-11-13.
+grade: PRIMARY (authors' working paper of the published article; the published tables may differ slightly).
+relevance: F3-OPT-I (short OTM VIX puts, IF VIX.OPT); F3-000002 do_not_retry_unless ("SPX/VIX options ... enter the tradable set").
+usable_as: mechanism evidence (VIX-option buyers pay a vol-of-vol premium; the put side pays when the VIX falls, so a seller of OTM VIX puts is not short the crash). Gross of costs; VIX option spreads are wide and unmeasured here.

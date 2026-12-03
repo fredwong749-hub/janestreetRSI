@@ -1,0 +1,426 @@
+{
+ "generated_at": "2026-11-17T06:10:00+00:00",
+ "source": "(mock) ~/quant/quant-vol-rsi",
+ "split": "h1s1",
+ "champion": {
+  "id": "v001",
+  "score": null,
+  "title": "Baseline: log HAR-RV (mean-of-logs) on the harness 5-minute RTH realised-variance label"
+ },
+ "outer": [
+  {
+   "id": "auditor",
+   "label": "Auditor",
+   "state": "waiting",
+   "lines": [
+    "every 8 rounds · 0 under H1",
+    "next at round 8 · last audit seq 142"
+   ]
+  },
+  {
+   "id": "proposal",
+   "label": "Proposal",
+   "state": "none",
+   "lines": [
+    "0 open",
+    "agents and audits propose"
+   ]
+  },
+  {
+   "id": "decision",
+   "label": "Decision",
+   "state": "done",
+   "lines": [
+    "the human",
+    "adopted H1 2026-11-16"
+   ]
+  },
+  {
+   "id": "engineer",
+   "label": "Engineer",
+   "state": "done",
+   "lines": [
+    "applied H1",
+    "judge + player build tasks"
+   ]
+  },
+  {
+   "id": "harness",
+   "label": "Harness H1",
+   "state": "in_force",
+   "revision": "H1",
+   "lines": [
+    "in force · since 2026-11-16",
+    "information metric first, two-layer loop"
+   ]
+  }
+ ],
+ "inner": [
+  {
+   "id": "parent",
+   "label": "Pick parent",
+   "role": "proposer",
+   "zone": null,
+   "role_label": "RSI proposer",
+   "who": "Orca worker rsi-round-*",
+   "model": "claude-opus-5-5",
+   "count": 2,
+   "current": []
+  },
+  {
+   "id": "diagnose",
+   "label": "Diagnose",
+   "role": "proposer",
+   "zone": "explore",
+   "role_label": "RSI proposer",
+   "who": "Orca worker rsi-round-*",
+   "model": "claude-opus-5-5",
+   "count": 2,
+   "current": []
+  },
+  {
+   "id": "propose",
+   "label": "Propose",
+   "role": "proposer",
+   "zone": null,
+   "role_label": "RSI proposer",
+   "who": "Orca worker rsi-round-*",
+   "model": "claude-opus-5-5",
+   "count": 2,
+   "current": []
+  },
+  {
+   "id": "lint",
+   "label": "Lint",
+   "role": "runner",
+   "zone": null,
+   "role_label": "Runner",
+   "who": "coordinator · python -m eval.rsi",
+   "model": "code",
+   "count": 1,
+   "current": []
+  },
+  {
+   "id": "smoke",
+   "label": "Smoke",
+   "role": "runner",
+   "zone": "explore",
+   "role_label": "Runner",
+   "who": "coordinator · python -m eval.rsi",
+   "model": "code",
+   "count": 1,
+   "current": []
+  },
+  {
+   "id": "visibility",
+   "label": "Visibility",
+   "role": "critic",
+   "zone": null,
+   "role_label": "Visibility critic",
+   "who": "Orca worker rsi-critic-*",
+   "model": "claude-opus-5-5",
+   "count": 1,
+   "current": []
+  },
+  {
+   "id": "early",
+   "label": "Early elimination",
+   "role": "runner",
+   "zone": "explore",
+   "role_label": "Runner",
+   "who": "coordinator · python -m eval.rsi",
+   "model": "code",
+   "count": 1,
+   "current": []
+  },
+  {
+   "id": "explore",
+   "label": "Explore",
+   "role": "runner",
+   "zone": "explore",
+   "role_label": "Runner",
+   "who": "coordinator · python -m eval.rsi",
+   "model": "code",
+   "count": 1,
+   "current": []
+  },
+  {
+   "id": "decide",
+   "label": "Decide",
+   "role": "runner",
+   "zone": "decide",
+   "role_label": "Runner",
+   "who": "coordinator · python -m eval.rsi",
+   "model": "code",
+   "count": 1,
+   "current": []
+  },
+  {
+   "id": "rerun",
+   "label": "Re-run",
+   "role": "runner",
+   "zone": "decide",
+   "role_label": "Runner",
+   "who": "coordinator · python -m eval.rsi",
+   "model": "code",
+   "count": 0,
+   "current": [
+    {
+     "version": "v002",
+     "state": "running"
+    }
+   ]
+  },
+  {
+   "id": "gate",
+   "label": "Gate",
+   "role": "evaluator",
+   "zone": "gate",
+   "role_label": "Gate evaluator",
+   "who": "judge user · eval.rsi.gate",
+   "model": "code",
+   "count": 0,
+   "current": []
+  },
+  {
+   "id": "record",
+   "label": "Record",
+   "role": "coordinator",
+   "zone": null,
+   "role_label": "Coordinator",
+   "who": "journal append",
+   "model": "code",
+   "count": 0,
+   "current": []
+  }
+ ],
+ "in_flight": [
+  {
+   "id": "v002",
+   "current_step": "rerun",
+   "parent": "v001"
+  }
+ ],
+ "zones": [
+  {
+   "id": "explore",
+   "label": "Explore",
+   "sub": "agent and loop",
+   "n": 1202,
+   "strata": {
+    "event": 145,
+    "highvol": 184,
+    "quiet": 873
+   },
+   "source": "/home/fredw/quant/harness-eval-dev/eval/rsi/zones/h1s1/explore.json",
+   "sealed": false
+  },
+  {
+   "id": "decide",
+   "label": "Decide",
+   "sub": "loop; the agent gets one line",
+   "n": 1023,
+   "strata": {
+    "event": 132,
+    "highvol": 164,
+    "quiet": 727
+   },
+   "source": "/home/fredw/quant/harness-eval-dev/eval/rsi/zones/h1s1/decide.json",
+   "sealed": false
+  },
+  {
+   "id": "gate",
+   "label": "Gate",
+   "sub": "evaluator only",
+   "n": 1195,
+   "strata": {
+    "event": 148,
+    "highvol": 168,
+    "quiet": 879
+   },
+   "source": "/home/fredw/quant/harness-eval-dev/eval/rsi/zones/h1s1/gate.json",
+   "sealed": false
+  },
+  {
+   "id": "test",
+   "label": "Test",
+   "sub": "nobody until the end (sealed)",
+   "n": 374,
+   "strata": null,
+   "source": "/home/fredw/quant/harness-eval-dev/eval/rsi/zones/h1s1/test_tail.json",
+   "sealed": true
+  },
+  {
+   "id": "live",
+   "label": "Live",
+   "sub": "after the gate: monetisation (Rubric D + lockbox)",
+   "n": null,
+   "strata": null,
+   "source": null,
+   "sealed": false
+  }
+ ],
+ "events": [
+  {
+   "version": "r-bar",
+   "step": "explore",
+   "zone": "explore",
+   "state": "pass",
+   "ts": "2026-11-16T17:35:49+00:00"
+  },
+  {
+   "version": "v002",
+   "step": "smoke",
+   "zone": "explore",
+   "state": "pass",
+   "ts": "2026-11-16T17:52:31+00:00"
+  },
+  {
+   "version": "v002",
+   "step": "explore",
+   "zone": "explore",
+   "state": "pass",
+   "ts": "2026-11-17T04:17:43+00:00"
+  },
+  {
+   "version": "v002",
+   "step": "early",
+   "zone": "explore",
+   "state": "pass",
+   "ts": "2026-11-17T04:40:00+00:00"
+  },
+  {
+   "version": "v002",
+   "step": "decide",
+   "zone": "decide",
+   "state": "pass",
+   "ts": "2026-11-17T06:04:05+00:00"
+  },
+  {
+   "version": "r-bar",
+   "step": "early",
+   "zone": "explore",
+   "state": "pass",
+   "ts": null
+  }
+ ],
+ "chain": {
+  "version": "v002",
+  "nodes": [
+   {
+    "kind": "version",
+    "label": "v002",
+    "who": "parent v001",
+    "step": null,
+    "state": "pass",
+    "line": null,
+    "ts": null,
+    "elapsed_s": null
+   },
+   {
+    "kind": "proposer",
+    "label": "proposer",
+    "who": "RSI-ROUND-001",
+    "step": "propose",
+    "state": "pass",
+    "line": "Log-linear HAR x IV2: next-session implied variance enters the forecast multiplicatively (weights fitted on explore)",
+    "ts": "2026-11-16T17:45:56+00:00",
+    "elapsed_s": null
+   },
+   {
+    "kind": "critic",
+    "label": "critic",
+    "who": "RSI-CRITIC-001 (ctx_7a23447e52d8, claude-opus-5-5, blinded …",
+    "step": "visibility",
+    "state": "pass",
+    "line": "PASS (visibility) · 17/17 by stage presence",
+    "ts": "2026-11-16T18:55:00+00:00",
+    "elapsed_s": null
+   },
+   {
+    "kind": "runner",
+    "label": "lint",
+    "who": "python -m eval.rsi lint",
+    "step": "lint",
+    "state": "pass",
+    "line": "lint OK · changed stages predict, implied_var, combine",
+    "ts": "2026-11-16T17:52:31+00:00",
+    "elapsed_s": null
+   },
+   {
+    "kind": "runner",
+    "label": "smoke",
+    "who": "python -m eval.rsi smoke",
+    "step": "smoke",
+    "state": "pass",
+    "line": "smoke PASS n=17 · 16/17 target outputs changed (94.1%; need >= 5%)",
+    "ts": "2026-11-16T17:52:31+00:00",
+    "elapsed_s": null
+   },
+   {
+    "kind": "runner",
+    "label": "early",
+    "who": "python -m eval.rsi early",
+    "step": "early",
+    "state": "pass",
+    "line": "early PASS (d/se 1.0)",
+    "ts": "2026-11-17T04:40:00+00:00",
+    "elapsed_s": null
+   },
+   {
+    "kind": "runner",
+    "label": "explore",
+    "who": "python -m eval.rsi explore",
+    "step": "explore",
+    "state": "pass",
+    "line": "explore PASS d=0.03016 se=0.00603 d/se=5.00 (has an effect)",
+    "ts": "2026-11-17T04:17:43+00:00",
+    "elapsed_s": null
+   },
+   {
+    "kind": "runner",
+    "label": "decide",
+    "who": "python -m eval.rsi decide",
+    "step": "decide",
+    "state": "pass",
+    "line": "decide v002 vs champion v001: PASS (full) n=1020 d=0.05084 se=0.0154 d/se=3.31 d/aa_se=n/a d_vs_bar=0.011 d_vs_level=0.0526 changed=98% | event: d=0.066 n=132 t=2.54 | highvol: d=0.133 n=164 t=1.53 |…",
+    "ts": "2026-11-17T06:04:05+00:00",
+    "elapsed_s": null
+   },
+   {
+    "kind": "runner",
+    "label": "rerun",
+    "who": "python -m eval.rsi rerun",
+    "step": "rerun",
+    "state": "pending",
+    "line": null,
+    "ts": null,
+    "elapsed_s": null
+   },
+   {
+    "kind": "gate",
+    "label": "gate",
+    "who": "judge user · eval.rsi.gate",
+    "step": "gate",
+    "state": "pending",
+    "line": null,
+    "ts": null,
+    "elapsed_s": null
+   },
+   {
+    "kind": "record",
+    "label": "record",
+    "who": "rsi/journal.jsonl",
+    "step": "record",
+    "state": "pending",
+    "line": null,
+    "ts": null,
+    "elapsed_s": null
+   }
+  ]
+ },
+ "not_shown": [
+  "decide / rerun / gate per-sample results (judge-private)",
+  "test zone dates and results (sealed)"
+ ]
+}

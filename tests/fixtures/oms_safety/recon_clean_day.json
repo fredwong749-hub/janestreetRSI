@@ -1,0 +1,18 @@
+{
+  "_doc": "A clean trade date: the same 10 executions in OMS, drop-copy and broker statement; opening and stated closing positions agree.",
+  "trade_date": "2025-06-27",
+  "opening_positions": {"ES": 2, "VX.F.2025-07-16": -10},
+  "trades": [
+    {"exec_id": "E1",  "order_id": "O1", "instrument": "ES", "side": "BUY",  "qty": 3, "price": 6150.25},
+    {"exec_id": "E2",  "order_id": "O1", "instrument": "ES", "side": "BUY",  "qty": 2, "price": 6150.50},
+    {"exec_id": "E3",  "order_id": "O2", "instrument": "ES", "side": "SELL", "qty": 4, "price": 6162.00},
+    {"exec_id": "E4",  "order_id": "O3", "instrument": "VX.F.2025-07-16", "side": "BUY",  "qty": 5,  "price": 18.35},
+    {"exec_id": "E5",  "order_id": "O3", "instrument": "VX.F.2025-07-16", "side": "BUY",  "qty": 5,  "price": 18.40},
+    {"exec_id": "E6",  "order_id": "O4", "instrument": "VX.F.2025-07-16", "side": "SELL", "qty": 8,  "price": 18.10},
+    {"exec_id": "E7",  "order_id": "O5", "instrument": "ES", "side": "SELL", "qty": 1, "price": 6170.75},
+    {"exec_id": "E8",  "order_id": "O6", "instrument": "ES", "side": "BUY",  "qty": 6, "price": 6140.00},
+    {"exec_id": "E9",  "order_id": "O7", "instrument": "VX.F.2025-07-16", "side": "BUY",  "qty": 12, "price": 18.95},
+    {"exec_id": "E10", "order_id": "O8", "instrument": "ES", "side": "SELL", "qty": 2, "price": 6155.25}
+  ],
+  "closing_positions": {"ES": 6, "VX.F.2025-07-16": 4}
+}

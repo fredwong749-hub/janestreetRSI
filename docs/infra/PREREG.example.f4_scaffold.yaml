@@ -1,0 +1,28 @@
+# F4 pre-registration payload for src.strategies.f4_scaffold (harness-eval docs/f4_candidate_contract.md §2), on top of
+# the Rubric D §5 keys. model_spec / features must equal the module's MODEL_SPEC / FEATURES byte for byte (canonical
+# JSON); tests/test_f4_scaffold.py::test_prereg_example_matches_module enforces it. Validate with
+#   cd ~/quant/harness-eval-dev && uv run --frozen --no-sync python -m eval.checks.f4_ml validate-prereg <ws> <payload.json>
+model_spec:
+  kind: gbm
+  library: xgboost==3.4.1
+  hyperparams:
+    objective: "binary:logistic"
+    num_boost_round: 20
+    max_depth: 2
+    eta: 0.1
+    subsample: 0.8
+    min_child_weight: 1.0
+    lambda: 1.0
+    base_score: 0.5
+    tree_method: hist
+    nthread: 1
+  target: next_day_sign_es
+  seed: 11
+  default_train: [["2018-01-02", "2023-12-29"]]
+n_configs_fitted: 2          # 1 hyperparameter set x 1 feature set x 2 seeds == len(GRID)
+seeds: [11, 12]
+features: [rv_rth_30m, vix_term_state]
+n_configs: 2                 # == len(GRID)
+strategy: src.strategies.f4_scaffold
+run_config: configs/backtest_infra_d_toy.yaml
+cost_version: costs-1.4.0

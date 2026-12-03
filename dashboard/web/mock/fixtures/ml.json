@@ -1,0 +1,38 @@
+{
+ "candidates": [
+  {
+   "id": "F4-000001",
+   "model": "LightGBM (depth ≤ 4, 300 trees)",
+   "target": "next-day VX.c.0 return",
+   "features": [
+    "vix_term_slope",
+    "vx_carry",
+    "rv_har4",
+    "dealer_netpos_z"
+   ],
+   "minbtl": {
+    "sample_years": 11.5,
+    "sr05": 7.9,
+    "sr08": 3.1
+   },
+   "status": "held — needs N > 0 and options intraday data",
+   "base_card": "docs/knowledge/F4/hypothesis_F4-000001.md"
+  },
+  {
+   "id": "F4-000002",
+   "model": "Ridge on the feature registry",
+   "target": "next-week VX roll return",
+   "features": [
+    "vx_carry",
+    "vix_term_slope"
+   ],
+   "minbtl": {
+    "sample_years": 11.5,
+    "sr05": 6.2,
+    "sr08": 2.4
+   },
+   "status": "sketch",
+   "base_card": "docs/knowledge/F4/hypothesis_F4-000002.md"
+  }
+ ]
+}

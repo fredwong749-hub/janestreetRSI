@@ -1,0 +1,3 @@
+{
+  "_comment": "v010 has no constants in params.json (H1.1 rule 2): v002's explore-fitted lc_a, lc_har, lc_iv, lc_smear that v006 inherited are replaced by combine's point-in-time fit (pipeline.fit_combine, expanding window, weekly refit through ctx.fit_cache). No 'bias' key: predict keeps Duan smearing on the HAR-RS training residuals, as v001 / v006."
+}

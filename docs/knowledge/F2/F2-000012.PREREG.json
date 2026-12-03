@@ -1,0 +1,63 @@
+{
+ "trial_id": "F2-000012",
+ "family": "F2_event",
+ "kind": "prereg",
+ "scored": true,
+ "counts_in_N": true,
+ "task": "F2-TRIAL-012 (refocus trial T3; H2 transitional rule; owner ruling 11 're-register the VIX-gated pre-FOMC card once with the 2024-25 meetings')",
+ "orca_run": "run_e17ea14a45fa",
+ "hypothesis": "The pre-FOMC drift on ES is earned only on high-uncertainty meetings: the record's VIX(t-2)-gated book (F2-000003 G2 = F2-000011 C1: long 4 ES.c.0 from the open of bar m+1 on the NYSE day before a scheduled FOMC decision to the open of bar m-1 on the decision day, m = the release minute, only when the VIX close two sessions before the decision day is >= its trailing-252-session median) earns a net return that passes Rubric D on 2010-06-01..2025-06-30 at costs-1.4.0 once the 2024-01..2025-06 meetings are added and it is scored on the engine. Prior: the record (net SR 0.76 on 2010-25 G2; 37.9 bp t 3.18 on 88 meetings 2010-23 C1) sits on the D6 line (SR 0.773); a FAIL on D6 or D10 is a valid, wanted result.",
+ "single_change": "One candidate: the record's object (F2-000003 GRID member G2 / F2-000011 control C1) reproduced exactly in engine terms (same gate definition and 252-NYSE-session median window read from the VIX close of d-2, same entry at the open of bar m+1 on d-1, same exit at the open of bar m-1 on d, market orders, 1-bar latency, RTH bars), on the sample 2010-06-01..2025-06-30 with the 12 scheduled meetings of 2024-01..2025-06 added (owner ruling 11). GRID G1 = the level switch VIX(d-2) > 20 with the same window. Nothing else varies; nothing is fitted.",
+ "mechanism": "Lucca-Moench (2015) pre-FOMC drift concentrated in high-uncertainty meetings (Hu, Pan, Wang & Zhu 2022 JFE): a premium for uncertainty about the announcement, resolved before the release. On the store the ungated drift is absent on 2010-25 (F2-000003) and the VIX(t-2)-gated version is real (30 bp/meeting t 2.9 F2-000003 G2; 37.9 bp t 3.18 on 88 meetings 2010-23 as F2-000011's control; gated-meeting beta bound passes, delta t 2.7-3.5). Killed before by its own pre-committed rule on D6/D10, not on mechanism or cost.",
+ "counterparty": "Unidentified, as in F2-000003 R2 (c) and F2-000011: a premium hypothesis (whoever sells index exposure into the meeting and buys it back after the uncertainty resolves), not a flow story; no sell-side argument is claimed.",
+ "rules": "docs/knowledge/F2/hypothesis_F2-000012.md 'exact_change' (F2-000003 G2 / vix_gate / G0 window quoted verbatim) and 'Rulings' R2-R11. Engine form: meetings = macro_events MACRO.FOMC scheduled=true & time_known=true, decision date d = NY date of event_ts, m = its NY minute (14:00 / 14:15 / 12:30 by era); BUY 4 ES.c.0 signalled on the bar labelled m-1 of NYSE session d-1 (fill = open of bar m+1 of d-1), SELL signalled on bar m-3 of d (fill = open of bar m-1 of d); gate V = index_daily VIX close of NYSE session d-2 (visible 16:30 ET of d-2, before the entry decision), CANDIDATE: V >= pandas rolling(252, min_periods=252).median() of the VIX-close-per-NYSE-session series at d-2 inclusive (NaN -> flat, as the record), G1: V > 20.0; never held through an ES quarterly expiry (asserted; the meeting is skipped if it fires); initial cash 1,000,000; run 2010-06-01..2025-06-30.",
+ "grid": [
+  {
+   "gate": "median",
+   "window": 252
+  },
+  {
+   "gate": "level",
+   "level": 20.0
+  }
+ ],
+ "n_configs": 2,
+ "trial_budget": 2,
+ "expected_gates": "D1 PASS once registered; D2 PASS expected (record net SR 0.76-0.78; costs about 2-3 % of gross so 2x/3x pass with 1x); D3 at risk (prior V[SR] 0.5 at N_raw 5; F2-000003 reported prior-0.5 DSR 0.52 at N 3); D4 at risk only if G1's daily series correlates > 0.98 with the candidate (near-duplicate -> FAIL), else PBO on 2 members; D5 PASS iff net SR > 0 (fits_in_sample false, degenerate paths); D6 coin flip (t >= 3 over 15.08 y needs net SR >= 0.773; record 0.76-0.78; 12 new meetings move it either way); D7 PASS expected; D8 not run (human lockbox); D9 PASS expected (DD 9.6 % at the 10 % rescale on the record, in-market ES97.5 with active-day skew +1.7); D10 top-5 narrow PASS under v2.2 (58 % vs 61 % on the record), positive-years >= 60 % at risk (2017, 2019 had <= 1 gated meeting); D11 PASS expected (4 lots vs ES ADV ~1-2 M); D12 PASS (delta-one); D13 not triggered.",
+ "cost_version": "costs-1.4.0",
+ "thresholds": "D v2.2",
+ "strategy": "src.strategies.f2_prefomc_vix_gate",
+ "run_config": "configs/backtest_f2_prefomc_vix_gate.yaml",
+ "snapshot_id": "0cd7bc2ce8551492551d64275733b4917ee3560b13ac86c1a4ddfdbe905ff4eb",
+ "code_sha": "71a125b8313253318f1ab41461e4fe9864ba2898",
+ "config_hash": "f281e36b1105cfb38304744b0cf558f7e68f67efc9cc59f18830ac974fdcf45d",
+ "files_sha256": {
+  "src/strategies/f2_prefomc_vix_gate/__init__.py": "3e1b788c626ec22c01bf372734e33eaf5acdccacd5daa29481afb390a789639d",
+  "src/strategies/f2_prefomc_vix_gate/strategy.py": "23d437bc8f6b0e564813cb0fd08b83b7b5ae8b05fe6a25d76da46cdf01b8b65e",
+  "configs/backtest_f2_prefomc_vix_gate.yaml": "f281e36b1105cfb38304744b0cf558f7e68f67efc9cc59f18830ac974fdcf45d",
+  "CANDIDATE.yaml": "a648032050a8f7774203a5d58cc7261fcc9cad50ceed23077e113043462badd5"
+ },
+ "tree_sha256": "d41559dc6657ebe3bbc4120896396940f438cbfa98c210ed2b0a49b5609eeef6",
+ "tree_sha256_cmd": "cd ~/quant/harness-eval-dev && uv run --frozen --no-sync python -m eval.tree_digest <worktree> --scope scored --config configs/backtest_f2_prefomc_vix_gate.yaml --strategy src/strategies/f2_prefomc_vix_gate",
+ "fits_in_sample": false,
+ "exposure": "directional",
+ "tail_hedge": null,
+ "intended_size_mult": 1.0,
+ "attribution": "delta_one",
+ "data_window": "2010-06-01..2025-06-30 (ES.c.0 bars_1m from 2010-06-07; index_daily VIX from 1990; macro_events MACRO.FOMC from 2008-01); 120 scheduled time-known decisions 2010-06-23..2025-06-18 (the record's 120 ES meetings), of which 12 in 2024-01..2025-06 are new vs F2-000003/011",
+ "transitional_rule": "H2 (rsi/HARNESS_REVISIONS.md): no T1 screen; T0 card straight to T2 prereg on the full public window; every GRID member in N at full weight; explore/decide blocks not used; kill clauses read under rulings 11 and 4",
+ "deviations_from_spec": "Coordinator amendment before registration (Spark, 2026-11-21): the CANDIDATE is the record's object (F2-000003 G2 / F2-000011 C1) on the extended sample, not the T3 spec's drifted variant (15:59 d-2 entry, previous-8-meetings median); the first draft's R1 (d-3 close) is dropped. Remaining differences from the record, all stated in the card: the added 2024-25 meetings; engine fills/costs instead of the stand-in's flat $11.08 per side; the record's n_late convention is the engine's natural behaviour; every scheduled meeting is in the sample (as G2; C1 used the 88 options-eligible meetings). R11: two commits before numbers (code + card, then this payload pinning code_sha). The superseded first prereg (c206973) was never registered.",
+ "diagnostics_unscored": [
+  "gross/net SR, per-meeting table (V, 252-session median, gated/flat under both gates, window return, cost), cost anatomy",
+  "0x (frictionless) and 2x cost runs",
+  "2010-23 vs 2024-25 split",
+  "D10 top-5 and positive-years lines",
+  "gated-meeting count vs the record's 59 of 120 (F2-000003 G2)",
+  "n_roll_held and the R6 gap counts"
+ ],
+ "pnl_seen_before_prereg": false,
+ "pre_prereg_smokes": "orders and fills only: 2021-03-01..2021-05-31 at CANDIDATE (0 orders, gate closed on both meetings: V 20.03 vs median 26.39, 17.64 vs 24.82) and 2022-06-01..2022-07-31 at G1 (4 orders; fills at the 14:01 ET bar open of d-1 and the 13:59 ET bar open of d); no PnL for this candidate or the superseded draft",
+ "rulings": "docs/knowledge/F2/hypothesis_F2-000012.md (R1 dropped; R2-R11)",
+ "card": "docs/knowledge/F2/hypothesis_F2-000012.md",
+ "supersedes": "c206973 (first draft payload, never registered)"
+}

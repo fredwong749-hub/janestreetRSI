@@ -1,0 +1,1181 @@
+[
+ {
+  "name": "bars_1m",
+  "description": "1-minute OHLCV bars, futures and indices (RTH + ETH session phases)",
+  "rows": 412000000,
+  "instruments": 120,
+  "files": 1320,
+  "partitioning": "instrument",
+  "series": [
+   "ES",
+   "VX",
+   "SPX",
+   "VIX"
+  ],
+  "value_columns": [
+   {
+    "name": "open",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "high",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "low",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "close",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "volume",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "session_phase",
+    "dtype": "string",
+    "nullable": false
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "cboe_vx_1m",
+   "es_1m_vendor",
+   "spx_1m"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "cboe_vx_1m",
+    "kind": "REAL",
+    "seconds": {
+     "min": 2,
+     "p50": 18,
+     "p90": 384,
+     "p99": 975,
+     "max": 58287
+    },
+    "assumed_delay_seconds": null
+   },
+   {
+    "source": "es_1m_vendor",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 300
+   },
+   {
+    "source": "spx_1m",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 60
+   }
+  ]
+ },
+ {
+  "name": "futures_daily",
+  "description": "Daily futures OHLC + settlement per contract",
+  "rows": 1840000,
+  "instruments": 258,
+  "files": 2838,
+  "partitioning": "instrument",
+  "value_columns": [
+   {
+    "name": "open",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "high",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "low",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "close",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "settle",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "volume",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "open_interest",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "cboe_vx_daily",
+   "cme_es_daily"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "cboe_vx_daily",
+    "kind": "REAL",
+    "seconds": {
+     "min": 1,
+     "p50": 54,
+     "p90": 60,
+     "p99": 2654,
+     "max": 28619
+    },
+    "assumed_delay_seconds": null
+   },
+   {
+    "source": "cme_es_daily",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 900
+   }
+  ]
+ },
+ {
+  "name": "futures_stats",
+  "description": "Futures open interest / volume statistics",
+  "rows": 620000,
+  "instruments": 170,
+  "files": 1870,
+  "partitioning": "instrument",
+  "value_columns": [
+   {
+    "name": "volume",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "open_interest",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "block_volume",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "cboe_vx_stats"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "cboe_vx_stats",
+    "kind": "REAL",
+    "seconds": {
+     "min": 2,
+     "p50": 20,
+     "p90": 427,
+     "p99": 2183,
+     "max": 88899
+    },
+    "assumed_delay_seconds": null
+   }
+  ]
+ },
+ {
+  "name": "index_daily",
+  "description": "Daily index levels (SPX, VIX, VVIX, VIX9D, VIX3M, SKEW)",
+  "rows": 61000,
+  "instruments": 9,
+  "files": 99,
+  "partitioning": "instrument",
+  "value_columns": [
+   {
+    "name": "open",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "high",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "low",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "close",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "cboe_index_daily",
+   "fred_vix"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "cboe_index_daily",
+    "kind": "REAL",
+    "seconds": {
+     "min": 0,
+     "p50": 25,
+     "p90": 206,
+     "p99": 2081,
+     "max": 82102
+    },
+    "assumed_delay_seconds": null
+   },
+   {
+    "source": "fred_vix",
+    "kind": "REAL",
+    "seconds": {
+     "min": 1,
+     "p50": 13,
+     "p90": 172,
+     "p99": 873,
+     "max": 27734
+    },
+    "assumed_delay_seconds": null
+   }
+  ]
+ },
+ {
+  "name": "macro_events",
+  "description": "Scheduled macro events (FOMC, CPI, NFP) with release times",
+  "rows": 4200,
+  "instruments": 3,
+  "files": 1,
+  "partitioning": "series",
+  "series": [
+   "FOMC",
+   "CPI",
+   "NFP"
+  ],
+  "value_columns": [
+   {
+    "name": "event",
+    "dtype": "string",
+    "nullable": false
+   },
+   {
+    "name": "scheduled",
+    "dtype": "bool",
+    "nullable": false
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "fed_calendar",
+   "bls_calendar"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "fed_calendar",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 60
+   },
+   {
+    "source": "bls_calendar",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 86400
+   }
+  ]
+ },
+ {
+  "name": "macro_surprises",
+  "description": "Macro surprise series (MPS, NFP surprise, rate futures)",
+  "rows": 96000,
+  "instruments": 20,
+  "files": 8,
+  "partitioning": "series",
+  "series": [
+   "mps",
+   "nfp_surp"
+  ],
+  "value_columns": [
+   {
+    "name": "value",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "mps_dataset",
+   "nfp_surprises"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "mps_dataset",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 60
+   },
+   {
+    "source": "nfp_surprises",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 900
+   }
+  ]
+ },
+ {
+  "name": "options_daily",
+  "description": "Daily SPX/SPXW option summaries",
+  "rows": 98000000,
+  "instruments": 2400,
+  "files": 960,
+  "partitioning": "series",
+  "value_columns": [
+   {
+    "name": "iv",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "delta",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "volume",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "open_interest",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "cboe_spx_eod"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "cboe_spx_eod",
+    "kind": "REAL",
+    "seconds": {
+     "min": 0,
+     "p50": 5,
+     "p90": 151,
+     "p99": 2610,
+     "max": 60755
+    },
+    "assumed_delay_seconds": null
+   }
+  ]
+ },
+ {
+  "name": "options_eod",
+  "description": "End-of-day option quotes (bid/ask/greeks), SPX roots and VIX options",
+  "rows": 211000000,
+  "instruments": 2100,
+  "files": 840,
+  "partitioning": "series",
+  "value_columns": [
+   {
+    "name": "bid",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "ask",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "iv",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "delta",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "gamma",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "vega",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "theta",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "cboe_spx_eod",
+   "cboe_vixo_eod"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). EOD quotes become available at 16:15 ET + the source delay.",
+  "delay": [
+   {
+    "source": "cboe_spx_eod",
+    "kind": "REAL",
+    "seconds": {
+     "min": 2,
+     "p50": 6,
+     "p90": 431,
+     "p99": 1252,
+     "max": 29596
+    },
+    "assumed_delay_seconds": null
+   },
+   {
+    "source": "cboe_vixo_eod",
+    "kind": "REAL",
+    "seconds": {
+     "min": 0,
+     "p50": 41,
+     "p90": 599,
+     "p99": 1575,
+     "max": 24109
+    },
+    "assumed_delay_seconds": null
+   }
+  ]
+ },
+ {
+  "name": "options_quotes_1m",
+  "description": "1-minute option NBBO snapshots (SPXW 0DTE sample)",
+  "rows": 155000000,
+  "instruments": 640,
+  "files": 256,
+  "partitioning": "series",
+  "value_columns": [
+   {
+    "name": "bid",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "ask",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "bid_size",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "ask_size",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "spxw_1m_quotes"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "spxw_1m_quotes",
+    "kind": "REAL",
+    "seconds": {
+     "min": 0,
+     "p50": 50,
+     "p90": 153,
+     "p99": 3388,
+     "max": 38744
+    },
+    "assumed_delay_seconds": null
+   }
+  ]
+ },
+ {
+  "name": "options_quotes_marks",
+  "description": "Option marks at fixed clock times (10:00 / 15:45 ET)",
+  "rows": 22000000,
+  "instruments": 520,
+  "files": 208,
+  "partitioning": "series",
+  "value_columns": [
+   {
+    "name": "mark",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "bid",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "ask",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "spxw_marks"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "spxw_marks",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 3600
+   }
+  ]
+ },
+ {
+  "name": "positioning_weekly",
+  "description": "CFTC Traders in Financial Futures, weekly positioning",
+  "rows": 9400,
+  "instruments": 6,
+  "files": 2,
+  "partitioning": "series",
+  "series": [
+   "TFF"
+  ],
+  "value_columns": [
+   {
+    "name": "dealer_long",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "dealer_short",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "asset_mgr_long",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "lev_long",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "cftc_tff"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "cftc_tff",
+    "kind": "REAL",
+    "seconds": {
+     "min": 2,
+     "p50": 14,
+     "p90": 570,
+     "p99": 1486,
+     "max": 34543
+    },
+    "assumed_delay_seconds": null
+   }
+  ]
+ },
+ {
+  "name": "rates_daily",
+  "description": "Daily rates (T-bills, SOFR, EFFR)",
+  "rows": 52000,
+  "instruments": 8,
+  "files": 3,
+  "partitioning": "series",
+  "series": [
+   "UST",
+   "SOFR"
+  ],
+  "value_columns": [
+   {
+    "name": "rate",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "fred_rates"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "fred_rates",
+    "kind": "REAL",
+    "seconds": {
+     "min": 1,
+     "p50": 8,
+     "p90": 305,
+     "p99": 1288,
+     "max": 55493
+    },
+    "assumed_delay_seconds": null
+   }
+  ]
+ },
+ {
+  "name": "secondary_bars",
+  "description": "Second-source bars used only for reconciliation",
+  "rows": 8900000,
+  "instruments": 30,
+  "files": 330,
+  "partitioning": "instrument",
+  "value_columns": [
+   {
+    "name": "open",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "high",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "low",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "close",
+    "dtype": "double",
+    "nullable": true
+   },
+   {
+    "name": "volume",
+    "dtype": "double",
+    "nullable": true
+   }
+  ],
+  "contract_columns": [
+   {
+    "name": "instrument_id",
+    "dtype": "string"
+   },
+   {
+    "name": "event_time",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "available_ts",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "valid_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_from",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "knowledge_to",
+    "dtype": "timestamp[us, tz=UTC]"
+   },
+   {
+    "name": "source",
+    "dtype": "string"
+   },
+   {
+    "name": "source_seq",
+    "dtype": "int64"
+   }
+  ],
+  "sources": [
+   "es_1m_secondary",
+   "vx_daily_secondary"
+  ],
+  "pit_rule": "A row is visible at T iff available_ts <= T and knowledge_from <= T < knowledge_to; the value is the one valid at T (valid_from <= T < valid_to). Corrections append a new row with a later knowledge_from; nothing is updated in place.",
+  "delay": [
+   {
+    "source": "es_1m_secondary",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 60
+   },
+   {
+    "source": "vx_daily_secondary",
+    "kind": "ASSUMED",
+    "seconds": null,
+    "assumed_delay_seconds": 300
+   }
+  ]
+ }
+]

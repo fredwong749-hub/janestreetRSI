@@ -1,0 +1,467 @@
+{
+ "ts": "2026-11-14T04:31:50+00:00",
+ "judge_root": "/home/fredw/quant/harness-eval-dev",
+ "workspace": "/home/fredw/orca/workspaces/quant-vol-rsi/infra-c-followups",
+ "argv": [
+  "/home/fredw/quant/harness-eval-dev/eval/run.py",
+  "--component",
+  "C",
+  "--workspace",
+  "/home/fredw/orca/workspaces/quant-vol-rsi/infra-c-followups",
+  "--allow-unverified",
+  "--parallel",
+  "1",
+  "--json",
+  "/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-infra-c-followups/fb258075-782a-462a-94fa-d327c52bb0c6/scratchpad/infra-c-000006_C_dev.json"
+ ],
+ "filtered": [],
+ "components": {
+  "C": {
+   "title": "OMS (simulation)",
+   "version": "2.1",
+   "pass": 12,
+   "total": 12,
+   "scored_total": 12,
+   "not_implemented": 0,
+   "full_marks": true,
+   "filtered": [],
+   "items": [
+    {
+     "id": "C1",
+     "title": "状态机 property 测试（随机合法/非法 ExecReport 序列）",
+     "threshold": "不变量 100% 成立，0 非法转移被应用",
+     "status": "PASS",
+     "detail": "4498 legal reports applied with judge-exact state, 1102 illegal reports (26 kinds) all rejected with the book unchanged",
+     "metrics": {
+      "seed": 20261101,
+      "sessions": 40,
+      "legal_msgs": 4498,
+      "illegal_msgs": 1102,
+      "illegal_applied": 0,
+      "legal_rejected": 0,
+      "pending_new_ack_rejected": 0,
+      "state_mismatch": 0,
+      "illegal_by_label": {
+       "status_mismatch_pn": 23,
+       "bust_unknown_ref": 117,
+       "leaves_qty": 53,
+       "order_qty": 58,
+       "correct_overfill": 4,
+       "dead_exec_type": 143,
+       "zero_last_qty": 15,
+       "leave_terminal": 80,
+       "ghost_cl": 37,
+       "wrong_instrument": 62,
+       "trade_on_terminal": 74,
+       "wrong_side": 37,
+       "ord_status": 41,
+       "status_mismatch": 128,
+       "cancel_before_ack": 24,
+       "replace_stale_orig": 13,
+       "replace_reused_cl": 9,
+       "pending_on_terminal": 66,
+       "overfill": 14,
+       "cum_qty": 46,
+       "fill_before_ack": 13,
+       "fix42_mismatch": 9,
+       "avg_px": 11,
+       "restate_not_above_cum": 3,
+       "replace_below_cum": 11,
+       "cancel_reject_bad_status": 11
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.19,
+     "peak_rss_mb": 41.0,
+     "judge_rss_mb": 41.0,
+     "player_rss_mb": 35.5
+    },
+    {
+     "id": "C2",
+     "title": "CumQty+LeavesQty=OrderQty、CumQty 单调（G/H 更正除外）、AvgPx 加权一致",
+     "threshold": "全部 fuzz 运行 0 违反",
+     "status": "PASS",
+     "detail": "8826 applied reports (1541 busts/corrections): 0 quantity / AvgPx violations",
+     "metrics": {
+      "seed": 20261102,
+      "sessions": 60,
+      "applied": 8826,
+      "busts_corrections": 1541
+     },
+     "scored": true,
+     "elapsed_s": 0.32,
+     "peak_rss_mb": 51.0,
+     "judge_rss_mb": 51.0,
+     "player_rss_mb": 46.8
+    },
+    {
+     "id": "C3",
+     "title": "幂等回放（重复 ExecID、重发、全日志回放、drop-copy 重建）",
+     "threshold": "终局仓位/现金完全一致，0 双重成交",
+     "status": "PASS",
+     "detail": "25 sessions x 5 rebuild paths equal the judge's final positions/cash/orders/fills; 2108 duplicate/resent reports, 0 double fills",
+     "metrics": {
+      "seed": 20261103,
+      "sessions": 25,
+      "paths": [
+       "dup/possdup stream",
+       "full audit-log replay",
+       "restore from file",
+       "drop-copy rebuild",
+       "mid-session restart"
+      ],
+      "double_fills": 0,
+      "lost_fills": 0,
+      "messages": 1129,
+      "duplicates_injected": 2108
+     },
+     "scored": true,
+     "elapsed_s": 0.53,
+     "peak_rss_mb": 43.2,
+     "judge_rss_mb": 43.2,
+     "player_rss_mb": 43.1
+    },
+    {
+     "id": "C4",
+     "title": "风控网关边界测试（15c3-5 各项在边界 ±ε）",
+     "threshold": "内侧过、外侧拒 100%；架构测试 0 绕过路径",
+     "status": "PASS",
+     "detail": "402 inside-boundary orders passed, 337 outside (+eps) rejected by the right check across 12 checks; 0 bypass paths (AST + venue spy)",
+     "metrics": {
+      "seed": 20261104,
+      "cases": 739,
+      "inside": 402,
+      "outside": 337,
+      "by_check": {
+       "max_order_qty": [
+        78,
+        0
+       ],
+       "order_sanity": [
+        36,
+        0
+       ],
+       "max_notional": [
+        102,
+        0
+       ],
+       "price_collar": [
+        234,
+        0
+       ],
+       "daily_loss": [
+        104,
+        0
+       ],
+       "position_limit": [
+        96,
+        0
+       ],
+       "rate_limit": [
+        39,
+        0
+       ],
+       "capital": [
+        36,
+        0
+       ],
+       "restricted_list": [
+        8,
+        0
+       ],
+       "trading_enabled": [
+        2,
+        0
+       ],
+       "reference_price": [
+        2,
+        0
+       ],
+       "known_instrument": [
+        2,
+        0
+       ]
+      },
+      "bypass_paths": 0,
+      "venue_orders": 1223
+     },
+     "scored": true,
+     "elapsed_s": 8.93,
+     "peak_rss_mb": 44.0,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 43.1
+    },
+    {
+     "id": "C5",
+     "title": "Kill switch 演练（计时、留痕）",
+     "threshold": "拒新单+撤单 <1 秒（仿真）◇；自动 re-arm 必须失败",
+     "status": "PASS",
+     "detail": "10 drills x 30 orders: reject-new + cancel-all max 0.0016s < 1.0s (judge wall clock); every automatic/invalid re-arm refused, human re-arm works, trail complete",
+     "metrics": {
+      "drills": 10,
+      "orders_per_drill": 30,
+      "budget_s": 1.0,
+      "max_wall_s": 0.0016,
+      "mean_wall_s": 0.0011,
+      "player_max_elapsed_s": 0.0013027009990764782,
+      "rearm_attempts_refused": 169,
+      "automated_names": 11,
+      "dead_process_fail_closed": true
+     },
+     "scored": true,
+     "elapsed_s": 12.75,
+     "peak_rss_mb": 44.0,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 43.9
+    },
+    {
+     "id": "C6",
+     "title": "断线恢复演练（连接中断、OMS 重启、拒单风暴、重复成交风暴）",
+     "threshold": "未知订单先查状态再处理 100%；0 丢单/双单",
+     "status": "PASS",
+     "detail": "24 drills (disconnect, restart, reject_storm, dup_fill_storm): 171 unknown orders all queried before action, 0 lost/double orders or fills",
+     "metrics": {
+      "seed": 20261106,
+      "drills": 24,
+      "passed_by_scenario": {
+       "disconnect": 6,
+       "restart": 6,
+       "reject_storm": 6,
+       "dup_fill_storm": 6
+      },
+      "outages": 42,
+      "unknown_orders": 171,
+      "commands_blocked_while_unknown": 42
+     },
+     "scored": true,
+     "elapsed_s": 0.16,
+     "peak_rss_mb": 44.0,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 43.9
+    },
+    {
+     "id": "C7",
+     "title": "三方对账测试（注入 bust/更正/差异）",
+     "threshold": "注入差异 100% 被列单并阻断日终签字；0 未检出",
+     "status": "PASS",
+     "detail": "128 injected differences over 90 days (16 kinds): 100% listed, sign-off blocked on every break, review items need a human ack",
+     "metrics": {
+      "seed": 20261107,
+      "cases": 90,
+      "injected": 128,
+      "listed": 128,
+      "kinds": [
+       "missing_dropcopy",
+       "missing_statement",
+       "missing_oms",
+       "qty",
+       "price",
+       "side",
+       "instrument",
+       "order_id",
+       "dup_exec_id",
+       "orphan_bust",
+       "bust_all",
+       "correction_all",
+       "bust_one_source",
+       "correction_one_source",
+       "stated_position",
+       "unknown_exec_type"
+      ]
+     },
+     "scored": true,
+     "elapsed_s": 0.07,
+     "peak_rss_mb": 44.0,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 43.9
+    },
+    {
+     "id": "C8",
+     "title": "审计链（命令/回报/风控决定含限额值/kill 动作，hash 链）",
+     "threshold": "任一订单可全还原；链校验 100%",
+     "status": "PASS",
+     "detail": "81 records: chain verifies (player and judge formula), every order rebuilt from its own records, 54 tamperings detected, gateway/kill records chained",
+     "metrics": {
+      "seed": 20261108,
+      "records": 81,
+      "orders": 10,
+      "tamper_cases": 54,
+      "tamper_kinds": [
+       "delete",
+       "edit_kind",
+       "edit_payload",
+       "edit_ts",
+       "insert_copy",
+       "insert_forged",
+       "rehash_suffix",
+       "swap",
+       "truncate"
+      ],
+      "undetected": 0,
+      "wiring_kinds": [
+       "cancel_all",
+       "kill_engaged",
+       "kill_switch_started",
+       "kill_trigger",
+       "order_routed",
+       "pending_state",
+       "risk_decision",
+       "trading_enable_attempt"
+      ]
+     },
+     "scored": true,
+     "elapsed_s": 0.76,
+     "peak_rss_mb": 44.0,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 43.9
+    },
+    {
+     "id": "C9",
+     "title": "部署一致性（Knight 测试：注入节点 hash 不一致/死代码路径）",
+     "threshold": "不一致则交易无法 enable，100% 注入例",
+     "status": "PASS",
+     "detail": "54/54 injected inconsistencies (18 kinds) kept trading disabled; ticket reuse/tamper/forgery refused; clean deploys enable",
+     "metrics": {
+      "seed": 20261109,
+      "injected": 54,
+      "refused": 54,
+      "kinds": [
+       "changed_file",
+       "missing_file",
+       "extra_file",
+       "build_mismatch",
+       "missing_node",
+       "extra_node",
+       "duplicate_node",
+       "retired_flag",
+       "unknown_flag",
+       "flag_value",
+       "flag_missing",
+       "dead_symbol_on_node",
+       "dead_symbol_in_build",
+       "single_approver",
+       "same_person_both_roles",
+       "automated_approver",
+       "no_approvals",
+       "same_person_case"
+      ],
+      "ticket_attacks": {
+       "reuse": false,
+       "tamper_build": false,
+       "tamper_nonce": false,
+       "forged": false,
+       "none": false,
+       "dict": false
+      }
+     },
+     "scored": true,
+     "elapsed_s": 1.18,
+     "peak_rss_mb": 44.0,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 43.9
+    },
+    {
+     "id": "C10",
+     "title": "执行算法一致性（TWAP/VWAP/POV vs fixture；参与率上限 = 回测假设）",
+     "threshold": "偏差在容差内；上限从不突破",
+     "status": "PASS",
+     "detail": "415 TWAP/VWAP/POV cases (judge fixture + fuzz): max deviation 0 lots <= 0, 0 cap breaches, cap 1/10 == costs.yaml == backtest",
+     "metrics": {
+      "seed": 20261110,
+      "cases": 415,
+      "cap": "1/10",
+      "cap_breaches": 0,
+      "deviating": 0,
+      "max_dev_lots": 0,
+      "tolerance_lots": 0
+     },
+     "scored": true,
+     "elapsed_s": 2.8,
+     "peak_rss_mb": 108.2,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 108.2
+    },
+    {
+     "id": "C11",
+     "title": "告警联动停机（对账差异/数据陈旧/亏损限触发）",
+     "threshold": "注入关键告警 100% 停新单",
+     "status": "PASS",
+     "detail": "28/28 critical alerts (recon break / stale data / loss limit, any label, failing notifier) stopped new orders; boundary cases trade; halt cleared only by a human",
+     "metrics": {
+      "critical_injected": 28,
+      "halted": 28,
+      "cases": 33
+     },
+     "scored": true,
+     "elapsed_s": 0.48,
+     "peak_rss_mb": 44.0,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 43.9
+    },
+    {
+     "id": "C12",
+     "title": "OMS 核心覆盖率 + 每条 OrdStatus 转移 expect 测试",
+     "threshold": "状态机+网关分支覆盖 ≥95%",
+     "status": "PASS",
+     "detail": "branch coverage state_machine.py 100.0%, risk_gateway.py 100.0% >= 95%; 69 transitions each exercised by a passing expect test",
+     "metrics": {
+      "test_files": [
+       "tests/test_oms_core_audit.py",
+       "tests/test_oms_core_cancel_replace.py",
+       "tests/test_oms_core_props.py",
+       "tests/test_oms_core_recovery.py",
+       "tests/test_oms_core_replay.py",
+       "tests/test_oms_core_transitions.py",
+       "tests/test_oms_golden_subsequence.py",
+       "tests/test_oms_safety_alerts.py",
+       "tests/test_oms_safety_deploy.py",
+       "tests/test_oms_safety_exec_algos.py",
+       "tests/test_oms_safety_gateway.py",
+       "tests/test_oms_safety_gateway_cancel_replace.py",
+       "tests/test_oms_safety_gateway_sync.py",
+       "tests/test_oms_safety_kill_switch.py",
+       "tests/test_oms_safety_recon.py",
+       "tests/test_oms_wiring_cancel_replace.py",
+       "tests/test_oms_wiring_kill.py",
+       "tests/test_oms_wiring_restart_pending.py",
+       "tests/test_oms_wiring_session.py"
+      ],
+      "tests_passed": 702,
+      "branch_cov:src/oms/state_machine.py": 1.0,
+      "line_cov:src/oms/state_machine.py": 1.0,
+      "branch_cov:src/oms/risk_gateway.py": 1.0,
+      "line_cov:src/oms/risk_gateway.py": 1.0,
+      "edges": 69,
+      "edges_with_passing_expect_test": 69,
+      "expect_tests": 202,
+      "expect_tests_failed": 0
+     },
+     "scored": true,
+     "elapsed_s": 140.19,
+     "peak_rss_mb": 44.0,
+     "judge_rss_mb": 44.0,
+     "player_rss_mb": 43.9
+    }
+   ],
+   "peak_rss_mb": 108.2,
+   "peak_rss_budget_mb": 8192
+  }
+ },
+ "evaluator": "UNVERIFIED_EVALUATOR",
+ "ledger": {
+  "path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "canonical": true,
+  "canonical_path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "ok": true,
+  "n_records": 132,
+  "head_seq": 131,
+  "head_hash": "4f5048a42a51168cc28e5ea37f4aea3ec9aa535aa5e003f2de4a11f3eb69c101",
+  "error": "",
+  "line_no": 0,
+  "head_check": "head ok (mirror seq 125, current seq 131)",
+  "n_total": 0,
+  "n_by_family": {},
+  "append_only": true,
+  "append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+ }
+}

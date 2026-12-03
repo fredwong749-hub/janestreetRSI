@@ -1,0 +1,10 @@
+{
+ "schema": "rsi-scan/1",
+ "file": "/mnt/c/Users/fredw/.claude/projects/--wsl-localhost-Ubuntu-home-fredw-orca-workspaces-quant-vol-rsi-prawn/877b9860-7703-439d-8b46-27cdda6da520.jsonl",
+ "split_id": "h1s1",
+ "verdict": "PASS",
+ "n": 0,
+ "n_tool_calls": 0,
+ "flags": [],
+ "ts": "2026-11-22T05:50:51+00:00"
+}

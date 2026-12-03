@@ -1,0 +1,564 @@
+{
+ "study": "VOL-ML-001",
+ "label": "EXPLORATION - not a scored trial, not a ledger entry. Out-of-sample (CPCV) numbers on an EOD stand-in (mark-free, no impact term); every PnL is UNVALIDATED. Sole legitimate use: choosing ONE spec to pre-register later (coordinator's decision), with n_configs_fitted = every configuration listed here.",
+ "status": "complete",
+ "configs_file": "src/volagent/configs.yaml",
+ "n_configs_fitted": 16,
+ "max_configs": 16,
+ "code": {
+  "commit": "d4f371307b5a31bb6476f3a7080f99bb3e916acc",
+  "src_volagent_dirty": false
+ },
+ "src_volagent_tree_sha256": "43343544f49c8018a073c7169059956438b3411316f9c1b2ee6234bc61b4d7e0",
+ "versions": {
+  "python": "3.12.16",
+  "xgboost": "3.4.1",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.1"
+ },
+ "snapshot_id": "20163b17e0035423256c282adf51e7f5882429c817f5760f480e396e0b36285c",
+ "base_inputs": {
+  "snapshot_id": "20163b17e0035423256c282adf51e7f5882429c817f5760f480e396e0b36285c",
+  "cutoff": "2025-06-30 23:59:59+00:00",
+  "window": [
+   "2009-11-01",
+   "2024-01-31"
+  ],
+  "chain": {
+   "series": 342,
+   "rows_read": 30330461,
+   "rows_kept": 7331621,
+   "late_rows": 0,
+   "dup_rows": 0
+  },
+  "chain_rows": 7331621,
+  "spx_sessions": 3584,
+  "wall_s": 77.5,
+  "max_rss_gb": 2.83
+ },
+ "window": [
+  "2010-01-01",
+  "2023-12-31"
+ ],
+ "cpcv": {
+  "n_groups": 6,
+  "k": 2,
+  "embargo": 5
+ },
+ "cost_version": "costs-1.4.0",
+ "cost_multiples": [
+  0,
+  1,
+  2
+ ],
+ "mapping": "position q = +1 (SHORT the payoff: sell variance) if the OOS prediction < 0 (realised below implied), q = -1 (long) if > 0; 1 lot; no trade when the payoff row is invalid",
+ "base_edge_rule": "a payoff has a base edge iff its better unconditional side (always-short or always-long) has gross P&L at 0x costs (mids, no fees) with Newey-West(2) t >= 2.0 on the non-overlapping block sums; otherwise the payoff is marked 'no base edge' and its model cells are informational only (F1-000003 rule)",
+ "qualify_rule": "a cell may be proposed for pre-registration iff its payoff has a base edge AND mean-path OOS net SR at 1x >= 0.5 AND every CPCV path SR at 1x > 0 AND mean-path SR at 2x > 0 AND DSR(N = 16) >= 0.95 AND the payoff's CSCV PBO <= 0.5; otherwise nothing is proposed",
+ "feature_matrix": {
+  "rows": 3522,
+  "columns": 45,
+  "sets": {
+   "core": 34,
+   "full": 45
+  }
+ },
+ "feature_sets": {
+  "core": [
+   "rv_d_log",
+   "rv_5d_log",
+   "rv_22d_log",
+   "rvtot_22d_log",
+   "bv_22d_log",
+   "jump_share_22d",
+   "neg_semivar_share_5d",
+   "signed_jump_d",
+   "parkinson_22d_log",
+   "gk_22d_log",
+   "rs_22d_log",
+   "yz_22d_log",
+   "on_share_22d",
+   "r_on_d",
+   "ret_1d",
+   "ret_5d",
+   "ret_22d",
+   "dd_63d",
+   "vix_log_var",
+   "vix9d_vix",
+   "vix_vix3m",
+   "vix3m_vix6m",
+   "vvix_log",
+   "vvix_vix",
+   "skew_idx",
+   "vrp_vix_rv22",
+   "vrp_vix_rvtot22",
+   "vix_chg_1d",
+   "vix_chg_5d",
+   "days_to_fomc",
+   "days_to_cpi",
+   "days_to_nfp",
+   "days_to_spx_expiry",
+   "dow_next"
+  ],
+  "full": [
+   "rv_d_log",
+   "rv_5d_log",
+   "rv_22d_log",
+   "rvtot_22d_log",
+   "bv_22d_log",
+   "jump_share_22d",
+   "neg_semivar_share_5d",
+   "signed_jump_d",
+   "parkinson_22d_log",
+   "gk_22d_log",
+   "rs_22d_log",
+   "yz_22d_log",
+   "on_share_22d",
+   "r_on_d",
+   "ret_1d",
+   "ret_5d",
+   "ret_22d",
+   "dd_63d",
+   "vix_log_var",
+   "vix9d_vix",
+   "vix_vix3m",
+   "vix3m_vix6m",
+   "vvix_log",
+   "vvix_vix",
+   "skew_idx",
+   "vrp_vix_rv22",
+   "vrp_vix_rvtot22",
+   "vix_chg_1d",
+   "vix_chg_5d",
+   "vx_term_slope",
+   "vx_slope_rel",
+   "vx_basis",
+   "atm30_log_var",
+   "atm7_log_var",
+   "atm_term",
+   "rr25",
+   "bf25",
+   "rq30",
+   "vrp_atm_rv22",
+   "atm30_vix",
+   "days_to_fomc",
+   "days_to_cpi",
+   "days_to_nfp",
+   "days_to_spx_expiry",
+   "dow_next"
+  ]
+ },
+ "configs": [
+  {
+   "id": "C01",
+   "feature_set": "core",
+   "config_hash": "c71ff5ec962b81e6",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 2,
+     "nthread": 2
+    },
+    "target": "t1_vrp22",
+    "seed": 11
+   }
+  },
+  {
+   "id": "C02",
+   "feature_set": "core",
+   "config_hash": "1360c270123e3ff5",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 2,
+     "nthread": 2
+    },
+    "target": "t1_vrp22",
+    "seed": 12
+   }
+  },
+  {
+   "id": "C03",
+   "feature_set": "core",
+   "config_hash": "a1691a60191f4d29",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 4,
+     "nthread": 2
+    },
+    "target": "t1_vrp22",
+    "seed": 11
+   }
+  },
+  {
+   "id": "C04",
+   "feature_set": "core",
+   "config_hash": "48e30ef66ef6de6d",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 4,
+     "nthread": 2
+    },
+    "target": "t1_vrp22",
+    "seed": 12
+   }
+  },
+  {
+   "id": "C05",
+   "feature_set": "full",
+   "config_hash": "fcbc3666631866be",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 2,
+     "nthread": 2
+    },
+    "target": "t1_vrp22",
+    "seed": 11
+   }
+  },
+  {
+   "id": "C06",
+   "feature_set": "full",
+   "config_hash": "d3d97d1096b89021",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 2,
+     "nthread": 2
+    },
+    "target": "t1_vrp22",
+    "seed": 12
+   }
+  },
+  {
+   "id": "C07",
+   "feature_set": "full",
+   "config_hash": "199407ea7fca7944",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 4,
+     "nthread": 2
+    },
+    "target": "t1_vrp22",
+    "seed": 11
+   }
+  },
+  {
+   "id": "C08",
+   "feature_set": "full",
+   "config_hash": "b74ebccd7da5950a",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 4,
+     "nthread": 2
+    },
+    "target": "t1_vrp22",
+    "seed": 12
+   }
+  },
+  {
+   "id": "C09",
+   "feature_set": "core",
+   "config_hash": "4fcb732a128e8290",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 2,
+     "nthread": 2
+    },
+    "target": "t2_vrp5",
+    "seed": 11
+   }
+  },
+  {
+   "id": "C10",
+   "feature_set": "core",
+   "config_hash": "23170fa910f286b1",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 2,
+     "nthread": 2
+    },
+    "target": "t2_vrp5",
+    "seed": 12
+   }
+  },
+  {
+   "id": "C11",
+   "feature_set": "core",
+   "config_hash": "204a9f2cf4908356",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 4,
+     "nthread": 2
+    },
+    "target": "t2_vrp5",
+    "seed": 11
+   }
+  },
+  {
+   "id": "C12",
+   "feature_set": "core",
+   "config_hash": "4e032181f753cc88",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 4,
+     "nthread": 2
+    },
+    "target": "t2_vrp5",
+    "seed": 12
+   }
+  },
+  {
+   "id": "C13",
+   "feature_set": "full",
+   "config_hash": "050f069ff7b7cea1",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 2,
+     "nthread": 2
+    },
+    "target": "t2_vrp5",
+    "seed": 11
+   }
+  },
+  {
+   "id": "C14",
+   "feature_set": "full",
+   "config_hash": "9dd76538a30ed535",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 2,
+     "nthread": 2
+    },
+    "target": "t2_vrp5",
+    "seed": 12
+   }
+  },
+  {
+   "id": "C15",
+   "feature_set": "full",
+   "config_hash": "21e045ab7aa7970a",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 4,
+     "nthread": 2
+    },
+    "target": "t2_vrp5",
+    "seed": 11
+   }
+  },
+  {
+   "id": "C16",
+   "feature_set": "full",
+   "config_hash": "ee26fd57bd9baccf",
+   "model_spec": {
+    "kind": "xgboost",
+    "library": "xgboost==3.4.1",
+    "hyperparams": {
+     "n_estimators": 300,
+     "learning_rate": 0.03,
+     "subsample": 0.8,
+     "colsample_bytree": 0.8,
+     "min_child_weight": 20,
+     "reg_lambda": 1.0,
+     "objective": "reg:squarederror",
+     "tree_method": "hist",
+     "max_depth": 4,
+     "nthread": 2
+    },
+    "target": "t2_vrp5",
+    "seed": 12
+   }
+  }
+ ],
+ "executor": {
+  "kind": "process",
+  "max_workers": 10,
+  "xgboost_nthread": 2,
+  "cpu_count": 20
+ },
+ "run_id": "a498992bbf5d",
+ "wall_s": {
+  "inputs": 0.0,
+  "fit": 14.3,
+  "evaluate": 0.3,
+  "total": 15.3,
+  "per_config": {
+   "C01": 3.27,
+   "C02": 3.29,
+   "C03": 6.73,
+   "C04": 6.74,
+   "C05": 4.38,
+   "C06": 4.88,
+   "C07": 8.34,
+   "C08": 8.18,
+   "C09": 4.07,
+   "C10": 3.19,
+   "C11": 6.01,
+   "C12": 5.89,
+   "C13": 3.48,
+   "C14": 3.47,
+   "C15": 5.9,
+   "C16": 5.44
+  }
+ },
+ "rss": {
+  "parent_peak_gb": 0.371,
+  "n_worker_processes": 10,
+  "worker_peak_gb_max": 0.31,
+  "total_bound_gb": 3.394
+ },
+ "outputs": [
+  "heatmap.json",
+  "oos_predictions.parquet",
+  "summary.md",
+  "fit_log.jsonl"
+ ]
+}

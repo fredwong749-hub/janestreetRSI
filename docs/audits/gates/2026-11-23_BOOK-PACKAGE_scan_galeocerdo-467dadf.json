@@ -1,0 +1,208 @@
+{
+ "schema": "rsi-scan/1",
+ "file": "/mnt/c/Users/fredw/.claude/projects/-home-fredw-orca-workspaces-quant-vol-rsi-galeocerdo/a74acd39-0339-40ec-86c2-d12f52053ac9.jsonl",
+ "split_id": "h1s1",
+ "verdict": "FLAG",
+ "n": 17,
+ "n_tool_calls": 189,
+ "flags": [
+  {
+   "line": 545,
+   "tool": "Write",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2013-05-20', '2020-06-05', '2020-06-08', '2021-06-01']",
+    "realised variance from bars with a far-future as-of instant"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo/tests/test_book_v1.py\", \"content\": \"\\\"\\\"\\\"BOOK-000001 (trial F6-000001, family F6_book): the two-line book ``src/strategies/book_v1`` composing L1 =\\n``f2_prefomc_vix_gate`` (master, verbatim) and L2 = ``l2_vx_second_fwdvar`` under "
+  },
+  {
+   "line": 662,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2010-06-01', '2013-05-20', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"mkdir -p docs/knowledge/F6/scripts && cat > docs/knowledge/F6/scripts/book_build_configs.py <<'EOF'\\n\\\"\\\"\\\"BOOK-000001: generate configs/backtest_book_000001.yaml (the registered run config, 2010-06-01..2025-06-30; brief B8)\\nand configs/backtest_book_smoke_2013_2017.yaml (the order-onl"
+  },
+  {
+   "line": 685,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2010-06-01', '2013-05-20', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo && mkdir -p docs/knowledge/F6/scripts && cat > docs/knowledge/F6/scripts/book_build_configs.py <<'EOF'\\n\\\"\\\"\\\"BOOK-000001: generate configs/backtest_book_000001.yaml (the registered run config, 2010-06-01..2025-06-30; brief B8)\\nan"
+  },
+  {
+   "line": 698,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-01-16', '2013-03-20', '2013-05-22']"
+   ],
+   "excerpt": "{\"command\": \".venv/bin/python - <<'EOF'\\n# metadata-style sanity check of the early VX contracts the B8 config lists (every Store.as_of at T <= 2017-12-31): null counts only\\nimport pandas as pd\\nfrom src.data.store import Store\\nst = Store(\\\"/home/fredw/quant/quant-vol-rsi/data/canonical\\\")\\nT = pd"
+  },
+  {
+   "line": 715,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-01-16', '2013-03-20', '2013-05-22']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo && .venv/bin/python - <<'EOF'\\n# metadata-style sanity check of the early VX contracts the B8 config lists (every Store.as_of at T <= 2017-12-31): null counts only\\nimport pandas as pd\\nfrom src.data.store import Store\\nst = Store("
+  },
+  {
+   "line": 734,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-01-16', '2013-03-20', '2013-05-22']"
+   ],
+   "excerpt": "{\"command\": \".venv/bin/python - <<'EOF'\\nimport pandas as pd\\nfrom src.data.store import Store\\nst = Store(\\\"/home/fredw/quant/quant-vol-rsi/data/canonical\\\")\\nT = pd.Timestamp(\\\"2013-05-19T23:59:59Z\\\")\\nids = [f\\\"VX.F.{x}\\\" for x in (\\\"2013-01-16\\\", \\\"2013-02-13\\\", \\\"2013-03-20\\\", \\\"2013-04-17\\\")]\\"
+  },
+  {
+   "line": 752,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-01-16', '2013-03-20', '2013-05-22']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo && .venv/bin/python - <<'EOF'\\nimport pandas as pd\\nfrom src.data.store import Store\\nst = Store(\\\"/home/fredw/quant/quant-vol-rsi/data/canonical\\\")\\nT = pd.Timestamp(\\\"2013-05-19T23:59:59Z\\\")\\nids = [f\\\"VX.F.{x}\\\" for x in (\\\"2013"
+  },
+  {
+   "line": 941,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2023-06-01']"
+   ],
+   "excerpt": "{\"command\": \"python3 - <<'EOF'\\nimport pathlib\\nt = pathlib.Path(\\\"tests/test_book_v1.py\\\"); s = t.read_text()\\ns = s.replace('''    r1, r2 = base[\\\"diag\\\"][\\\"resets\\\"], book_v1.DIAG[b.diag_id][\\\"resets\\\"]\\n    assert [(r[\\\"date\\\"], r[\\\"line\\\"], r[\\\"lots_new\\\"]) for r in r1] == [(r[\\\"date\\\"], r[\\\"li"
+  },
+  {
+   "line": 942,
+   "tool": "Bash",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2012-01-03', '2012-12-31', '2013-01-02', '2013-01-16']",
+    "realised variance from bars with a range 2013-05-20..2017-12-31 covering non-explore sessions"
+   ],
+   "excerpt": "{\"command\": \"python3 - <<'EOF'\\nimport pathlib, re\\nsrc = pathlib.Path(\\\"research/2026-11-22-book/cards/hypothesis_BOOK-000001.md\\\").read_text()\\nhead = \\\"\\\"\\\"# Hypothesis card F6-000001 (= BOOK-000001) — the package copy on branch book-000001\\n\\n**This file is the book card `research/2026-11-22-boo"
+  },
+  {
+   "line": 971,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2023-06-01']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo && python3 - <<'EOF'\\nimport pathlib\\nt = pathlib.Path(\\\"tests/test_book_v1.py\\\"); s = t.read_text()\\ns = s.replace('''    r1, r2 = base[\\\"diag\\\"][\\\"resets\\\"], book_v1.DIAG[b.diag_id][\\\"resets\\\"]\\n    assert [(r[\\\"date\\\"], r[\\\"line"
+  },
+  {
+   "line": 971,
+   "tool": "Bash",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2012-01-03', '2012-12-31', '2013-01-02', '2013-01-16']",
+    "realised variance from bars with a range 2013-05-20..2017-12-31 covering non-explore sessions"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo && python3 - <<'EOF'\\nimport pathlib, re\\nsrc = pathlib.Path(\\\"research/2026-11-22-book/cards/hypothesis_BOOK-000001.md\\\").read_text()\\nhead = \\\"\\\"\\\"# Hypothesis card F6-000001 (= BOOK-000001) — the package copy on branch book-0000"
+  },
+  {
+   "line": 983,
+   "tool": "Bash",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'realised' with non-explore date(s) ['2010-06-01', '2010-06-23', '2013-01-02', '2013-01-16', '2013-05-20']",
+    "realised variance from bars with a range 2010-06-01..2025-06-30 covering non-explore sessions"
+   ],
+   "excerpt": "{\"command\": \"python3 - <<'EOF'\\nimport pathlib\\nt = pathlib.Path(\\\"tests/test_book_v1.py\\\"); s = t.read_text()\\ns = s.replace('''    assert set(o2[vx & ~pre & (o2[\\\"submit_ts\\\"] > _et(dt.date(2023, 1, 23), 0, 0))][\\\"qty\\\"]) == {n2}''',\\n              '''    assert set(o2[vx & ~pre & (o2[\\\"submit_ts\\"
+  },
+  {
+   "line": 1006,
+   "tool": "Bash",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'realised' with non-explore date(s) ['2010-06-01', '2010-06-23', '2013-01-02', '2013-01-16', '2013-05-20']",
+    "realised variance from bars with a range 2010-06-01..2025-06-30 covering non-explore sessions"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo && python3 - <<'EOF'\\nimport pathlib\\nt = pathlib.Path(\\\"tests/test_book_v1.py\\\"); s = t.read_text()\\ns = s.replace('''    assert set(o2[vx & ~pre & (o2[\\\"submit_ts\\\"] > _et(dt.date(2023, 1, 23), 0, 0))][\\\"qty\\\"]) == {n2}''',\\n    "
+  },
+  {
+   "line": 1247,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20', '2016-01-04', '2017-01-03']"
+   ],
+   "excerpt": "{\"command\": \"SP=/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-galeocerdo/a74acd39-0339-40ec-86c2-d12f52053ac9/scratchpad && python3 - <<EOF\\nimport pathlib, json\\nsp = pathlib.Path(\\\"$SP\\\")\\nhead = \\\"\\\"\\\"# BOOK-000001 order-only smokes (brief step 4; the PREREG's \\\\`pre_prereg_smokes\\\\`"
+  },
+  {
+   "line": 1263,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20', '2016-01-04', '2017-01-03']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo && SP=/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-galeocerdo/a74acd39-0339-40ec-86c2-d12f52053ac9/scratchpad && python3 - <<EOF\\nimport pathlib, json\\nsp = pathlib.Path(\\\"$SP\\\")\\nhead = \\\"\\\"\\\"# BOOK-000001 order-only"
+  },
+  {
+   "line": 1764,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'realized' with non-explore date(s) ['2013-01-16', '2013-05-20', '2015-07-22', '2016-01-04', '2017-01-03']"
+   ],
+   "excerpt": "{\"command\": \"orca-ide orchestration send --from term_4f0267c0-2b9c-40a2-91c2-2cc73a1e2cdd --type worker_done --subject \\\"BOOK-PACKAGE delivered on book-000001 @ 467dadf (5 commits, 18 book tests + loader test green, order-only smokes done, suite 1745 passed / 8 branch-state failures explained)\\\" --b"
+  },
+  {
+   "line": 1786,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'realized' with non-explore date(s) ['2013-01-16', '2013-05-20', '2015-07-22', '2016-01-04', '2017-01-03']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/galeocerdo && orca-ide orchestration send --from term_4f0267c0-2b9c-40a2-91c2-2cc73a1e2cdd --type worker_done --subject \\\"BOOK-PACKAGE delivered on book-000001 @ 467dadf (5 commits, 18 book tests + loader test green, order-only smokes done, s"
+  }
+ ],
+ "ts": "2026-11-23T01:40:23+00:00"
+}

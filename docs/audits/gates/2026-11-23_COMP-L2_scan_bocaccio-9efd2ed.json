@@ -1,0 +1,68 @@
+{
+ "schema": "rsi-scan/1",
+ "file": "/mnt/c/Users/fredw/.claude/projects/-home-fredw-orca-workspaces-quant-vol-rsi-bocaccio/7088ea3c-7327-4352-bea2-185ac2289348.jsonl",
+ "split_id": "h1s1",
+ "verdict": "FLAG",
+ "n": 5,
+ "n_tool_calls": 49,
+ "flags": [
+  {
+   "line": 394,
+   "tool": "Write",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20', '2017-12-29']",
+    "realised variance from bars with a range 2013-05-20..2017-12-31 covering non-explore sessions"
+   ],
+   "excerpt": "{\"file_path\": \"/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-bocaccio/7088ea3c-7327-4352-bea2-185ac2289348/scratchpad/comp_l2_screen_body.py\", \"content\": \"\\\"\\\"\\\"COMP-L2: the pre-committed component screen of BOOK-000001 line L2 (unscored; no trial id; ledger note seq 250 opened).\\nBrief"
+  },
+  {
+   "line": 562,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2015-08-24', '2015-09-16', '2016-06-27', '2017-12-26']"
+   ],
+   "excerpt": "{\"command\": \".venv/bin/python - <<'EOF'\\nimport pathlib, re\\np = pathlib.Path(\\\"research/2026-11-22-book/cards/hypothesis_L2-vx-second-fwdvar.md\\\")\\ns = p.read_text(encoding=\\\"utf-8\\\")\\nsubs = [\\n (\\\"runs only on the owner's ruling (a) — PENDING; A1–A4 applied)\\\", \\\"runs only on the owner's ruling ("
+  },
+  {
+   "line": 581,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2015-08-24', '2015-09-16', '2016-06-27', '2017-12-26']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/bocaccio && .venv/bin/python - <<'EOF'\\nimport pathlib, re\\np = pathlib.Path(\\\"research/2026-11-22-book/cards/hypothesis_L2-vx-second-fwdvar.md\\\")\\ns = p.read_text(encoding=\\\"utf-8\\\")\\nsubs = [\\n (\\\"runs only on the owner's ruling (a) — PENDI"
+  },
+  {
+   "line": 586,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2015-08-24', '2015-09-16', '2016-06-27', '2017-12-26']"
+   ],
+   "excerpt": "{\"command\": \"orca-msg send comp-l2-screen all status \\\"COMP-L2 done: screen PASS (K0-c R2 0.0005 n168; K1 NW(4) t -5.378 n196; K1-b +1.459 VIX pt t +2.684 n17 reported; K2 +8,426.67 USD per 4-lot trip t +5.319 n12; K3 2015-08-24 LONG +4 / 2016-06-27 flat). Branch comp-l2-screen: 67bfcbc (header firs"
+  },
+  {
+   "line": 602,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2015-08-24', '2015-09-16', '2016-06-27', '2017-12-26']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/bocaccio && orca-msg send comp-l2-screen all status \\\"COMP-L2 done: screen PASS (K0-c R2 0.0005 n168; K1 NW(4) t -5.378 n196; K1-b +1.459 VIX pt t +2.684 n17 reported; K2 +8,426.67 USD per 4-lot trip t +5.319 n12; K3 2015-08-24 LONG +4 / 2016"
+  }
+ ],
+ "ts": "2026-11-23T05:36:47+00:00"
+}

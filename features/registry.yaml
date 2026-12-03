@@ -1,0 +1,321 @@
+# Feature registry (Rubric A12). One entry per feature; the pure function lives in
+# src/features/<module>.py as f(events, T) and is the ONLY definition used offline and online.
+# inputs: Store tables/fields; instrument ids are the keys passed to offline()/online().
+- name: rv_rth_30m
+  owner: infra-a-futures
+  version: 1
+  module: src.features.rv
+  function: rv_rth_30m
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close]}
+  horizon: "trailing 31 minutes of 1-minute bars (30 one-minute log returns)"
+  lookback_seconds: 1860
+  available_at_rule: "bar (open label t) is usable at T iff available_ts = t + 61 s <= T (ASSUMED vendor delay, manifest sources.hf.thillsss.spx_1m); window [T-31m, T]"
+  output: "sum of squared 1-minute log returns of RTH bars (session_phase == 'rth') in the window; NaN if no valid return"
+- name: vx_term_slope
+  owner: infra-a-futures
+  version: 1
+  module: src.features.term_structure
+  function: vx_term_slope
+  instruments: [VX]
+  inputs:
+    - {table: futures_daily, instrument: "VX.F.<expiry> (cboe.vx_contracts)", fields: [close, settle]}
+  horizon: "latest trade date with a visible Cboe row (daily)"
+  lookback_seconds: 864000
+  available_at_rule: "Cboe row of trade date D is usable at T iff available_ts = next calendar day 08:00 America/Chicago <= T (ASSUMED)"
+  output: "VX.c.1 settle - VX.c.0 settle (unadjusted continuous series) on the latest common trade date; NaN if either settle is missing or the latest dates differ"
+- name: days_to_next_fomc
+  owner: infra-a-macro
+  version: 1
+  module: src.features.macro
+  function: days_to_next_fomc
+  instruments: [MACRO.FOMC]
+  inputs:
+    - {table: macro_events, instrument: MACRO.FOMC, fields: [event_ts, scheduled]}
+  horizon: "scheduled FOMC decisions on the calendar visible at T (entries dated up to T + 60 days)"
+  lookback_seconds: 5356800
+  available_at_rule: "a scheduled decision dated D is usable at T iff available_ts = D - 60 calendar days 00:00 UTC <= T (ASSUMED schedule publication, manifest sources.macro.release_calendar); unscheduled statements are usable only from the statement itself and are ignored by this feature"
+  output: "(event_ts - T) in fractional calendar days for the earliest scheduled decision with event_ts > T; NaN if none is visible"
+- name: vix_term_state
+  owner: infra-a-free-data
+  version: 1
+  module: src.features.vol_indices
+  function: vix_term_state
+  instruments: [VIX9D]
+  inputs:
+    - {table: index_daily, instrument: VIX9D, fields: [close]}
+    - {table: index_daily, instrument: VIX3M, fields: [close]}
+  horizon: "latest trade date with a visible VIX9D row (daily)"
+  lookback_seconds: 864000
+  available_at_rule: "a Cboe index row of trade date D is usable at T iff available_ts = D 16:30 America/New_York <= T (ASSUMED, manifest sources.cboe.index_history); both VIX9D and VIX3M share the rule"
+  output: "VIX9D.close / VIX3M.close on the latest VIX9D date; NaN if VIX3M has no row on that date, a close is null, or nothing is visible (VIX9D starts 2011-01-04)"
+- name: cftc_dealer_net_es
+  owner: infra-a-free-data
+  version: 1
+  module: src.features.positioning
+  function: cftc_dealer_net_es
+  instruments: [CFTC.ES]
+  inputs:
+    - {table: positioning_weekly, instrument: CFTC.ES, fields: [dealer_positions_long_all, dealer_positions_short_all]}
+  horizon: "latest visible weekly TFF report (as-of Tuesday)"
+  lookback_seconds: 8640000
+  available_at_rule: "a report with as-of date D is usable at T iff available_ts = ingest.cftc_release_ts(D) <= T (ASSUMED: Friday of the as-of week 15:30 America/New_York, next business day after a federal holiday, shutdown embargoes up to 82 days; manifest sources.cftc.tff_futures_only); the 100-day lookback covers the longest embargo"
+  output: "dealer_positions_long_all - dealer_positions_short_all (contracts) of the latest visible CFTC.ES report; NaN if none"
+- name: spx_option_volume_total
+  owner: infra-a-options
+  version: 1
+  module: src.features.options
+  function: spx_option_volume_total
+  instruments: [SPXO]
+  inputs:
+    - {table: options_daily, instrument: "SPXO.<root>.<expiry>.<C|P>.<strike> (databento.opra.spx_ohlcv_1d; every contract expiring on or after T's date - 10 days)", fields: [volume]}
+  horizon: "latest UTC date with a visible options_daily row (daily)"
+  lookback_seconds: 864000
+  available_at_rule: "an OPRA ohlcv-1d row of UTC date D is usable at T iff available_ts = D + 1 day 00:00:01 UTC <= T (ASSUMED, manifest sources.databento.opra.spx_ohlcv_1d); a contract that traded on the latest visible day expires on or after that day, which is within 10 days of T, so the expiry filter drops no contributing row"
+  output: "sum of volume over all SPX/SPXW option contracts on the latest visible UTC date (contracts); NaN if no row is visible"
+# ---- vol-agent L1 features (INFRA-A-000017, docs/architecture/09 §5 V1; research/2026-11-15-vol-models/catalog.yaml
+# `features`). Daily features from ID / OE / FD enter a 16:00 ET decision with a one-session lag (catalog pit_note).
+# SPX bar features: a session counts once COMPLETE at T (NY date before T's, or T >= 16:01:01 ET on its date) and only
+# with >= 150 RTH bars (the vol-agent session calendar); the chain features (rv_1010_*, har4, rv_ratio) use d* = the
+# latest session whose 10:00 bar is visible (10:01:01 ET <= T). Rows outside (T - lookback, T] and sessions dated on or
+# before T - lookback's NY date are ignored, so offline (all history) == online (lookback only).
+- name: rs_neg_share_5d
+  owner: volagent
+  version: 1
+  module: src.features.realised
+  function: rs_neg_share_5d
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "last 5 complete SPX sessions (RTH 1-minute bars)"
+  lookback_seconds: 1209600
+  available_at_rule: "B1: bar (open label t) usable at T iff available_ts = t + 61 s <= T (ASSUMED vendor delay, manifest sources.hf.thillsss.spx_1m); a session enters once complete (16:01:01 ET of its date)"
+  output: "float, dimensionless in [0, 1]: sum RS- / sum RV over the last 5 complete sessions (RS- = squared negative consecutive-minute RTH log returns); NaN with < 5 sessions in the 14-day window or zero RV. = vol-agent neg_semivar_share_5d (catalog a5, rank 6)"
+- name: jump_share_22d
+  owner: volagent
+  version: 1
+  module: src.features.realised
+  function: jump_share_22d
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "last 22 complete SPX sessions"
+  lookback_seconds: 3888000
+  available_at_rule: "B1: bar (open label t) usable at T iff t + 61 s <= T (ASSUMED); a session enters once complete (16:01:01 ET)"
+  output: "float, dimensionless in [0, 1]: clip(1 - sum BV / sum RV, 0, 1) over the last 22 complete sessions, BV = pi/2 sum |r_i||r_i-1| over consecutive-minute pairs; NaN with < 22 sessions in the 45-day window. = vol-agent jump_share_22d (catalog a2, rank 7; the catalogue's sum max(RV - BV, 0) / sum RV is replaced by the vol-agent form, one implementation)"
+- name: rq_ratio
+  owner: volagent
+  version: 1
+  module: src.features.realised
+  function: rq_ratio
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "last complete SPX session"
+  lookback_seconds: 864000
+  available_at_rule: "B1: bar (open label t) usable at T iff t + 61 s <= T (ASSUMED); a session enters once complete (16:01:01 ET)"
+  output: "float, dimensionless (about 1 for Gaussian returns): sqrt(RQ) / RV of the last complete session, RQ = (n / 3) sum r^4 over its n consecutive-minute RTH log returns (Bollerslev-Patton-Quaedvlieg 2016); NaN if no session in the 10-day window or RV = 0 (catalog a9, rank 8)"
+- name: overnight_share_22d
+  owner: volagent
+  version: 1
+  module: src.features.realised
+  function: overnight_share_22d
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [open, close, session_phase]}
+  horizon: "last 22 complete SPX sessions plus the close of the session before them"
+  lookback_seconds: 3888000
+  available_at_rule: "B1: bar (open label t) usable at T iff t + 61 s <= T (ASSUMED); a session enters once complete (16:01:01 ET)"
+  output: "float, dimensionless in [0, 1]: sum r_on^2 / sum (RV + r_on^2) over the last 22 complete sessions, r_on = ln(first RTH open / previous session's last RTH close); NaN with < 23 sessions in the 45-day window. SPX-only (the catalogue's ES1 night leg is not used, so no 2010-06-07 start). = vol-agent on_share_22d (catalog a8, rank 10)"
+- name: rv_1010_1d
+  owner: volagent
+  version: 1
+  module: src.features.har
+  function: rv_1010_1d
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "chain window from the previous session's 10:00 ET bar to d*'s 10:00 ET bar"
+  lookback_seconds: 864000
+  available_at_rule: "B1: bar (open label t) usable at T iff t + 61 s <= T (ASSUMED); the 10:00 chain value of session d is usable from d 10:01:01 ET (catalog har4_log_fc_1d rule)"
+  output: "float, daily variance (squared log return units): sum of squared consecutive-minute RTH log returns from d*-1's 10:00 bar to d*'s 10:00 bar plus the overnight gap as one return; NaN if d* or d*-1 lacks a 10:00 bar (never bridged); missing 16:00 print -> gap from the last bar; early close unscaled (F1-000002 spec, chain_1010 rules)"
+- name: rv_1010_5d
+  owner: volagent
+  version: 1
+  module: src.features.har
+  function: rv_1010_5d
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "last 5 chain windows ending at d*"
+  lookback_seconds: 1209600
+  available_at_rule: "B1: bar (open label t) usable at T iff t + 61 s <= T (ASSUMED); session d's window usable from d 10:01:01 ET"
+  output: "float, daily variance: strict mean of the last 5 rv_1010 windows (NaN if any is NaN or < 5 in the 14-day window)"
+- name: rv_1010_22d
+  owner: volagent
+  version: 1
+  module: src.features.har
+  function: rv_1010_22d
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "last 22 chain windows ending at d*"
+  lookback_seconds: 3888000
+  available_at_rule: "B1: bar (open label t) usable at T iff t + 61 s <= T (ASSUMED); session d's window usable from d 10:01:01 ET"
+  output: "float, daily variance: strict mean of the last 22 rv_1010 windows (NaN if any is NaN or < 22 in the 45-day window)"
+- name: rv_ratio_d_m
+  owner: volagent
+  version: 1
+  module: src.features.har
+  function: rv_ratio_d_m
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "chain windows of the last 22 sessions ending at d*"
+  lookback_seconds: 3888000
+  available_at_rule: "B1: bar (open label t) usable at T iff t + 61 s <= T (ASSUMED); session d's window usable from d 10:01:01 ET"
+  output: "float, log ratio: ln rv_1010_1d - ln rv_1010_22d (Corsi-cascade spike / decay position); NaN if either is NaN or <= 0 (catalog a1', rank 5)"
+- name: har4_log_fc_1d
+  owner: volagent
+  version: 1
+  module: src.features.har
+  function: har4_log_fc_1d
+  instruments: [SPX]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "next chain window Y_{d*+1} (10:00 -> 10:00 ET); fitted on the last 1,000 complete (d, d+1) pairs with d+1 <= d*"
+  lookback_seconds: 138240000
+  available_at_rule: "B1: bar (open label t) usable at T iff t + 61 s <= T (ASSUMED); the value for d* is usable from d* 10:01:01 ET (catalog rank 2)"
+  output: "float, daily variance: exp(x'b + s^2/2), OLS with intercept of ln Y_{s+1} on ln [Y_s, 5-mean, 22-mean, O_s] (numpy lstsq, this column order), s^2 = training residual variance, x = d*'s row; O_s = rv_rth_30m at s 10:01:01 ET (29 returns, labels 09:31-10:00). Fixed D1 choices (F1-000002): log form, s^2/2 correction, 1,000-pair window, 1/5/22 horizons. NaN below 1,000 complete pairs in the 1,600-day window or a non-positive regressor at d*"
+- name: skew_index
+  owner: volagent
+  version: 1
+  module: src.features.implied
+  function: skew_index
+  instruments: [SKEW]
+  inputs:
+    - {table: index_daily, instrument: SKEW, fields: [close]}
+  horizon: "latest visible Cboe SKEW close (daily)"
+  lookback_seconds: 864000
+  available_at_rule: "ID: a Cboe index row of trade date D is usable at T iff available_ts = D 16:30 America/New_York <= T (ASSUMED, manifest sources.cboe.index_history); one-session lag at a 16:00 ET decision"
+  output: "float, index points rescaled: (SKEW close - 100) / 10 of the latest SKEW row in the 10-day window; NaN if none or null. Same scale as vol-agent skew_idx (catalog e7, rank 9)"
+- name: mfiv_h
+  owner: volagent
+  version: 1
+  module: src.features.implied
+  function: mfiv_h
+  instruments: [SPXW]
+  inputs:
+    - {table: options_eod, instrument: "SPXO.SPXW.<expiry>.<C|P>.<strike> (optionsdx.options_eod and any other options_eod source; every SPXW contract expiring in [T's UTC date - 10 days, + 16 days])", fields: [bid, ask, strike, cp_flag]}
+  horizon: "next SPXW expiry E after the latest visible chain date D (MODEL-MAP §2.1 T1 horizon h)"
+  lookback_seconds: 864000
+  available_at_rule: "OE: an options_eod row of quote date D is usable at T iff available_ts = D + 1 day 00:00:01 UTC <= T (86,401 s, ASSUMED, manifest sources.optionsdx.options_eod); one-session lag at a 16:00 ET decision. The chain date D is the latest within 10 days before T and E is at most 14 days after D, so the fetched expiry range always contains E"
+  output: "float, ln annualised variance: ln sigma^2 with sigma^2 = (2/tau) sum dK/K^2 Q(K) - (1/tau)(F/K0 - 1)^2 (Cboe VIX methodology on one expiry): mids of bid > 0 quotes, optionsdx preferred on duplicates, F from put-call parity at min |C - P| (r = 0), K0 = largest strike <= F, OTM walk stopped after two consecutive zero bids, tau = (E 16:00 - D 16:00 ET) / 365 days; NaN with < 2 OTM puts or calls (catalog e3, rank 3)"
+- name: vrp_gap_h
+  owner: volagent
+  version: 1
+  module: src.features.implied
+  function: vrp_gap_h
+  instruments: [SPXW]
+  inputs:
+    - {table: options_eod, instrument: "SPXO.SPXW.<expiry>.<C|P>.<strike> (as mfiv_h)", fields: [bid, ask, strike, cp_flag]}
+    - {table: bars_1m, instrument: SPX, fields: [close, session_phase]}
+  horizon: "as mfiv_h (implied leg) and har4_log_fc_1d (forecast leg)"
+  lookback_seconds: 138240000
+  available_at_rule: "max of its inputs' rules: the OE chain of quote date D usable iff D + 1 day 00:00:01 UTC <= T; the HAR4 leg as har4_log_fc_1d (bar t usable iff t + 61 s <= T)"
+  output: "float, log ratio: mfiv_h - ln(252 * har4_log_fc_1d) = ln IV^2_MF(h) - ln(h * daily forecast) with both legs on a 252-session year; NaN if either leg is NaN (catalog e3 + e4 + b2, rank 1)"
+# --- F2-BASIS-FULL / F4 features (INFRA-A-000019; research/2026-11-16-sweep-5/README.md §b rank 1, F4-F, F4-G) ---
+- name: es_basis_full_bpw
+  owner: f2-basis
+  version: 1
+  module: src.features.basis
+  function: es_basis_full_bpw
+  instruments: [ES]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close]}
+    - {table: bars_1m, instrument: "ES.F.<expiry> (front = first quarterly with > 14 calendar days to expiry; src.data.futures_calendar.es_expiry_calendar)", fields: [close]}
+    - {table: rates_daily, instrument: RATES.USD.TBILL.3M, fields: [rate_pct]}
+    - {table: corporate_actions, instrument: ETF.SPY, fields: [amount, action_type]}
+  horizon: "latest session d with a visible SPX 15:59 ET bar (within 10 days of T); dividend window one year back"
+  lookback_seconds: 46656000
+  available_at_rule: "bars: the 15:59 ET bar (SPX and ES front, same minute) is usable at T iff available_ts = bar + 61 s <= T (ASSUMED vendor delays, manifest sources.hf.thillsss.spx_1m / databento); rate: the LAST rates_daily row visible at the bar's visibility time (row of date D available next federal business day 16:15 ET, INFRA-A-000015 ASSUMED => normally d-1's rate), NaN if dated > 10 days before d; SPY distributions usable from the ex-date (event_time = available_ts = ex-date, ASSUMED); only rows with available_ts <= T enter (Store.as_of)"
+  output: "float, bp of spot per week: b^w = 1e4 [ln(F1/S) - r tau + qhat tau] / (tau_days/7); F1, S = 15:59 ET closes of the ES front and SPX on d; tau = calendar days d -> front expiry / 365; r = 3M bill bank-discount -> continuous (P = 1 - d 91/360, r = -ln P 365/91); qhat tau = -ln(1 - Div/S), Div = 10 x SPY distributions accrued over (d-365, E1-365] (each distribution spread uniformly over its own quarter (prev ex-date, ex-date]); NaN if any leg is missing (no fallback day)"
+- name: es_calspread_minus_r_bpw
+  owner: f2-basis
+  version: 1
+  module: src.features.basis
+  function: es_calspread_minus_r_bpw
+  instruments: [ES]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close]}
+    - {table: bars_1m, instrument: "ES.F.<expiry> (front and next quarterly)", fields: [close]}
+    - {table: rates_daily, instrument: RATES.USD.TBILL.3M, fields: [rate_pct]}
+  horizon: "latest session d with a visible SPX 15:59 ET bar (within 10 days of T)"
+  lookback_seconds: 2160000
+  available_at_rule: "as es_basis_full_bpw for bars (15:59 ET bar + 61 s <= T) and rate (last row visible at the bar's visibility time); the SPX bar only fixes d"
+  output: "float, bp per week: c^w = 1e4 x 7/365 x [(ln F2 - ln F1) / ((E2 - E1)/365) - r], F1/F2 = front/next ES 15:59 ET closes on d (reduced form, no dividend differential); NaN if either ES bar or r is missing"
+- name: es_basis_full_bpw_chg4
+  owner: f2-basis
+  version: 1
+  module: src.features.basis
+  function: es_basis_full_bpw_chg4
+  instruments: [ES]
+  inputs:
+    - {table: bars_1m, instrument: SPX, fields: [close]}
+    - {table: bars_1m, instrument: "ES.F.<expiry> (fronts of d and d4)", fields: [close]}
+    - {table: rates_daily, instrument: RATES.USD.TBILL.3M, fields: [rate_pct]}
+    - {table: corporate_actions, instrument: ETF.SPY, fields: [amount, action_type]}
+  horizon: "sessions d (as es_basis_full_bpw) and d4 = latest SPX 15:59 session on or before d - 28 days (d - d4 <= 38 days)"
+  lookback_seconds: 50112000
+  available_at_rule: "as es_basis_full_bpw at each of d and d4 (each leg uses the rate visible at its own 15:59 bar + 61 s)"
+  output: "float, bp per week: es_basis_full_bpw(d) - es_basis_full_bpw(d4); NaN if either is NaN or no d4 within 38 days"
+- name: xasset_iv_gap
+  owner: f2-basis
+  version: 1
+  module: src.features.xasset
+  function: xasset_iv_gap
+  instruments: [VIX]
+  inputs:
+    - {table: index_daily, instrument: VIX, fields: [close]}
+    - {table: index_daily, instrument: OVX, fields: [close]}
+    - {table: index_daily, instrument: GVZ, fields: [close]}
+    - {table: index_daily, instrument: VXTLT, fields: [close]}
+    - {table: index_daily, instrument: VXEEM, fields: [close]}
+  horizon: "latest trade date with a visible VIX row in (T - 10 days, T]"
+  lookback_seconds: 864000
+  available_at_rule: "a Cboe index row of trade date D is usable at T iff available_ts = D 16:30 America/New_York <= T (ASSUMED, manifest sources.cboe.index_history, INFRA-A-000016); all five share the rule"
+  output: "float, log points: ln VIX - mean(ln OVX, ln GVZ, ln VXTLT, ln VXEEM) on the latest VIX date; NaN if any receiver has no row or a non-positive close that date (VXEEM starts 2011-03-16; VXFXI not used)"
+# --- T1 forward-variance features (INFRA-A-000020; research/2026-11-21-refocus/trials/T1-vx-vs-options-forward-rv.md
+# §Signal, H2 transitional rule: F5 relative value registered under F3_carry_vx). Both features share one module and
+# one definition: dev_n = settle_n(D) - 100 sqrt(FwdVar_n), FwdVar_n = the SPX-option-implied forward variance over
+# [T_n, T_n + 30 d] from the chain of D; defined only when the latest visible chain date equals the latest visible
+# Cboe VX row date. The strategy keeps its own expanding z-score; no z here.
+- name: vx_fwdvar_dev_front
+  owner: f5-relative-value
+  version: 1
+  module: src.features.fwdvar
+  function: vx_fwdvar_dev_front
+  instruments: [VX]
+  inputs:
+    - {table: options_eod, instrument: "SPXO.<SPX|SPXW>.<expiry>.<C|P>.<strike> (optionsdx.options_eod and any other options_eod source; the contracts expiring in [T_n - 10 d, T_n + 10 d] and [T_n + 20 d, T_n + 40 d], T_n = the front monthly VX expiry designated on the latest visible Cboe VX date: every node the 10-day bracket rule can use)", fields: [bid, ask, strike, cp_flag]}
+    - {table: futures_daily, instrument: "VX.F.<expiry> (cboe.vx_contracts; the first 4 monthly contracts expiring on or after T's date - 10 days)", fields: [settle]}
+    - {table: rates_daily, instrument: "RATES.USD.BILL.4W.BDR, RATES.USD.BILL.13W.BDR (treasury.bill_rates)", fields: [rate_pct]}
+  horizon: "the chain date D = the latest visible options_eod quote date, which must equal the latest visible Cboe VX row date (both within 10 days of T); forward window [T_front 09:30 ET, T_front + 30 d 09:30 ET]"
+  lookback_seconds: 1728000
+  available_at_rule: "OE: an options_eod row of quote date D is usable at T iff available_ts = D + 1 day 00:00:01 UTC <= T (ASSUMED, manifest sources.optionsdx.options_eod); VX: a Cboe futures_daily row of trade date D is usable at T iff available_ts = next calendar day 08:00 America/Chicago <= T (ASSUMED, cboe.vx_contracts); rate: a treasury.bill_rates row of date d is usable at T iff d 18:00 America/New_York <= T (ASSUMED) and the row used is the latest dated <= D within 10 days of D (normally D's own, visible before D's VX row). At T1's Monday 09:31 ET decision both D rows are Friday's; between the chain's 00:00:01 UTC and the VX row's 08:00 CT availability the dates differ and the value is NaN"
+  output: "float, annualised VIX points: settle_front(D) - 100 sqrt(FwdVar), FwdVar = [w(tau_2) - w(tau_1)] / (tau_2 - tau_1), tau_1 = T_front 09:30 ET (VX final settlement), tau_2 = (T_front + 30 d) 09:30 ET (the following SPX AM monthly expiration), w(tau) = sigma^2 tau linear in total variance between the nearest valid chain nodes within 10 calendar days (exact at a node); nodes = every SPX (AM, 09:30 ET) / SPXW (PM, 16:00 ET) expiry of D with >= 1 NYSE session in (D, E], sigma^2 = Cboe VIX formula (src.features.implied.model_free_variance: mids of bid > 0 and ask >= bid, optionsdx preferred on duplicates, F from put-call parity at min |C - P|, K0 = largest strike <= F, OTM walk stopped after two consecutive zero bids) with e^{r tau} discounting, r = 4-week bill for tau <= 45 d else 13-week bill (bank discount -> continuous), tau from D 16:00 ET in 365-day years; front = the first monthly VX expiry > D with >= 7 NYSE sessions in (D, T_n], else the next; NaN when the two latest dates differ, settle is null or 0 (before 2013-05-20), a bracket is missing, a strip has < 2 OTM puts or calls, or FwdVar <= 0; NaN after 2023-12-29 (no chains)"
+- name: vx_fwdvar_dev_second
+  owner: f5-relative-value
+  version: 1
+  module: src.features.fwdvar
+  function: vx_fwdvar_dev_second
+  instruments: [VX]
+  inputs:
+    - {table: options_eod, instrument: "SPXO.<SPX|SPXW>.<expiry>.<C|P>.<strike> (as vx_fwdvar_dev_front with T_n = the monthly VX expiry after the front)", fields: [bid, ask, strike, cp_flag]}
+    - {table: futures_daily, instrument: "VX.F.<expiry> (cboe.vx_contracts; the first 4 monthly contracts expiring on or after T's date - 10 days)", fields: [settle]}
+    - {table: rates_daily, instrument: "RATES.USD.BILL.4W.BDR, RATES.USD.BILL.13W.BDR (treasury.bill_rates)", fields: [rate_pct]}
+  horizon: "as vx_fwdvar_dev_front; forward window [T_second 09:30 ET, T_second + 30 d 09:30 ET], T_second = the monthly VX expiry after the front"
+  lookback_seconds: 1728000
+  available_at_rule: "as vx_fwdvar_dev_front (options_eod D + 1 day 00:00:01 UTC; Cboe VX next calendar day 08:00 America/Chicago; treasury.bill_rates d 18:00 America/New_York; all ASSUMED)"
+  output: "float, annualised VIX points: settle_second(D) - 100 sqrt(FwdVar) for the monthly contract after the front, every other rule as vx_fwdvar_dev_front"

@@ -1,0 +1,14 @@
+# INFRA-D-000001 run config: the toy config (configs/backtest_toy.yaml) for the Rubric D candidate wrapper
+# src.strategies.infra_d_toy (docs/infra/engine.md keys only; end <= 2025-06-30, the data cutoff).
+instruments: [ES.c.0]
+start: 2024-01-02
+end: 2024-12-31
+table: bars_1m
+costs: {path: configs/costs.yaml, version: costs-1.4.0}
+frictionless: false
+fill: {model: next_open, impact: sqrt_Y1, on_cap: reject, latency_bars: 1, max_wait_bars: 60}
+risk: {max_abs_position: 1, max_order_qty: 1}
+initial_cash: 1000000
+strategy_phases: [rth]
+tradable_phases: [rth]
+adv: {days: 20, fallback: 1000000}

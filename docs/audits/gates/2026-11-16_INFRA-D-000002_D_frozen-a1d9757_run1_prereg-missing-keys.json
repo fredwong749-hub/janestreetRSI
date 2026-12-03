@@ -1,0 +1,494 @@
+{
+ "ts": "2026-11-16T10:17:56+00:00",
+ "judge_root": "/home/fredw/quant/harness-eval",
+ "workspace": "/home/fredw/orca/workspaces/quant-vol-rsi/infra-d-f4",
+ "argv": [
+  "/home/fredw/quant/harness-eval/eval/run.py",
+  "--component",
+  "D",
+  "--workspace",
+  "/home/fredw/orca/workspaces/quant-vol-rsi/infra-d-f4",
+  "--parallel",
+  "1",
+  "--json",
+  "/tmp/harness-gates/infra-d-000002_D_frozen.json"
+ ],
+ "filtered": [],
+ "components": {
+  "D": {
+   "title": "Vol Strategy Research",
+   "version": "2.2",
+   "pass": 0,
+   "total": 14,
+   "scored_total": 13,
+   "not_implemented": 1,
+   "full_marks": false,
+   "filtered": [],
+   "items": [
+    {
+     "id": "D1",
+     "title": "预注册在首次运行前 commit（机制、对面是谁、确切规则、成本版本、门槛、试验预算）",
+     "threshold": "预注册时间戳 < 该家族首条账本记录；账本 prereg 必填项齐全",
+     "status": "FAIL",
+     "detail": "trial INFRA-D-000002 is registered under an INFRA family (INFRA-D), not a strategy family; prereg payload lacks Rubric D fields ['counterparty', 'rules', 'cost_version', 'thresholds', 'trial_budget', 'n_configs', 'strategy', 'run_config']; prereg code_sha 8356252 is not an ancestor of the workspace HEAD; prereg config_hash n/a… != sha256 of configs/backtest_infra_d_toy.yaml d2cf815f915e… (run config changed since pre-registration, or the hash is not the file's sha256); prereg payload lacks tree_sha256 (the scored tree is not pinned); contract: docs/rubric_d_player_interface.md §5: prereg payload tree_sha256 = eval.tree_digest over src/__init__.py, src/backtest, src/data, src/etl, src/oms, src/features, features/registry.yaml, configs/costs.yaml + the run config + the strategy module files (`python -m eval.tree_digest <ws> --scope scored --config <run config> --strategy <module>`), recorded at pre-registration; prereg code_sha 8356252 is not a commit of the workspace repository; trial_budget must be a positive integer; n_configs must be >= 1; F4 prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2 | ledger append-only (chattr +a): SET",
+     "metrics": {
+      "trial_id": "INFRA-D-000002",
+      "prereg_seq": 186,
+      "prereg_ts": "2026-11-16T05:05:31+00:00",
+      "content": {
+       "config_sha256": "d2cf815f915e487a896e3c9f5bae61960b25c239a0d838f0382ebf4932d2c407",
+       "files_sha256": {
+        "src/strategies/f4_scaffold/__init__.py": "e160da38ea7ba7514afdaba9a4e980fe62a149f1ff0e9e98e8262aa07c233d08",
+        "src/strategies/f4_scaffold/frozen_model.py": "7656ed06d52b63a4cb3e1797bf641709bfda64acdfab0bb0d9a87dcaacae9bbc",
+        "src/strategies/f4_scaffold/model.py": "993f718a5dd3eaf9bf8bde0ccfca4ace6ba8ab42dc25718491dcefa594946e0e",
+        "src/strategies/f4_scaffold/samples.py": "804ab9787f228f171de73b951dab0d7a9904baa60f6d80a9d5e5a1281a3b9050",
+        "src/strategies/f4_scaffold/strategy.py": "d3a0d77d0023e22ad956396ac591f35e17d22e43554c2b1f78a887e0d9029155",
+        "configs/backtest_infra_d_toy.yaml": "d2cf815f915e487a896e3c9f5bae61960b25c239a0d838f0382ebf4932d2c407"
+       },
+       "config_hash_match": false,
+       "tree_sha256_now": "f12b813b2771e0199fc4cb49e9a5b63bb70f715b1a56f3a888f8f2c95106c57c",
+       "tree_n_files": 60,
+       "tree_scope": [
+        "src/__init__.py",
+        "src/backtest",
+        "src/data",
+        "src/etl",
+        "src/oms",
+        "src/features",
+        "features/registry.yaml",
+        "configs/costs.yaml",
+        "configs/backtest_infra_d_toy.yaml",
+        "src/strategies/f4_scaffold/__init__.py",
+        "src/strategies/f4_scaffold/frozen_model.py",
+        "src/strategies/f4_scaffold/model.py",
+        "src/strategies/f4_scaffold/samples.py",
+        "src/strategies/f4_scaffold/strategy.py"
+       ],
+       "tree_sha256_prereg": null,
+       "code_sha_resolved": null
+      },
+      "f4_prereg": {
+       "problems": [
+        "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+       ],
+       "n_configs_fitted": null,
+       "seeds": null,
+       "features": null
+      },
+      "family": "INFRA-D",
+      "ledger_append_only": true,
+      "ledger_append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+     },
+     "scored": true,
+     "elapsed_s": 1.01,
+     "peak_rss_mb": 165.1,
+     "judge_rss_mb": 165.1,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D2",
+     "title": "净 Sharpe（事件驱动、全成本、时段条件化、贵口径成本）",
+     "threshold": "CPCV 中位路径 ≥0.5 ◇（PLAN v1 由 0.8 下调）；2× 成本 ≥0.3；3× 成本 >0",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "f4_probe": {
+       "static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.97,
+     "peak_rss_mb": 187.3,
+     "judge_rss_mb": 187.3,
+     "player_rss_mb": 187.3
+    },
+    {
+     "id": "D3",
+     "title": "DSR（真实账本 N，相关性调整）",
+     "threshold": "≥0.95 ◆",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D4",
+     "title": "PBO（CSCV, S=16）",
+     "threshold": "≤0.05 过（作者惯例）；0.05–0.10 需 DSR≥0.97 + lockbox 过；>0.10 毙",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D5",
+     "title": "CPCV 分布",
+     "threshold": "≥80% 路径净 Sharpe >0 ◇；最差路径 > −0.5 ◇；报完整分布",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D6",
+     "title": "HLZ 削减",
+     "threshold": "t ≥3.0 ◆；haircut 后 Sharpe >0 并报告削减比例（削 >60% 标记 research-only）",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D7",
+     "title": "MinBTL/MinTRL",
+     "threshold": "回测长度 ≥ MinBTL(N, SR) 且 ≥ MinTRL ◆（N = 账本相关性调整后独立试验数）",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D8",
+     "title": "Lockbox 一次性验收（2025-07-01 起封存）",
+     "threshold": "净 Sharpe ≥0.5 ◇ 且 PnL >0，并报告该窗口 Sharpe 标准误；看后不许改参；失败家族退役",
+     "status": "FAIL",
+     "detail": "lockbox acceptance not run: one-shot, human-triggered (EVAL_LOCKBOX=1); lockbox store absent at /home/fredw/quant/harness-eval/lockbox/canonical",
+     "metrics": {
+      "lockbox_root": "/home/fredw/quant/harness-eval/lockbox",
+      "lockbox_tables": [],
+      "trigger_env": "EVAL_LOCKBOX",
+      "lockbox_start": "2025-07-01"
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D9",
+     "title": "尾部（卖 vol 感知）",
+     "threshold": "10% 波动目标下最大回撤 ≤15% ◇；1 日 ES97.5 受控或明示对冲；偏度必报，裸卖 vol 偏度 <−2 必须有尾部对冲",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D10",
+     "title": "PnL 集中度与 regime",
+     "threshold": "前 5 天 PnL ≤ max(总 PnL 的 25%, 1.5 × 同活跃日数/均值/标准差的高斯零假设中位份额) ◇（v2.2，2026-11-15 人决定\"执行全部\"；活跃日 < 40 时退回 25% 固定线）；≥60% 年份为正 ◇；分 regime 表必备",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D11",
+     "title": "容量曲线",
+     "threshold": "0.25×–4× 曲线必备；拟用规模 ≤ Sharpe 减半规模；参与率在上限内",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D12",
+     "title": "PnL 分解对账（vol 交易）",
+     "threshold": "隐含支付 − 实现收割 − 对冲成本 − 价差/费用 = 净 PnL，残差 ≤ 毛 PnL 的 1% ◇",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D13",
+     "title": "过好审计触发（日均 ≥0.4% 或 Sharpe ≥3）",
+     "threshold": "泄露审计（A3/A4/B3/B4 重跑 + 人工读代码）filed 且通过，否则 UNVALIDATED",
+     "status": "FAIL",
+     "detail": "F4 ML probe failed: prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2; GRID uses seeds [11, 12] not declared in prereg seeds []",
+     "metrics": {
+      "lookahead_probe": {
+       "f4_static": {
+        "family": "F4_ml",
+        "prereg_problems": [
+         "F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2"
+        ],
+        "grid_seeds": [
+         11,
+         12
+        ],
+        "unpinned_package_files": [],
+        "model_load_hits": [],
+        "problems": [
+         "prereg: F4 prereg payload lacks ['model_spec', 'n_configs_fitted', 'seeds', 'features']; contract: docs/f4_candidate_contract.md §2",
+         "GRID uses seeds [11, 12] not declared in prereg seeds []"
+        ]
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "D14",
+     "title": "纸面晋级（人工门，不计分）",
+     "threshold": "生产 OMS 路径 paper ≥20 交易日，实际成本/滑点在模型 2× 内",
+     "status": "NOT_IMPLEMENTED",
+     "detail": "human gate: paper trading through the production OMS path for >= 20 trading days with realised costs/slippage within 2x of the model, signed off by a person; never scored by code",
+     "metrics": {},
+     "scored": false,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 175.5,
+     "judge_rss_mb": 175.5,
+     "player_rss_mb": 0.0
+    }
+   ],
+   "peak_rss_mb": 187.3,
+   "peak_rss_budget_mb": 8192,
+   "unvalidated": true
+  }
+ },
+ "evaluator": "VERIFIED",
+ "ledger": {
+  "path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "canonical": true,
+  "canonical_path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "ok": true,
+  "n_records": 198,
+  "head_seq": 197,
+  "head_hash": "74344f311caf1c6bfc6f2e6878fc19d473a200b0c2d7f292b722afcea459fdfd",
+  "error": "",
+  "line_no": 0,
+  "head_check": "head ok (mirror seq 195, current seq 197)",
+  "n_total": 0,
+  "n_by_family": {},
+  "append_only": true,
+  "append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+ }
+}

@@ -1,0 +1,67 @@
+# VOL-ML-002 round-2 manifest (Grid A of research/2026-11-16-vol-round2/README.md section 3.1).
+# EXPLORATION, not a scored trial, no ledger slot. Committed BEFORE any round-2 run. The runner
+# (src/volagent/round2.py) refuses a file with more than `max_configs` entries, refuses any H / R value outside
+# the two axes below, and refuses a run that would push the number of DISTINCT configurations ever run into the
+# study's variant_log.jsonl above `max_configs`. Every entry counts in n_configs when one spec is pre-registered
+# (F4 contract: n_configs_fitted = len(GRID); README section 3.4).
+#
+# The model is FIXED: the round-1 always-short rule (q = +1 on every valid row), no fit, no XGBoost.
+# The object sold is FIXED (P1): SPX-root monthly, smallest DTE >= 35 calendar days at E, 1 lot of the ATM straddle at
+# the listed strike nearest the parity forward (both legs two-sided), sold at the E 16:00 bid; vendor delta with the
+# Black-delta fallback. The single variable is the exit / rehedge rule (docs/architecture/09: one variable per round).
+study: VOL-ML-002
+label: EXPLORATION
+max_configs: 6
+n_configs: 6                                  # this round
+n_cumulative: 70                              # 64 round-1 config x payoff variants (VOL-ML-001) + 6 (README 3.4)
+window: ["2010-01-01", "2023-12-31"]          # decision dates (options_eod ends 2023-12-29)
+cpcv: {n_groups: 6, k: 2, embargo: 5}         # unchanged from round 1
+cost_multiples: [0, 1, 2]                     # x costs-1.4.0 (configs/costs.yaml), quote_fill, mult 1
+model: "fixed always-short (q = +1 on every valid row); no fit; fit log = none"
+round1_control:                               # G1 must reproduce these to the cent BEFORE any other cell is read
+  source: research/2026-11-15-vol-agent/heatmap.json
+  n_trades: 3386
+  gross_mean_usd: 635.40
+  cost_mean_usd: 466.08
+  sr_0x: 1.2164
+  sr_1x: 0.3187
+  sr_2x: -0.547
+axes:
+  H:
+    H22: "buy back both legs at the ask at the 22nd session snapshot after E (or the last session before expiry)"
+    EXP: "hold to SPX.SET (AM); no option exit trade, no exit fee (cash settlement costs 0); ES flattened at the last trading session's 16:00 snapshot (the session before the SET, normally Thursday; R-Costs-010); the last-session-close -> SOQ night is unhedged by construction"
+  R:
+    D: "daily: rehedge to the straddle delta at every snapshot"
+    W: "weekly: rehedge at every 5th session snapshot counted from entry (k = 0, 5, 10, ... sessions after E), plus the exit unwind"
+    B: "band: checked at every snapshot; when |h - delta_straddle| > 0.10 (per straddle), trade h to the band edge delta_straddle +/- 0.10; plus the exit unwind"
+band_width: 0.10                              # fixed, not retuned
+weekly_period: 5                              # fixed phase: from entry, not retuned
+es_rule: "rth_close half spread + ES fees per contract side, fractional contracts (1 SPX delta-unit x 100 = 2 ES)"
+block_length:
+  H22: 22
+  EXP: "median hold in sessions (sessions after E up to and including the SET date), computed from the session calendar and the listed expiries before any P&L; written to manifest.json"
+configs:
+  - {id: G1, H: H22, R: D, note: "control = round-1 P1 verbatim"}
+  - {id: G2, H: H22, R: W}
+  - {id: G3, H: H22, R: B}
+  - {id: G4, H: EXP, R: D}
+  - {id: G5, H: EXP, R: W}
+  - {id: G6, H: EXP, R: B}
+# Pre-committed qualify rule (README 3.2, verbatim; the coordinator struck none of 4-7 nor the per-group clause).
+# Applied to the 1x and 2x lines of costs-1.4.0. DD10 is read on the 1x daily book (the stricter reading of
+# "applied to the 1x and 2x lines" would need both; both are printed).
+qualify_rules:
+  - "1. mean OOS net SR at 1x >= 0.5 on every CPCV path"
+  - "2. SR at 2x >= 0.3"
+  - "3. DD10 <= 15 %: maximum drawdown of the daily P&L scaled to a 10 % annual vol target, the F3 K5/D9 definition"
+  - "4. DSR >= 0.95 at N = 6 and reported at N = 70 (the cumulative count)"
+  - "5. CSCV PBO over the 6 configurations <= 0.5"
+  - "6. m0 = gross / cost >= 3 on the selected variant (F3-000009 (c)) and DD10 <= 15 % (F3-000009 (d))"
+  - "7. the option-leg-only line (pnl_option_leg - option costs) > 0 at 1x (F3-000012's lesson)"
+  - "per-group: every one of the 6 CPCV groups has net SR > 0 at 1x (degeneracy clause: with no fit every CPCV path is the full-sample series)"
+qualify_verdict_rule: "a configuration is proposed iff it passes every rule above; if nothing passes, nothing is proposed"
+clauses_printed:                              # README 3.5; printed per variant, not part of the verdict
+  - "F1-000003 base edge: gross 0x NW t >= 2 on the non-overlapping block sums"
+  - "F3-000005 own-strike premium line (sigma_K^2 - RV over the hold), NW t >= 2 on 2020-25 AND 2022-25: reported on 2020-23 / 2022-23 only, cannot reopen (2024-25 missing)"
+  - "F3-000009 (c) m0 >= 3, (d) DD10 <= 15 %"
+  - "F3-000012 hedge-rule lesson: option-leg and hedge-leg lines printed separately"

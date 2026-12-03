@@ -1,0 +1,135 @@
+[
+ {
+  "name": "rv_har4",
+  "module": "features.rv_har",
+  "function": "har4_daily",
+  "inputs": [
+   {
+    "table": "bars_1m",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   }
+  ],
+  "description": "HAR(1,5,22,open) realized variance forecast",
+  "version": "1.0.0",
+  "module_exists": true
+ },
+ {
+  "name": "vix_term_slope",
+  "module": "features.term",
+  "function": "vix_term_slope",
+  "inputs": [
+   {
+    "table": "index_daily",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   }
+  ],
+  "description": "VIX3M / VIX − 1",
+  "version": "1.1.0",
+  "module_exists": true
+ },
+ {
+  "name": "vx_carry",
+  "module": "features.carry",
+  "function": "vx_roll_yield",
+  "inputs": [
+   {
+    "table": "futures_daily",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   },
+   {
+    "table": "index_daily",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   }
+  ],
+  "description": "front VX vs VIX, annualized",
+  "version": "1.2.0",
+  "module_exists": true
+ },
+ {
+  "name": "event_iv_gap",
+  "module": "features.event_iv",
+  "function": "event_iv_gap",
+  "inputs": [
+   {
+    "table": "options_eod",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   },
+   {
+    "table": "macro_events",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   }
+  ],
+  "description": "SPXW IV gap across a scheduled event",
+  "version": "1.0.0",
+  "module_exists": true
+ },
+ {
+  "name": "dealer_netpos_z",
+  "module": "features.positioning",
+  "function": "dealer_net_z",
+  "inputs": [
+   {
+    "table": "positioning_weekly",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   }
+  ],
+  "description": "TFF dealer net position z-score (52w)",
+  "version": "1.1.0",
+  "module_exists": true
+ },
+ {
+  "name": "overnight_ret",
+  "module": "features.returns",
+  "function": "overnight_return",
+  "inputs": [
+   {
+    "table": "bars_1m",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   }
+  ],
+  "description": "ES 16:00→09:30 ET return",
+  "version": "1.2.0",
+  "module_exists": true
+ },
+ {
+  "name": "vvix_state",
+  "module": "features.vov",
+  "function": "vvix_state",
+  "inputs": [
+   {
+    "table": "index_daily",
+    "instrument": "*",
+    "fields": [
+     "close"
+    ]
+   }
+  ],
+  "description": "VVIX percentile state (sketch)",
+  "version": "1.0.0",
+  "module_exists": false
+ }
+]

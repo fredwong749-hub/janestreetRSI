@@ -1,0 +1,121 @@
+[
+ {
+  "dir": "research/2026-11-12-sweep-2",
+  "date": "2026-11-12",
+  "pool_readme": "research/2026-11-12-sweep-2/README.md",
+  "notes": [
+   {
+    "note_id": "R-F2-001",
+    "file": "research/2026-11-12-sweep-2/R-F2-001.md",
+    "grade": "WEAK",
+    "claim": "pre-FOMC drift survives costs on ES",
+    "relevance": "F2 hypothesis source"
+   },
+   {
+    "note_id": "R-F2-002",
+    "file": "research/2026-11-12-sweep-2/R-F2-002.md",
+    "grade": "PRIMARY",
+    "claim": "dealer positioning predicts weekly returns",
+    "relevance": "falsification evidence"
+   },
+   {
+    "note_id": "R-F2-003",
+    "file": "research/2026-11-12-sweep-2/R-F2-003.md",
+    "grade": "WEAK",
+    "claim": "dealer positioning predicts weekly returns",
+    "relevance": "falsification evidence"
+   },
+   {
+    "note_id": "R-F2-004",
+    "file": "research/2026-11-12-sweep-2/R-F2-004.md",
+    "grade": "SECONDARY",
+    "claim": "overnight drift concentrated in event days",
+    "relevance": "falsification evidence"
+   },
+   {
+    "note_id": "R-F2-005",
+    "file": "research/2026-11-12-sweep-2/R-F2-005.md",
+    "grade": "SECONDARY",
+    "claim": "dealer positioning predicts weekly returns",
+    "relevance": "falsification evidence"
+   },
+   {
+    "note_id": "R-F2-006",
+    "file": "research/2026-11-12-sweep-2/R-F2-006.md",
+    "grade": "SECONDARY",
+    "claim": "month-end liquidity premium in ES",
+    "relevance": "cost line"
+   },
+   {
+    "note_id": "R-F2-007",
+    "file": "research/2026-11-12-sweep-2/R-F2-007.md",
+    "grade": "WEAK",
+    "claim": "month-end liquidity premium in ES",
+    "relevance": "F2 hypothesis source"
+   }
+  ]
+ },
+ {
+  "dir": "research/2026-11-13-sweep-3",
+  "date": "2026-11-13",
+  "pool_readme": "research/2026-11-13-sweep-3/README.md",
+  "notes": [
+   {
+    "note_id": "R-F3-010",
+    "file": "research/2026-11-13-sweep-3/R-F3-010.md",
+    "grade": "PRIMARY",
+    "claim": "weekend variance decay",
+    "relevance": "F3 hypothesis source"
+   },
+   {
+    "note_id": "R-F3-011",
+    "file": "research/2026-11-13-sweep-3/R-F3-011.md",
+    "grade": "PRIMARY",
+    "claim": "variance premium on SPX wings",
+    "relevance": "F3 hypothesis source"
+   },
+   {
+    "note_id": "R-F3-012",
+    "file": "research/2026-11-13-sweep-3/R-F3-012.md",
+    "grade": "SECONDARY",
+    "claim": "weekend variance decay",
+    "relevance": "F3 hypothesis source"
+   },
+   {
+    "note_id": "R-F3-013",
+    "file": "research/2026-11-13-sweep-3/R-F3-013.md",
+    "grade": "SECONDARY",
+    "claim": "variance premium on SPX wings",
+    "relevance": "F3 hypothesis source"
+   },
+   {
+    "note_id": "R-F3-014",
+    "file": "research/2026-11-13-sweep-3/R-F3-014.md",
+    "grade": "PRIMARY",
+    "claim": "variance premium on SPX wings",
+    "relevance": "F3 hypothesis source"
+   },
+   {
+    "note_id": "R-F3-015",
+    "file": "research/2026-11-13-sweep-3/R-F3-015.md",
+    "grade": "PRIMARY",
+    "claim": "weekend variance decay",
+    "relevance": "F3 hypothesis source"
+   }
+  ]
+ },
+ {
+  "dir": "research/2026-11-15-dashboard",
+  "date": "2026-11-15",
+  "pool_readme": "research/2026-11-15-dashboard/DESIGN.md",
+  "notes": [
+   {
+    "note_id": "R-Peer-003",
+    "file": "research/2026-11-15-dashboard/R-Peer-003-jane-street-internal-tools.md",
+    "grade": "PRIMARY",
+    "claim": "Jane Street internal data/trading tooling practices",
+    "relevance": "DASHBOARD"
+   }
+  ]
+ }
+]

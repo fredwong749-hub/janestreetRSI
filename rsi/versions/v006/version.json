@@ -1,0 +1,46 @@
+{
+  "id": "v006",
+  "parent": "v002",
+  "title": "HAR-RS inside v002: the daily realised-variance term is split into signed semivariances, fitted point in time (no explore-fitted constant)",
+  "hypothesis": "v002's realised-variance side (v001's HAR, weight about 0.36 in v002's log combine) reads D's session only through ln RV_D, which is symmetric in the sign of the intraday moves. Variance responds asymmetrically to the sign of returns (leverage effect, Black 1976; Glosten, Jagannathan & Runkle 1993), and the realised semivariances separate the two (Barndorff-Nielsen, Kinnebrock & Shephard 2008): a session whose variance came from falling prices carries more information about tomorrow's variance than one of the same RV built from rising prices. v002's HAR therefore over-forecasts after sessions whose variance came mostly from up-moves and under-forecasts after down-move sessions; IV2 corrects part of this (the option market sees the down move too), which is why v002 keeps a HAR weight. Replacing ln RV_D in the HAR by ln 2RS-_D and ln 2RS+_D, with every coefficient fitted point in time by the same expanding-window weekly refit as v001's HAR, lets the realised side read the sign. This is option (A) of the round brief: no constant of the change is fitted on explore (the HAR-RS coefficients are estimated at run time on data before each week's first session; v002's combine weights and params.json are kept verbatim), so the explore result is out of sample for the change. The mechanism is the same on every stratum, so the change is broad (every sample moves) and small per day.",
+  "changes": [
+    {
+      "what": "load_rv also returns rsn, each session's sum of squared negative 5-minute returns on the label grid (NaN when rv is NaN); fit_har replaces the daily regressor ln RV_D of the expanding-window log-HAR by ln 2RS-_D and ln 2RS+_D (RS+ = RV - RS-), refit weekly through ctx.fit_cache exactly as v001's HAR, and outputs that HAR-RS forecast as har_log (read unchanged by predict and combine with v002's params); fit_har also reports har_log_sym (v002's symmetric HAR), har_log_minus_sym, neg_share_d = RS-_D / RV_D and both coefficient vectors",
+      "problem": "v002's realised-variance side is symmetric in the sign of D's intraday moves, so it ignores the leverage asymmetry: it gives a session of rising prices the same persistence as a session of falling prices with the same RV",
+      "expected_effect": "the forecast rises (relative to v002) after sessions dominated by negative 5-minute returns and falls after sessions dominated by positive ones; ln(h_rth / v002 h_rth) = lc_har * har_log_minus_sym (lc_har about 0.36), typically a few percent, larger after one-sided sessions; every stratum moves; the gain should come mostly from lowering the forecast after calm up-sessions",
+      "how_to_check": "fit_har.har_log_minus_sym is increasing in fit_har.neg_share_d (positive when neg_share_d is well above 1/2, negative well below); in fit_har.beta the coefficient on ln 2RS- exceeds the one on ln 2RS+; combine.ln_h_over_v001 differs from the parent's by fit_har.har_log_minus_sym times about 0.36 wherever combine.used_iv; implied_var outputs identical to the parent's"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "event",
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.8,
+    "direction": "up after sessions whose variance came mostly from falling prices, down after sessions whose variance came mostly from rising prices; same rule in every stratum; size a few percent of h_rth"
+  },
+  "smoke_dates": [
+    "2013-07-08",
+    "2010-06-15",
+    "2016-03-01",
+    "2022-11-08",
+    "2023-03-10",
+    "2020-03-30",
+    "2015-10-29",
+    "2012-07-16"
+  ],
+  "created": "2026-11-17",
+  "author": "RSI-ROUND-005",
+  "rules_revision": "H1",
+  "harness_alignment": "H1.1 labels + PIT listing (PLAYER-RSI-004)",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 4,
+    "new": 0,
+    "pit": 6
+  },
+  "constants_detail": "inherited 4 = v002's lc_a, lc_har, lc_iv, lc_smear (explore-fitted H1 constants; v010 re-expresses them point in time); new 0; pit 6 = v006's HAR-RS (5 OLS coefficients: 1, ln 2RS-, ln 2RS+, weekly, monthly) + Duan smearing, expanding window, weekly refit (the symmetric HAR it also fits is reported only) (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

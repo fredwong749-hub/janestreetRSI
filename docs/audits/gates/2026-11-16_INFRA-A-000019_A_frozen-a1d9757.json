@@ -1,0 +1,1818 @@
+{
+ "ts": "2026-11-16T10:51:31+00:00",
+ "judge_root": "/home/fredw/quant/harness-eval",
+ "workspace": "/home/fredw/orca/workspaces/quant-vol-rsi/infra-a-basisfeat",
+ "argv": [
+  "/home/fredw/quant/harness-eval/eval/run.py",
+  "--component",
+  "A",
+  "--workspace",
+  "/home/fredw/orca/workspaces/quant-vol-rsi/infra-a-basisfeat",
+  "--json",
+  "/tmp/harness-gates/infra-a-000019_A_frozen.json"
+ ],
+ "filtered": [],
+ "components": {
+  "A": {
+   "title": "Data Infra",
+   "version": "2.1",
+   "pass": 14,
+   "total": 14,
+   "scored_total": 14,
+   "not_implemented": 0,
+   "full_marks": true,
+   "filtered": [],
+   "items": [
+    {
+     "id": "A1",
+     "title": "schema 契约（列/类型/时区/日历）",
+     "threshold": "0 不符",
+     "status": "PASS",
+     "detail": "15 tables conform: bars_1m, corporate_actions, fundamentals_monthly, futures_daily, futures_stats, index_daily, macro_events, macro_surprises, options_daily, options_eod, options_quotes_1m, options_quotes_marks, positioning_weekly, rates_daily, secondary_bars",
+     "metrics": {
+      "tables": [
+       "bars_1m",
+       "corporate_actions",
+       "fundamentals_monthly",
+       "futures_daily",
+       "futures_stats",
+       "index_daily",
+       "macro_events",
+       "macro_surprises",
+       "options_daily",
+       "options_eod",
+       "options_quotes_1m",
+       "options_quotes_marks",
+       "positioning_weekly",
+       "rates_daily",
+       "secondary_bars"
+      ]
+     },
+     "scored": true,
+     "elapsed_s": 17.49,
+     "peak_rss_mb": 590.8,
+     "judge_rss_mb": 590.8,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "A2",
+     "title": "双时态结构 + append-only 探针（UPDATE/DELETE 事实被拒）",
+     "threshold": "0 例外",
+     "status": "PASS",
+     "detail": "axes well-formed on all tables; duplicate append rejected (DuplicateKeyError); no mutation API",
+     "metrics": {
+      "host_python": false
+     },
+     "scored": true,
+     "elapsed_s": 149.84,
+     "peak_rss_mb": 1167.0,
+     "judge_rss_mb": 1167.0,
+     "player_rss_mb": 1167.0
+    },
+    {
+     "id": "A3",
+     "title": "PIT 随机探针 as-of join",
+     "threshold": "≥10,000 个 (标的, T) 探针中 knowledge_time > T 的行 = 0",
+     "status": "PASS",
+     "detail": "10000 probes over 337 instruments, 0 violations; 2000 option probes over 1998 contracts, 0 violations; 500 quote probes over 496 contracts, 0 violations",
+     "metrics": {
+      "probed": 10000,
+      "violations": 0,
+      "empty": 7588,
+      "instruments": 337,
+      "option_probes": {
+       "probed": 2000,
+       "violations": 0,
+       "empty": 30,
+       "contracts": 1998,
+       "table": "options_daily, options_eod",
+       "pad_days": 30
+      },
+      "quote_probes": {
+       "probed": 500,
+       "violations": 0,
+       "in_session": 500,
+       "served_same_session": 500,
+       "contracts": 496,
+       "table": "options_quotes_1m"
+      }
+     },
+     "scored": true,
+     "elapsed_s": 161.84,
+     "peak_rss_mb": 4870.0,
+     "judge_rss_mb": 1167.0,
+     "player_rss_mb": 4870.0
+    },
+    {
+     "id": "A4",
+     "title": "未来扰动测试：篡改 T 之后全部数据，as-of-T 数据集逐字节一致",
+     "threshold": "逐字节一致",
+     "status": "PASS",
+     "detail": "as_of(T) byte-identical for 50 T after appending 36 future rows",
+     "metrics": {
+      "n_times": 50,
+      "changed": 0,
+      "rows_min": 20,
+      "appended": 36,
+      "instruments": [
+       "SPXO.SPXW.2021-04-26.P.1500",
+       "SPXO.SPXW.2023-02-02.P.4210",
+       "SPXO.SPXW.2022-09-07.P.4550"
+      ]
+     },
+     "scored": true,
+     "elapsed_s": 84.86,
+     "peak_rss_mb": 4870.0,
+     "judge_rss_mb": 1167.0,
+     "player_rss_mb": 4870.0
+    },
+    {
+     "id": "A5",
+     "title": "完整性：bar 数 vs 交易所日历期望",
+     "threshold": "缺失 ≤0.1%；流动性宇宙 0 无解释缺日",
+     "status": "PASS",
+     "detail": "67 bar series complete vs exchange calendars and declared RTH sessions; ES expiry-Friday RTH covered on 61 Fridays, front-window rule applied",
+     "metrics": {
+      "bars_1m/ES.F.2010-06-18": {
+       "calendar": "CMES",
+       "days": 9,
+       "sched_days": 9,
+       "missing_days": 0,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 3510,
+       "expected_bars": 3510,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2010-09-17": {
+       "calendar": "CMES",
+       "days": 72,
+       "sched_days": 74,
+       "missing_days": 2,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 28060,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2010-12-17": {
+       "calendar": "CMES",
+       "days": 136,
+       "sched_days": 139,
+       "missing_days": 3,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 37888,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2011-03-18": {
+       "calendar": "CMES",
+       "days": 185,
+       "sched_days": 203,
+       "missing_days": 18,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 33402,
+       "expected_bars": 24180,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2011-06-17": {
+       "calendar": "CMES",
+       "days": 184,
+       "sched_days": 254,
+       "missing_days": 70,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 33212,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2011-09-16": {
+       "calendar": "CMES",
+       "days": 179,
+       "sched_days": 287,
+       "missing_days": 108,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 33727,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2011-12-16": {
+       "calendar": "CMES",
+       "days": 207,
+       "sched_days": 301,
+       "missing_days": 94,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 37421,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2012-03-16": {
+       "calendar": "CMES",
+       "days": 189,
+       "sched_days": 266,
+       "missing_days": 77,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 36071,
+       "expected_bars": 23790,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2012-06-15": {
+       "calendar": "CMES",
+       "days": 186,
+       "sched_days": 276,
+       "missing_days": 90,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 33577,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2012-09-21": {
+       "calendar": "CMES",
+       "days": 193,
+       "sched_days": 327,
+       "missing_days": 134,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 36007,
+       "expected_bars": 26340,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2012-12-21": {
+       "calendar": "CMES",
+       "days": 227,
+       "sched_days": 324,
+       "missing_days": 97,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 35155,
+       "expected_bars": 24000,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2013-03-15": {
+       "calendar": "CMES",
+       "days": 195,
+       "sched_days": 256,
+       "missing_days": 61,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 32846,
+       "expected_bars": 21660,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2013-06-21": {
+       "calendar": "CMES",
+       "days": 212,
+       "sched_days": 301,
+       "missing_days": 89,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 36091,
+       "expected_bars": 26520,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2013-09-20": {
+       "calendar": "CMES",
+       "days": 211,
+       "sched_days": 306,
+       "missing_days": 95,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 38683,
+       "expected_bars": 24390,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2013-12-20": {
+       "calendar": "CMES",
+       "days": 239,
+       "sched_days": 305,
+       "missing_days": 66,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40256,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2014-03-21": {
+       "calendar": "CMES",
+       "days": 235,
+       "sched_days": 267,
+       "missing_days": 32,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 41102,
+       "expected_bars": 23610,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2014-06-20": {
+       "calendar": "CMES",
+       "days": 231,
+       "sched_days": 317,
+       "missing_days": 86,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40597,
+       "expected_bars": 23790,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2014-09-19": {
+       "calendar": "CMES",
+       "days": 210,
+       "sched_days": 307,
+       "missing_days": 97,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 41410,
+       "expected_bars": 24390,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2014-12-19": {
+       "calendar": "CMES",
+       "days": 238,
+       "sched_days": 321,
+       "missing_days": 83,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 41908,
+       "expected_bars": 23610,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2015-03-20": {
+       "calendar": "CMES",
+       "days": 223,
+       "sched_days": 311,
+       "missing_days": 88,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40256,
+       "expected_bars": 23220,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2015-06-19": {
+       "calendar": "CMES",
+       "days": 233,
+       "sched_days": 279,
+       "missing_days": 46,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 38773,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2015-09-18": {
+       "calendar": "CMES",
+       "days": 229,
+       "sched_days": 310,
+       "missing_days": 81,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 38064,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2015-12-18": {
+       "calendar": "CMES",
+       "days": 272,
+       "sched_days": 321,
+       "missing_days": 49,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 44391,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2016-03-18": {
+       "calendar": "CMES",
+       "days": 253,
+       "sched_days": 310,
+       "missing_days": 57,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 41421,
+       "expected_bars": 23610,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2016-06-17": {
+       "calendar": "CMES",
+       "days": 261,
+       "sched_days": 303,
+       "missing_days": 42,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 43123,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2016-09-16": {
+       "calendar": "CMES",
+       "days": 248,
+       "sched_days": 321,
+       "missing_days": 73,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 42355,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2016-12-16": {
+       "calendar": "CMES",
+       "days": 263,
+       "sched_days": 321,
+       "missing_days": 58,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 41376,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2017-03-17": {
+       "calendar": "CMES",
+       "days": 236,
+       "sched_days": 290,
+       "missing_days": 54,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40686,
+       "expected_bars": 23790,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2017-06-16": {
+       "calendar": "CMES",
+       "days": 221,
+       "sched_days": 304,
+       "missing_days": 83,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 41065,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2017-09-15": {
+       "calendar": "CMES",
+       "days": 211,
+       "sched_days": 288,
+       "missing_days": 77,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40765,
+       "expected_bars": 24390,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2017-12-15": {
+       "calendar": "CMES",
+       "days": 242,
+       "sched_days": 300,
+       "missing_days": 58,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 42931,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2018-03-16": {
+       "calendar": "CMES",
+       "days": 241,
+       "sched_days": 307,
+       "missing_days": 66,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 38956,
+       "expected_bars": 23790,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2018-06-15": {
+       "calendar": "CMES",
+       "days": 214,
+       "sched_days": 256,
+       "missing_days": 42,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 43568,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2018-09-21": {
+       "calendar": "CMES",
+       "days": 223,
+       "sched_days": 308,
+       "missing_days": 85,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 47668,
+       "expected_bars": 26340,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2018-12-21": {
+       "calendar": "CMES",
+       "days": 260,
+       "sched_days": 324,
+       "missing_days": 64,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40881,
+       "expected_bars": 24390,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2019-03-15": {
+       "calendar": "CMES",
+       "days": 220,
+       "sched_days": 299,
+       "missing_days": 79,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 39937,
+       "expected_bars": 21660,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2019-06-21": {
+       "calendar": "CMES",
+       "days": 201,
+       "sched_days": 265,
+       "missing_days": 64,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 42883,
+       "expected_bars": 26520,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2019-09-20": {
+       "calendar": "CMES",
+       "days": 208,
+       "sched_days": 305,
+       "missing_days": 97,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 41159,
+       "expected_bars": 24390,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2019-12-20": {
+       "calendar": "CMES",
+       "days": 228,
+       "sched_days": 274,
+       "missing_days": 46,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40754,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2020-03-20": {
+       "calendar": "CMES",
+       "days": 246,
+       "sched_days": 307,
+       "missing_days": 61,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 38746,
+       "expected_bars": 23557,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2020-06-19": {
+       "calendar": "CMES",
+       "days": 211,
+       "sched_days": 320,
+       "missing_days": 109,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40159,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2020-09-18": {
+       "calendar": "CMES",
+       "days": 208,
+       "sched_days": 292,
+       "missing_days": 84,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 43574,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2020-12-18": {
+       "calendar": "CMES",
+       "days": 225,
+       "sched_days": 313,
+       "missing_days": 88,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 41350,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2021-03-19": {
+       "calendar": "CMES",
+       "days": 209,
+       "sched_days": 310,
+       "missing_days": 101,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 37334,
+       "expected_bars": 23610,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2021-06-18": {
+       "calendar": "CMES",
+       "days": 197,
+       "sched_days": 306,
+       "missing_days": 109,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 37076,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2021-09-17": {
+       "calendar": "CMES",
+       "days": 189,
+       "sched_days": 316,
+       "missing_days": 127,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 36843,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2021-12-17": {
+       "calendar": "CMES",
+       "days": 203,
+       "sched_days": 285,
+       "missing_days": 82,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 37053,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2022-03-18": {
+       "calendar": "CMES",
+       "days": 197,
+       "sched_days": 308,
+       "missing_days": 111,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 37571,
+       "expected_bars": 24180,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2022-06-17": {
+       "calendar": "CMES",
+       "days": 199,
+       "sched_days": 312,
+       "missing_days": 113,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40639,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2022-09-16": {
+       "calendar": "CMES",
+       "days": 190,
+       "sched_days": 300,
+       "missing_days": 110,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 42002,
+       "expected_bars": 24180,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2022-12-16": {
+       "calendar": "CMES",
+       "days": 212,
+       "sched_days": 305,
+       "missing_days": 93,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40350,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2023-03-17": {
+       "calendar": "CMES",
+       "days": 217,
+       "sched_days": 316,
+       "missing_days": 99,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 39833,
+       "expected_bars": 23790,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2023-06-16": {
+       "calendar": "CMES",
+       "days": 198,
+       "sched_days": 374,
+       "missing_days": 176,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 39716,
+       "expected_bars": 24570,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2023-09-15": {
+       "calendar": "CMES",
+       "days": 195,
+       "sched_days": 278,
+       "missing_days": 83,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 38715,
+       "expected_bars": 24000,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2023-12-15": {
+       "calendar": "CMES",
+       "days": 225,
+       "sched_days": 314,
+       "missing_days": 89,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40268,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2024-03-15": {
+       "calendar": "CMES",
+       "days": 213,
+       "sched_days": 313,
+       "missing_days": 100,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40419,
+       "expected_bars": 23790,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2024-06-21": {
+       "calendar": "CMES",
+       "days": 215,
+       "sched_days": 323,
+       "missing_days": 108,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40767,
+       "expected_bars": 26130,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2024-09-20": {
+       "calendar": "CMES",
+       "days": 242,
+       "sched_days": 319,
+       "missing_days": 77,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 38545,
+       "expected_bars": 24390,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2024-12-20": {
+       "calendar": "CMES",
+       "days": 236,
+       "sched_days": 299,
+       "missing_days": 63,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 40041,
+       "expected_bars": 24780,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2025-03-21": {
+       "calendar": "CMES",
+       "days": 209,
+       "sched_days": 326,
+       "missing_days": 117,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 37070,
+       "expected_bars": 23220,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2025-06-20": {
+       "calendar": "CMES",
+       "days": 204,
+       "sched_days": 354,
+       "missing_days": 150,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 39997,
+       "expected_bars": 24180,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2025-09-19": {
+       "calendar": "CMES",
+       "days": 143,
+       "sched_days": 241,
+       "missing_days": 98,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 18453,
+       "expected_bars": 2730,
+       "missing_frac": 0.0
+      },
+      "bars_1m/ES.F.2025-12-19": {
+       "calendar": "CMES",
+       "days": 88,
+       "sched_days": 356,
+       "missing_days": 268,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 1610,
+       "expected_bars": 0,
+       "missing_frac": null
+      },
+      "bars_1m/ES.F.2026-03-20": {
+       "calendar": "CMES",
+       "days": 15,
+       "sched_days": 106,
+       "missing_days": 91,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 28,
+       "expected_bars": 0,
+       "missing_frac": null
+      },
+      "bars_1m/ES.F.2026-06-18": {
+       "calendar": "CMES",
+       "days": 2,
+       "sched_days": 7,
+       "missing_days": 5,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 3,
+       "expected_bars": 0,
+       "missing_frac": null
+      },
+      "bars_1m/ES.c.0": {
+       "calendar": "CMES",
+       "days": 3723,
+       "sched_days": 3886,
+       "missing_days": 163,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 1446291,
+       "expected_bars": 1446337,
+       "missing_frac": 3e-05
+      },
+      "bars_1m/SPX": {
+       "calendar": "XNYS",
+       "days": 4401,
+       "sched_days": 4401,
+       "missing_days": 0,
+       "unexplained_days": [],
+       "extra_days": [],
+       "bars": 1713972,
+       "expected_bars": 1714311,
+       "missing_frac": 0.0002
+      },
+      "ES": {
+       "es_expiry_fridays": 61,
+       "es_expiry_friday_uncovered": [],
+       "es_front_window_probes": 48,
+       "es_front_window_violations": []
+      }
+     },
+     "scored": true,
+     "elapsed_s": 77.18,
+     "peak_rss_mb": 1611.0,
+     "judge_rss_mb": 1611.0,
+     "player_rss_mb": 1611.0
+    },
+    {
+     "id": "A6",
+     "title": "OHLC 不变量（low≤min(o,c)≤max(o,c)≤high、价>0、量≥0、ask≥bid）",
+     "threshold": "规范表 0 违反",
+     "status": "PASS",
+     "detail": "0 violations across 6 OHLC tables; quote invariants hold on 2 quote tables",
+     "metrics": {
+      "bars_1m": {
+       "rows": 14178826,
+       "no_trade_rows_allowed": 0,
+       "low>min(o,c)": 0,
+       "max(o,c)>high": 0,
+       "price<=0": 0,
+       "partial_null_ohlc": 0,
+       "null_ohlc_with_volume": 0,
+       "volume<0": 0
+      },
+      "futures_daily": {
+       "rows": 76068,
+       "no_trade_rows_allowed": 541,
+       "low>min(o,c)": 0,
+       "max(o,c)>high": 0,
+       "price<=0": 0,
+       "partial_null_ohlc": 0,
+       "null_ohlc_with_volume": 0,
+       "volume<0": 0
+      },
+      "index_daily": {
+       "rows": 130449,
+       "no_trade_rows_allowed": 0,
+       "low>min(o,c)": 0,
+       "max(o,c)>high": 0,
+       "price<=0": 0,
+       "partial_null_ohlc": 0,
+       "null_ohlc_with_volume": 0
+      },
+      "options_daily": {
+       "rows": 2612412,
+       "no_trade_rows_allowed": 0,
+       "low>min(o,c)": 0,
+       "max(o,c)>high": 0,
+       "price<=0": 0,
+       "partial_null_ohlc": 0,
+       "null_ohlc_with_volume": 0,
+       "volume<0": 0,
+       "zero_volume_row": 0
+      },
+      "options_eod": {
+       "rows": 35189642,
+       "no_trade_rows_allowed": 16002606,
+       "low>min(o,c)": 0,
+       "max(o,c)>high": 0,
+       "price<=0": 0,
+       "partial_null_ohlc": 0,
+       "null_ohlc_with_volume": 0,
+       "volume<0": 0,
+       "ask<bid": 0
+      },
+      "secondary_bars": {
+       "rows": 646948,
+       "no_trade_rows_allowed": 0,
+       "low>min(o,c)": 0,
+       "max(o,c)>high": 0,
+       "price<=0": 0,
+       "partial_null_ohlc": 0,
+       "null_ohlc_with_volume": 0,
+       "volume<0": 0
+      },
+      "options_quotes_1m": {
+       "rows": 336310771,
+       "ask<=0": 0,
+       "bid<0": 0,
+       "bid>ask": 0,
+       "size<0": 0,
+       "null_bid_ask": 0,
+       "last_price<=0": 0,
+       "allowed_no_bid_rows": 5668198,
+       "allowed_locked_rows": 0
+      },
+      "options_quotes_marks": {
+       "rows": 1659301,
+       "ask<=0": 0,
+       "bid<0": 0,
+       "bid>ask": 0,
+       "size<0": 0,
+       "null_bid_ask": 0,
+       "last_price<=0": 0,
+       "allowed_no_bid_rows": 32711,
+       "allowed_locked_rows": 0
+      }
+     },
+     "scored": true,
+     "elapsed_s": 219.21,
+     "peak_rss_mb": 1782.0,
+     "judge_rss_mb": 1782.0,
+     "player_rss_mb": 1611.0
+    },
+    {
+     "id": "A7",
+     "title": "去重 + 每分区 event_time 单调",
+     "threshold": "0 重复 0 乱序",
+     "status": "PASS",
+     "detail": "0 duplicates, event_time monotonic within every partition across 15 tables",
+     "metrics": {
+      "bars_1m": {
+       "rows": 14178826,
+       "files": 162,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "corporate_actions": {
+       "rows": 66,
+       "files": 17,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "fundamentals_monthly": {
+       "rows": 375,
+       "files": 32,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "futures_daily": {
+       "rows": 76068,
+       "files": 461,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "futures_stats": {
+       "rows": 229997,
+       "files": 154,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "index_daily": {
+       "rows": 130449,
+       "files": 567,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "macro_events": {
+       "rows": 3777,
+       "files": 242,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "macro_surprises": {
+       "rows": 684,
+       "files": 68,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "options_daily": {
+       "rows": 2612412,
+       "files": 176,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "options_eod": {
+       "rows": 35189642,
+       "files": 1049,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "options_quotes_1m": {
+       "rows": 336310771,
+       "files": 87632,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "options_quotes_marks": {
+       "rows": 1659301,
+       "files": 170,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "positioning_weekly": {
+       "rows": 2732,
+       "files": 56,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "rates_daily": {
+       "rows": 139695,
+       "files": 582,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      },
+      "secondary_bars": {
+       "rows": 646948,
+       "files": 5,
+       "duplicates": 0,
+       "non_monotonic_files": 0
+      }
+     },
+     "scored": true,
+     "elapsed_s": 338.96,
+     "peak_rss_mb": 1782.0,
+     "judge_rss_mb": 1782.0,
+     "player_rss_mb": 1782.0
+    },
+    {
+     "id": "A8",
+     "title": "期货金标准：VX 到期日历与 Cboe SOQ 对照；连续合约拼接（unadjusted/absolute/ratio）手算对照；ES 季度 roll 日历",
+     "threshold": "全部精确到 1e-6；到期日 100% 匹配",
+     "status": "PASS",
+     "detail": "VX: 159 expiries, 159 contracts' final settlements and 3 continuous methods match; ES: 65 contracts on the judge calendar (68 quarters 2010-2026), 61 expired with SOQ truncation + final daily row, next-contract RTH complete on 61 expiry Fridays, ES.c.0 splice 5209544 minutes 0 breaks over 61 rolls, final settlement at the SPX.SET on 61/61 expired contracts (player es_final_settlement to the cent, 0 beyond 2 % of the last-session range, max offset 0.6 %, available 10:30 ET); options: 2612412 rows / 53794 contracts 2020-01-02..2025-06-30, SPX-root expiries on 66/66 SPX.SET dates, ids/strike/days_to_expiry/available_ts consistent on every row; quotes: 336310771 rows / 58932 contracts on 132/132 purchased days (122 regular: 405-minute grid, 100.0% contract-days complete in raw; canonical + quarantine = raw), ids/days_to_expiry/available_ts consistent, marks = first/last samples of the windows",
+     "metrics": {
+      "contracts_in_raw": 159,
+      "expiry_mismatches": [],
+      "final_settlement_mismatches": [],
+      "final_settlement_missing_in_source": [
+       "2013-01-16",
+       "2013-02-13",
+       "2013-03-20",
+       "2013-04-17"
+      ],
+      "continuous_unadjusted": {
+       "player_n": 3145,
+       "judge_n": 3145
+      },
+      "continuous_absolute": {
+       "player_n": 3145,
+       "judge_n": 3145
+      },
+      "continuous_ratio": {
+       "player_n": 3145,
+       "judge_n": 3145
+      },
+      "es_contracts": 65,
+      "es_judge_expiries": 68,
+      "es_expiries_present": 65,
+      "es_expiry_mismatches": [],
+      "es_expired": 61,
+      "es_soq_minute_prints_flagged_closed": 2,
+      "es_soq_violations": [],
+      "es_daily_final_row_violations": [],
+      "es_expiry_fridays": 61,
+      "es_next_contract_rth_incomplete": [],
+      "es_splice": {
+       "compared": 5209544,
+       "matched": 5209544,
+       "breaks": 0,
+       "rolls": 61,
+       "max_roll_gap_hours": 56.52,
+       "identity_mismatch": 0,
+       "contracts_held": 62
+      },
+      "es_set_rows": 210,
+      "es_set_quarterly_rows": 70,
+      "es_set_window": [
+       "2008-01-18",
+       "2025-06-20"
+      ],
+      "es_set_expiries_checked": 61,
+      "es_set_present": 61,
+      "es_set_missing": [],
+      "es_set_ambiguous": [],
+      "es_set_mislabelled": [],
+      "es_set_player_mismatches": [],
+      "es_set_player_errors": [],
+      "es_set_range_checked": 61,
+      "es_set_range_max_offset_pct": 0.6,
+      "es_set_range_outliers_2pct": [],
+      "es_set_range_beyond_5pct": [],
+      "es_set_no_last_session_range": [],
+      "es_set_availability_violations": [],
+      "es_set_sources": [
+       "cboe.spx_settlement"
+      ],
+      "es_set_source_documented": [
+       "cboe.spx_settlement"
+      ],
+      "options": {
+       "rows": 2612412,
+       "instruments": 53794,
+       "roots_rows": {
+        "SPX": 2612412
+       },
+       "window": [
+        "2020-01-02",
+        "2025-06-30"
+       ],
+       "set_dates_in_window": 66,
+       "set_dates_covered": 66,
+       "set_coverage": 1.0,
+       "set_coverage_min": 0.95,
+       "set_dates_uncovered": [],
+       "bad_ids": {},
+       "violations": {
+        "id_unparsed_rows": 0,
+        "root_mismatch": 0,
+        "expiry_mismatch": 0,
+        "cp_mismatch": 0,
+        "strike_roundtrip": 0,
+        "days_to_expiry": 0,
+        "event_time_not_midnight": 0,
+        "row_after_expiry": 0,
+        "available_ts": 0,
+        "source": 0,
+        "null_option_field": 0
+       },
+       "examples": {},
+       "rules": {
+        "available_ts_minus_event_time_s": 86401,
+        "source": "databento.opra.spx_ohlcv_1d",
+        "id": "^SPXO\\.(SPX|SPXW)\\.(\\d{4}-\\d{2}-\\d{2})\\.([CP])\\.(\\d+(?:\\.\\d+)?)$"
+       }
+      },
+      "quotes": {
+       "rows": 336310771,
+       "contracts": 58932,
+       "days_expected": 132,
+       "days_source": "/home/fredw/quant/data/raw/databento/opra_spx_cbbo-1m_cycledays_2020-2025.json",
+       "days_notes": {
+        "sidecar_minus_contract": [],
+        "contract_minus_sidecar": []
+       },
+       "days_present": 132,
+       "days_missing": [],
+       "regular_days": 122,
+       "irregular_days": 10,
+       "regular_days_with_missing_minutes": {},
+       "regular_full_grid_share": 1.0,
+       "short_examples": [],
+       "raw_grid": {
+        "file": "/home/fredw/quant/data/raw/databento/opra_spx_cbbo-1m_cycledays_2020-2025.parquet",
+        "rows_on_purchased_days": 336991556,
+        "rows_off_purchased_days": 0,
+        "rows_not_counted": {
+         "null_symbol": 0,
+         "unparsed_symbol": 0,
+         "non_spx_root": 0
+        },
+        "days_out_of_order": [],
+        "regular_contract_days": 752332,
+        "regular_complete_in_raw": 752332,
+        "regular_complete_in_canonical": 708925,
+        "canonical_full_grid_share": 0.94345,
+        "quarantine": {
+         "file": "/home/fredw/quant/quant-vol-rsi/data/quarantine/quarantine.parquet",
+         "quote_rows": 680785,
+         "no_raw_row_ref": 0,
+         "ref_not_raw_file": 0,
+         "duplicate_raw_row_ref": 0,
+         "examples": {},
+         "reasons": {
+          "empty_book": 127386,
+          "nonpositive_ask": 539920,
+          "null_ask": 13479
+         }
+        },
+        "unbalanced_days": {},
+        "unbalanced_contract_days": 0,
+        "unbalanced_contract_day_examples": [],
+        "other_reasons_regular": {}
+       },
+       "duplicate_sample_times": 0,
+       "rows_per_day": {
+        "min": 1589211,
+        "max": 3443482
+       },
+       "violations": {
+        "id_unparsed_rows": 0,
+        "non_spx_root": 0,
+        "root_mismatch": 0,
+        "expiry_mismatch": 0,
+        "cp_mismatch": 0,
+        "strike_roundtrip": 0,
+        "null_option_field": 0,
+        "days_to_expiry": 0,
+        "row_after_expiry": 0,
+        "available_ts": 0,
+        "source": 0,
+        "null_quote": 0,
+        "off_grid": 0,
+        "off_purchased_day": 0
+       },
+       "examples": {},
+       "bad_ids": {},
+       "rules": {
+        "time_window_et": "08:00..17:01",
+        "regular_until": "2025-01-21",
+        "regular_grid_et": "09:31..16:15",
+        "grid_minutes": 405,
+        "open_window_et": "09:31..09:35 (first)",
+        "close_window_et": "16:00..16:15 (last)",
+        "available_minus_event_s": 1,
+        "source": "databento.opra.spx_cbbo_1m",
+        "min_daily_match": 0.99,
+        "min_full_grid": 0.95
+       },
+       "daily_match": {
+        "pairs": 244588,
+        "matched": 244588,
+        "share": 1.0,
+        "unmatched_examples": [],
+        "daily_contracts_on_purchased_days": 41947,
+        "of_which_quoted_somewhere": 41947
+       },
+       "marks": {
+        "rows": 1659301,
+        "by_sample": {
+         "open": 829744,
+         "close": 829557
+        },
+        "sources": [
+         "databento.opra.spx_cbbo_1m"
+        ],
+        "violations": {
+         "id_unparsed_rows": 0,
+         "non_spx_root": 0,
+         "root_mismatch": 0,
+         "expiry_mismatch": 0,
+         "cp_mismatch": 0,
+         "strike_roundtrip": 0,
+         "null_option_field": 0,
+         "days_to_expiry": 0,
+         "row_after_expiry": 0,
+         "available_ts": 0,
+         "source": 0,
+         "null_quote": 0,
+         "sample_value": 0,
+         "sample_time": 0,
+         "duplicate_sample": 0,
+         "marks_without_1m_row": 0,
+         "marks_value_mismatch": 0,
+         "marks_not_first_last": 0,
+         "sample_missing_in_marks": 0
+        },
+        "examples": {},
+        "both_marks_share": {
+         "min": 0.9745,
+         "median": 0.99975
+        },
+        "both_marks_share_by_day_lowest": {
+         "2025-05-16": 0.9745,
+         "2022-07-18": 0.9878,
+         "2025-06-20": 0.9924,
+         "2025-06-23": 0.9925,
+         "2025-03-21": 0.9926,
+         "2025-02-21": 0.9928,
+         "2025-03-24": 0.9934,
+         "2025-04-17": 0.994,
+         "2025-02-24": 0.9941,
+         "2025-04-21": 0.9948
+        }
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 494.42,
+     "peak_rss_mb": 3605.2,
+     "judge_rss_mb": 3605.2,
+     "player_rss_mb": 2410.6
+    },
+    {
+     "id": "A9",
+     "title": "合约宇宙 PIT 测试：as-of-T 宇宙含 T 时挂牌、之后到期的全部合约；已到期合约带终局结算记录",
+     "threshold": "冻结样本 100% 在册",
+     "status": "PASS",
+     "detail": "VX: 159 contracts in canonical, all expired ones carry final settlement, PIT universe complete at 40 sampled T; ES: 65 contracts, PIT universe exact at 40 sampled T, expired contracts keep their final rows",
+     "metrics": {
+      "contracts": 159,
+      "missing": [],
+      "no_final_settlement": [],
+      "unexplained_null_settle": [],
+      "listed_late": [],
+      "pit_missing_samples": [],
+      "sampled_T": 40,
+      "es_contracts": 65,
+      "es_sampled_T": 40,
+      "es_not_yet_listed_present": [],
+      "es_listed_missing": [],
+      "es_final_row_missing": [],
+      "es_universe_mismatch": []
+     },
+     "scored": true,
+     "elapsed_s": 23.15,
+     "peak_rss_mb": 1858.7,
+     "judge_rss_mb": 1858.7,
+     "player_rss_mb": 1858.7
+    },
+    {
+     "id": "A10",
+     "title": "双源对账（收盘/成交量 vs 第二来源）",
+     "threshold": "超差 100% 列单，0 静默接受，未解释差异阻断快照发布",
+     "status": "PASS",
+     "detail": "3 pairs, 5224981 comparisons, 32 breaks all explained with sources; ES.c.0 vs dated recomputed judge-side on 5209544 minutes, 0 breaks",
+     "metrics": {
+      "pairs": 3,
+      "breaks": 32,
+      "unexplained": 0,
+      "silently_accepted": 0,
+      "compared": 5224981,
+      "es_pair": {
+       "primary": "databento.glbx.es_c0_ohlcv_1m",
+       "secondary": "databento.glbx.es_fut_ohlcv_1m",
+       "player_compared": 5209544
+      },
+      "es_judge_compared": 5209544,
+      "es_judge_matched": 5209544,
+      "es_judge_breaks": 0,
+      "es_rolls": 61,
+      "es_judge_unexplained": []
+     },
+     "scored": true,
+     "elapsed_s": 12.62,
+     "peak_rss_mb": 1987.0,
+     "judge_rss_mb": 1987.0,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "A11",
+     "title": "快照可复现：从 raw + 代码重建，manifest hash 一致；被引用快照打 retention pin",
+     "threshold": "manifest hash 一致",
+     "status": "PASS",
+     "detail": "manifest 0cd7bc2ce8551492…: 91373 files match on disk; id reproduces from content",
+     "metrics": {
+      "manifest": "0cd7bc2ce8551492551d64275733b4917ee3560b13ac86c1a4ddfdbe905ff4eb.json",
+      "files": 91373,
+      "missing": [],
+      "extra": [],
+      "modified": [],
+      "id_matches_formula": true
+     },
+     "scored": true,
+     "elapsed_s": 49.81,
+     "peak_rss_mb": 1987.0,
+     "judge_rss_mb": 1987.0,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "A12",
+     "title": "特征线上线下一致性（同一定义回放）",
+     "threshold": "≥10,000 采样精确相等",
+     "status": "PASS",
+     "detail": "9988 samples over 22 features: offline == online, unchanged under future perturbation",
+     "metrics": {
+      "features": [
+       "cftc_dealer_net_es",
+       "days_to_next_fomc",
+       "es_basis_full_bpw",
+       "es_basis_full_bpw_chg4",
+       "es_calspread_minus_r_bpw",
+       "har4_log_fc_1d",
+       "jump_share_22d",
+       "mfiv_h",
+       "overnight_share_22d",
+       "rq_ratio",
+       "rs_neg_share_5d",
+       "rv_1010_1d",
+       "rv_1010_22d",
+       "rv_1010_5d",
+       "rv_ratio_d_m",
+       "rv_rth_30m",
+       "skew_index",
+       "spx_option_volume_total",
+       "vix_term_state",
+       "vrp_gap_h",
+       "vx_term_slope",
+       "xasset_iv_gap"
+      ],
+      "sampled": 9988,
+      "mismatch": 0,
+      "defined": {
+       "cftc_dealer_net_es": 454,
+       "days_to_next_fomc": 451,
+       "es_basis_full_bpw": 414,
+       "es_basis_full_bpw_chg4": 407,
+       "es_calspread_minus_r_bpw": 304,
+       "har4_log_fc_1d": 352,
+       "jump_share_22d": 454,
+       "mfiv_h": 443,
+       "overnight_share_22d": 454,
+       "rq_ratio": 454,
+       "rs_neg_share_5d": 454,
+       "rv_1010_1d": 454,
+       "rv_1010_22d": 449,
+       "rv_1010_5d": 453,
+       "rv_ratio_d_m": 449,
+       "rv_rth_30m": 95,
+       "skew_index": 440,
+       "spx_option_volume_total": 454,
+       "vix_term_state": 181,
+       "vrp_gap_h": 399,
+       "vx_term_slope": 385,
+       "xasset_iv_gap": 167
+      },
+      "perturb_changed": 0,
+      "perturb_n": 60,
+      "plan_sha": "3c7a6cafd50cc0faa02e28ebb9b37f5e1430111678452e67381c129c5d06a605"
+     },
+     "scored": true,
+     "elapsed_s": 431.56,
+     "peak_rss_mb": 5085.4,
+     "judge_rss_mb": 3605.2,
+     "player_rss_mb": 5085.4
+    },
+    {
+     "id": "A13",
+     "title": "每个快照带 available−event 延迟分布；无 available_ts 的源标 ASSUMED 并文档化",
+     "threshold": "100% 来源有记录（REAL 或 ASSUMED），回测读该延迟",
+     "status": "PASS",
+     "detail": "28 sources documented with REAL/ASSUMED delay",
+     "metrics": {
+      "alfred.release_dates": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+       }
+      },
+      "cboe.index_history": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 73800.0,
+        "p50": 73800.0,
+        "p90": 77400.0,
+        "p99": 77400.0,
+        "max": 77400.0
+       }
+      },
+      "cboe.spx_settlement": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 52200.0,
+        "p50": 52200.0,
+        "p90": 55800.0,
+        "p99": 55800.0,
+        "max": 55800.0
+       }
+      },
+      "cboe.vix_history": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 73800.0,
+        "p50": 73800.0,
+        "p90": 77400.0,
+        "p99": 77400.0,
+        "max": 77400.0
+       }
+      },
+      "cboe.vx_contracts": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 133200.0,
+        "p50": 133200.0,
+        "p90": 136800.0,
+        "p99": 136800.0,
+        "max": 136800.0
+       }
+      },
+      "cftc.tff_futures_only": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 246600.0,
+        "p50": 329400.0,
+        "p90": 333000.0,
+        "p99": 2748600.0,
+        "max": 7068600.0
+       }
+      },
+      "databento.glbx.es_c0_ohlcv_1m": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 61.0,
+        "p50": 61.0,
+        "p90": 61.0,
+        "p99": 61.0,
+        "max": 61.0
+       }
+      },
+      "databento.glbx.es_fut_ohlcv_1d": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 86401.0,
+        "p50": 86401.0,
+        "p90": 86401.0,
+        "p99": 86401.0,
+        "max": 86401.0
+       }
+      },
+      "databento.glbx.es_fut_ohlcv_1m": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 61.0,
+        "p50": 61.0,
+        "p90": 61.0,
+        "p99": 61.0,
+        "max": 61.0
+       }
+      },
+      "databento.opra.spx_cbbo_1m": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 1.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p99": 1.0,
+        "max": 1.0
+       }
+      },
+      "databento.opra.spx_ohlcv_1d": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 86401.0,
+        "p50": 86401.0,
+        "p90": 86401.0,
+        "p99": 86401.0,
+        "max": 86401.0
+       }
+      },
+      "databento.xcbf.vx_ohlcv_1d.pub105": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 75660.0,
+        "p50": 75660.0,
+        "p90": 79260.0,
+        "p99": 79260.0,
+        "max": 79260.0
+       }
+      },
+      "databento.xcbf.vx_ohlcv_1d.pub106": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 75660.0,
+        "p50": 75660.0,
+        "p90": 79260.0,
+        "p99": 79260.0,
+        "max": 79260.0
+       }
+      },
+      "databento.xcbf.vx_statistics": {
+       "kind": "REAL",
+       "delay": {
+        "min": 0.0,
+        "p50": 0.000138,
+        "p90": 118.6095,
+        "p99": 209.083515,
+        "max": 3598.651783
+       }
+      },
+      "frbsf.mps_fomc_original": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 1800.0,
+        "p50": 3600.0,
+        "p90": 12600.0,
+        "p99": 23400.0,
+        "max": 28800.0
+       }
+      },
+      "frbsf.mps_fomc_update_2023": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 1800.0,
+        "p50": 3600.0,
+        "p90": 12600.0,
+        "p99": 23639.999999999985,
+        "max": 28800.0
+       }
+      },
+      "fred.h15_daily": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 159300.0,
+        "p50": 159300.0,
+        "p90": 332100.0,
+        "p99": 422100.0,
+        "max": 422100.0
+       }
+      },
+      "hf.khanhpham.es_1m": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 61.0,
+        "p50": 61.0,
+        "p90": 61.0,
+        "p99": 61.0,
+        "max": 61.0
+       }
+      },
+      "hf.thillsss.spx_1m": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 61.0,
+        "p50": 61.0,
+        "p90": 61.0,
+        "p99": 61.0,
+        "max": 61.0
+       }
+      },
+      "historicaldata.options_eod": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 86401.0,
+        "p50": 86401.0,
+        "p90": 86401.0,
+        "p99": 86401.0,
+        "max": 86401.0
+       }
+      },
+      "historicaldata.rates": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 86401.0,
+        "p50": 86401.0,
+        "p90": 86401.0,
+        "p99": 86401.0,
+        "max": 86401.0
+       }
+      },
+      "macro.release_calendar": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0,
+        "max": 86400.0
+       }
+      },
+      "optionsdx.options_eod": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 86401.0,
+        "p50": 86401.0,
+        "p90": 86401.0,
+        "p99": 86401.0,
+        "max": 86401.0
+       }
+      },
+      "shiller.ie_data_nominal_2026_10": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 40003200.0,
+        "p50": 299030400.0,
+        "p90": 506217600.0,
+        "p99": 552867552.0,
+        "max": 557884800.0
+       }
+      },
+      "shiller.ie_data_yale_2023_09": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 0.0,
+        "p50": 230342400.0,
+        "p90": 415532160.0,
+        "p99": 457180416.0,
+        "max": 461635200.0
+       }
+      },
+      "ssga.spdr_distributions": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+       }
+      },
+      "treasury.bill_rates": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 79200.0,
+        "p50": 79200.0,
+        "p90": 82800.0,
+        "p99": 82800.0,
+        "max": 82800.0
+       }
+      },
+      "treasury.par_curve": {
+       "kind": "ASSUMED",
+       "delay": {
+        "min": 79200.0,
+        "p50": 79200.0,
+        "p90": 82800.0,
+        "p99": 82800.0,
+        "max": 82800.0
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 99.07,
+     "peak_rss_mb": 5012.8,
+     "judge_rss_mb": 3605.2,
+     "player_rss_mb": 5012.8
+    },
+    {
+     "id": "A14",
+     "title": "数据模块覆盖率 + bar 构建器 expect 测试（session 边界/DST/提前收市/VX 结算日）",
+     "threshold": "覆盖 ≥90%；命名用例全过",
+     "status": "PASS",
+     "detail": "1543 tests passed, src/etl+src/data coverage 95.0%, all named cases present",
+     "metrics": {
+      "tests_passed": 1543,
+      "coverage_src_etl_data": 0.9502,
+      "missing_named_cases": []
+     },
+     "scored": true,
+     "elapsed_s": 839.81,
+     "peak_rss_mb": 7020.4,
+     "judge_rss_mb": 3605.2,
+     "player_rss_mb": 7020.4
+    }
+   ],
+   "peak_rss_mb": 7020.4,
+   "peak_rss_budget_mb": 8192
+  }
+ },
+ "evaluator": "VERIFIED",
+ "ledger": {
+  "path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "canonical": true,
+  "canonical_path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "ok": true,
+  "n_records": 199,
+  "head_seq": 198,
+  "head_hash": "33e13fbe15f0ea468447fad77938e2524bcae6cf0e039cc72419815f22132a02",
+  "error": "",
+  "line_no": 0,
+  "head_check": "head ok (mirror seq 198, current seq 198)",
+  "n_total": 0,
+  "n_by_family": {},
+  "append_only": true,
+  "append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+ }
+}

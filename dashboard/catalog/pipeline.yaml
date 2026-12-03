@@ -1,0 +1,117 @@
+# ETL stage DAG of the canonical build (`uv run python -m src.etl.ingest`), derived by reading src/etl/ingest.py
+# (`ingest` -> `_ingest`) and the readers (DASH-API-001, 2026-11-15). Order is the code's order: `lockbox_guard` runs
+# FIRST inside `ingest()` (DESIGN §2 lists it last); `recon.run_recon` runs after the manifest is built and before it
+# is published. Row counts per source come from the current snapshot manifest at request time.
+stages:
+  - id: lockbox_guard
+    name: Lockbox guard
+    module: src.etl.ingest
+    function: lockbox_guard
+    description: "Sets the active cutoff: public builds refuse rows after CUTOFF (2025-06-30 23:59:59 UTC); a lockbox build (judge only: HARNESS_LOCKBOX_BUILD=1 + non-owner uid) drops rows after its cutoff and stamps build_mode=lockbox."
+    inputs: [--lockbox-cutoff]
+    outputs: [_ACTIVE_CUTOFF, _LOCKBOX_MODE]
+  - id: verify_raw
+    name: Verify raw
+    module: src.etl.ingest
+    function: verify_raw
+    description: "sha256 of every raw file each SourceSpec reads (raw_files + extra_files globs) checked against the raw root's SHA256SUMS lists; the hashes go into manifest.raw_files."
+    inputs: [raw/SHA256SUMS, raw/**]
+    outputs: [raw_hashes]
+  - id: readers
+    name: Source readers
+    module: src.etl.ingest
+    function: READERS
+    description: "One reader per source family (READERS tuple, then STREAM_READERS iter_es_fut_1m per instrument group, then build_options_eod, build_optionsdx and build_opra_quotes, which write their tables straight into the build dir in bounded memory). Each emits the nine contract columns + value columns; available_ts is REAL (vendor ts_recv) or ASSUMED (documented per-source rule)."
+    inputs: [raw_hashes, raw/**]
+    outputs: [source frames]
+  - id: cutoff_mask
+    name: Cutoff mask
+    module: src.etl.ingest
+    function: _cutoff_mask
+    description: "Rows with event_time after the active cutoff: refused (public build raises) or dropped and counted in rows_dropped_after_cutoff (lockbox build)."
+    inputs: [source frames]
+    outputs: [frames <= cutoff]
+  - id: split_quarantine
+    name: Quarantine split
+    module: src.etl.ingest
+    function: split_quarantine
+    description: "OHLC invariants per row (ohlc_reasons: partial_null_ohlc, null_ohlc_with_volume, nonpositive_price, low_above_open_close, open_close_above_high, negative_volume, zero_volume_trade_bar, nonpositive_settle); violating rows go to the quarantine frame with their raw values, zero-volume Cboe VX rows are salvaged as no-trade rows. Quote / EOD readers apply their own rule lists (QUOTE_, EOD_, ODX_QUARANTINE_RULE)."
+    inputs: [frames <= cutoff]
+    outputs: [clean frames, quarantine frames]
+  - id: stamp_session_phase
+    name: Session phase
+    module: src.etl.ingest
+    function: stamp_session_phase
+    description: "session_phase = sessions.classify_sessions at event_time for bars_1m / secondary_bars; 'rth' for daily tables."
+    inputs: [clean frames]
+    outputs: [stamped frames]
+  - id: write_partitions
+    name: Write partitions
+    module: src.etl.ingest
+    function: write_partitions
+    description: "conform() to the canonical arrow schema, then <table>/instrument=<id>/year=<YYYY>/part-000000.parquet (series=<root>.<YYYY-MM> for options_daily / options_quotes_marks / options_eod), zstd, chmod 0444, into a build dir renamed over data/canonical at the end."
+    inputs: [stamped frames]
+    outputs: [data/canonical/<table>/...]
+  - id: write_quarantine
+    name: Write quarantine
+    module: src.etl.ingest
+    function: write_quarantine
+    description: "All quarantine frames -> data/quarantine/quarantine.parquet (outside the canonical root, 0444) + the manifest summary (rows per source and reason, salvaged count, file sha256, rule text)."
+    inputs: [quarantine frames]
+    outputs: [data/quarantine/quarantine.parquet, manifest.quarantine]
+  - id: build_manifest
+    name: Build manifest
+    module: src.etl.ingest
+    function: build_manifest
+    description: "Hashes every canonical file, counts rows per table / instrument, per-source delay statistics (available_ts - event_time), explained gaps, code_sha (ingest.py, sessions.py, schema.py, pyproject.toml, uv.lock) and snapshot_id = sha256(sorted file lines + code_sha)."
+    inputs: [data/canonical/<table>/..., raw_hashes, manifest.quarantine]
+    outputs: [manifest]
+  - id: recon
+    name: Two-source reconciliation
+    module: src.validate.recon
+    function: run_recon
+    description: "A10 pairs (ES.c.0 close Databento vs HF, VX.F settle Cboe vs Databento statistics, ES.c.0 vs the dated ES splice); every break above threshold is listed with explained/reason; an unexplained break blocks publication."
+    inputs: [data/canonical/<table>/..., manifest]
+    outputs: [data/snapshots/<id>.recon.json]
+  - id: publish
+    name: Publish snapshot
+    module: src.etl.ingest
+    function: _ingest
+    description: "recon report first, manifest last: data/snapshots/<snapshot_id>.json becomes the newest manifest (the one the evaluator and the Store use)."
+    inputs: [manifest, data/snapshots/<id>.recon.json]
+    outputs: [data/snapshots/<id>.json]
+edges:
+  - {from: lockbox_guard, to: verify_raw}
+  - {from: verify_raw, to: readers}
+  - {from: readers, to: cutoff_mask}
+  - {from: cutoff_mask, to: split_quarantine}
+  - {from: split_quarantine, to: stamp_session_phase}
+  - {from: split_quarantine, to: write_quarantine}
+  - {from: stamp_session_phase, to: write_partitions}
+  - {from: write_partitions, to: build_manifest}
+  - {from: write_quarantine, to: build_manifest}
+  - {from: build_manifest, to: recon}
+  - {from: recon, to: publish}
+# source -> reader (found by scanning each reader's body for SourceSpec names / constants)
+readers:
+  hf.thillsss.spx_1m: read_spx_1m
+  databento.glbx.es_c0_ohlcv_1m: read_es_1m
+  hf.khanhpham.es_1m: read_es_hf_1m
+  cboe.vix_history: read_vix_daily
+  cboe.vx_contracts: read_vx_contracts
+  databento.xcbf.vx_ohlcv_1d.pub105: read_vx_cont_daily
+  databento.xcbf.vx_ohlcv_1d.pub106: read_vx_cont_daily
+  databento.xcbf.vx_statistics: read_vx_statistics
+  macro.release_calendar: read_macro_calendar
+  databento.glbx.es_fut_ohlcv_1d: read_es_fut_daily
+  cboe.index_history: read_cboe_indices
+  frbsf.mps_fomc_original: read_macro_surprises
+  frbsf.mps_fomc_update_2023: read_macro_surprises
+  cftc.tff_futures_only: read_cftc_tff
+  cboe.spx_settlement: read_spx_set
+  databento.opra.spx_ohlcv_1d: read_opra_spx_daily
+  databento.glbx.es_fut_ohlcv_1m: iter_es_fut_1m
+  historicaldata.options_eod: build_options_eod
+  historicaldata.rates: build_options_eod
+  optionsdx.options_eod: build_optionsdx
+  databento.opra.spx_cbbo_1m: build_opra_quotes

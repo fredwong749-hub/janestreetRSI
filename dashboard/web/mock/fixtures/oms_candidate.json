@@ -1,0 +1,66 @@
+{
+ "contract": [
+  {
+   "field": "trial_id",
+   "type": "string",
+   "description": "ledger trial id from a prereg record (required before any scored run)"
+  },
+  {
+   "field": "strategy",
+   "type": "string",
+   "description": "module under src/strategies/"
+  },
+  {
+   "field": "instrument",
+   "type": "string",
+   "description": "costs.yaml key (ES / VX)"
+  },
+  {
+   "field": "intended_size",
+   "type": "int",
+   "description": "contracts at 10% vol target"
+  },
+  {
+   "field": "cost_version",
+   "type": "string",
+   "description": "costs.yaml version the claim was made with"
+  },
+  {
+   "field": "max_drawdown_limit",
+   "type": "float",
+   "description": "kill level as a fraction of capital"
+  },
+  {
+   "field": "exec_algo",
+   "type": "twap|vwap|pov",
+   "description": "execution schedule"
+  },
+  {
+   "field": "participation_cap",
+   "type": "float",
+   "description": "≤ costs.yaml participation_cap"
+  }
+ ],
+ "example_yaml": "trial_id: null           # no trial: N = 0\nstrategy: infra_d_toy\ninstrument: ES\nintended_size: 1\ncost_version: costs-1.3.0\nmax_drawdown_limit: 0.15\nexec_algo: twap\nparticipation_cap: 0.1\n",
+ "live": null,
+ "deploy_gate": {
+  "fields": [
+   "build_id",
+   "code_sha",
+   "config_hashes",
+   "candidate_sha",
+   "judge_gate_file",
+   "human_signoff"
+  ]
+ },
+ "enable_ticket": {
+  "fields": [
+   "ticket_id",
+   "build_id",
+   "issued_at",
+   "expires_at",
+   "signature",
+   "single_use"
+  ]
+ }
+}

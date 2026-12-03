@@ -1,0 +1,3 @@
+# runtime state of the dashboard backend (sqlite registry, job logs, run outputs, OMS sessions)
+*
+!.gitignore

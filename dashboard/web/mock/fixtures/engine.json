@@ -1,0 +1,69 @@
+{
+ "engine_version": "1.3.0",
+ "costs": {
+  "version": "costs-1.3.0",
+  "path": "configs/costs.yaml",
+  "sha256": "6e0af21da4073b4cbb42e3e8e7ae50b40ec63939e012666bb2ee1567db8b2e23",
+  "history": [
+   "costs-1.0.0",
+   "costs-1.1.0",
+   "costs-1.2.0",
+   "costs-1.3.0",
+   "costs-1.4.0 (in progress, INFRA-B-000010)"
+  ]
+ },
+ "risk": {
+  "version": "risk-1.0.0",
+  "path": "configs/risk.yaml",
+  "sha256": "bc3783c7d11604aeb19b5fc45b6e524004208525ebf3207e8c71e6ad142329d9"
+ },
+ "configs": [
+  {
+   "name": "costs",
+   "path": "configs/costs.yaml"
+  },
+  {
+   "name": "risk",
+   "path": "configs/risk.yaml"
+  },
+  {
+   "name": "backtest_toy",
+   "path": "configs/backtest_toy.yaml"
+  },
+  {
+   "name": "backtest_d_toy",
+   "path": "configs/backtest_d_toy.yaml"
+  }
+ ],
+ "strategies": [
+  {
+   "name": "toy_fixed",
+   "dir": "src/strategies/toy_fixed",
+   "has_candidate": false,
+   "has_grid": false,
+   "grid_size": 0,
+   "candidate": null
+  },
+  {
+   "name": "toy_mixed",
+   "dir": "src/strategies/toy_mixed",
+   "has_candidate": false,
+   "has_grid": true,
+   "grid_size": 4,
+   "candidate": null
+  },
+  {
+   "name": "infra_d_toy",
+   "dir": "src/strategies/infra_d_toy",
+   "has_candidate": true,
+   "has_grid": true,
+   "grid_size": 16,
+   "candidate": {
+    "trial_id": null,
+    "instrument": "ES",
+    "intended_size": 1,
+    "note": "infrastructure fixture for Rubric D; not a hypothesis"
+   }
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+# VOL-ML-001 grid manifest: EXPLORATION, not a scored trial. Written BEFORE any fit. The runner refuses a file
+# with more than `max_configs` entries, and refuses a run that would push the number of DISTINCT configurations ever
+# fitted into the study's fit_log.jsonl above it. Every entry counts in n_configs_fitted when a spec is
+# pre-registered (~/quant/harness-eval-dev/docs/f4_candidate_contract.md section 3).
+#
+# 16 = 2 targets x 2 feature sets x 2 depths x 2 seeds:
+#   targets   t1_vrp22 (30-day variance premium -> P1/P3), t2_vrp5 (5-day premium -> P2)    [src/volagent/targets.py]
+#   features  core (realised + HAR + index-implied + calendar, 34) / full (+ VX term + option surface, 45)
+#   max_depth 2 / 4: the one capacity knob (stumps-of-interactions vs deeper trees); everything else fixed
+#   seeds     11 / 12: subsample / colsample make the fit seed-dependent; the second seed MEASURES that
+#             instability (the contract charges re-seeds anyway, so they are paid for openly rather than hidden).
+study: VOL-ML-001
+label: EXPLORATION
+max_configs: 16
+window: ["2010-01-01", "2023-12-31"]         # decision dates; options_eod ends 2023-12-29
+cpcv: {n_groups: 6, k: 2, embargo: 5}         # src/backtest/stats/cpcv.py: 15 splits, 5 OOS paths
+cost_multiples: [0, 1, 2]                     # x costs-1.4.0 (configs/costs.yaml)
+nthread: 2
+# Pre-committed rules (fixed before any fit; also copied into manifest.json):
+mapping: "position q = +1 (SHORT the payoff: sell variance) if the OOS prediction < 0 (realised below implied), q = -1 (long) if > 0; 1 lot; no trade when the payoff row is invalid"
+base_edge_rule: "a payoff has a base edge iff its better unconditional side (always-short or always-long) has gross P&L at 0x costs (mids, no fees) with Newey-West(2) t >= 2.0 on the non-overlapping block sums; otherwise the payoff is marked 'no base edge' and its model cells are informational only (F1-000003 rule)"
+qualify_rule: "a cell may be proposed for pre-registration iff its payoff has a base edge AND mean-path OOS net SR at 1x >= 0.5 AND every CPCV path SR at 1x > 0 AND mean-path SR at 2x > 0 AND DSR(N = 16) >= 0.95 AND the payoff's CSCV PBO <= 0.5; otherwise nothing is proposed"
+hyperparams_common: &hp
+  n_estimators: 300
+  learning_rate: 0.03
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 20
+  reg_lambda: 1.0
+  objective: "reg:squarederror"
+  tree_method: hist
+configs:
+  - {id: C01, target: t1_vrp22, feature_set: core, seed: 11, hyperparams: {<<: *hp, max_depth: 2}}
+  - {id: C02, target: t1_vrp22, feature_set: core, seed: 12, hyperparams: {<<: *hp, max_depth: 2}}
+  - {id: C03, target: t1_vrp22, feature_set: core, seed: 11, hyperparams: {<<: *hp, max_depth: 4}}
+  - {id: C04, target: t1_vrp22, feature_set: core, seed: 12, hyperparams: {<<: *hp, max_depth: 4}}
+  - {id: C05, target: t1_vrp22, feature_set: full, seed: 11, hyperparams: {<<: *hp, max_depth: 2}}
+  - {id: C06, target: t1_vrp22, feature_set: full, seed: 12, hyperparams: {<<: *hp, max_depth: 2}}
+  - {id: C07, target: t1_vrp22, feature_set: full, seed: 11, hyperparams: {<<: *hp, max_depth: 4}}
+  - {id: C08, target: t1_vrp22, feature_set: full, seed: 12, hyperparams: {<<: *hp, max_depth: 4}}
+  - {id: C09, target: t2_vrp5, feature_set: core, seed: 11, hyperparams: {<<: *hp, max_depth: 2}}
+  - {id: C10, target: t2_vrp5, feature_set: core, seed: 12, hyperparams: {<<: *hp, max_depth: 2}}
+  - {id: C11, target: t2_vrp5, feature_set: core, seed: 11, hyperparams: {<<: *hp, max_depth: 4}}
+  - {id: C12, target: t2_vrp5, feature_set: core, seed: 12, hyperparams: {<<: *hp, max_depth: 4}}
+  - {id: C13, target: t2_vrp5, feature_set: full, seed: 11, hyperparams: {<<: *hp, max_depth: 2}}
+  - {id: C14, target: t2_vrp5, feature_set: full, seed: 12, hyperparams: {<<: *hp, max_depth: 2}}
+  - {id: C15, target: t2_vrp5, feature_set: full, seed: 11, hyperparams: {<<: *hp, max_depth: 4}}
+  - {id: C16, target: t2_vrp5, feature_set: full, seed: 12, hyperparams: {<<: *hp, max_depth: 4}}

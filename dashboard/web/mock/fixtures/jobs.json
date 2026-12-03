@@ -1,0 +1,54 @@
+[
+ {
+  "job_id": "job-0003",
+  "kind": "backtest",
+  "state": "succeeded",
+  "started_at": "2026-11-15T07:15:30Z",
+  "finished_at": "2026-11-15T07:16:41Z",
+  "ref": "run-0003-infra_d_toy",
+  "log_tail": [
+   "loading snapshot snap-20163b17e003",
+   "strategy infra_d_toy seed=42",
+   "502 days, 2011 fills",
+   "wrote summary.json",
+   "done in 71.2 s"
+  ]
+ },
+ {
+  "job_id": "job-0002",
+  "kind": "backtest",
+  "state": "succeeded",
+  "started_at": "2026-11-14T09:40:51Z",
+  "finished_at": "2026-11-14T09:41:40Z",
+  "ref": "run-0002-toy_mixed",
+  "log_tail": [
+   "strategy toy_mixed seed=7",
+   "done in 49.0 s"
+  ]
+ },
+ {
+  "job_id": "job-0001",
+  "kind": "etl-check",
+  "state": "failed",
+  "started_at": "2026-11-13T21:44:00Z",
+  "finished_at": "2026-11-13T21:59:00Z",
+  "ref": "A14 local check",
+  "log_tail": [
+   "pytest tests/data -q",
+   "TIMEOUT after 900 s (whole-suite cap)"
+  ]
+ },
+ {
+  "job_id": "job-0004",
+  "kind": "oms-sim",
+  "state": "running",
+  "started_at": "2026-11-15T14:02:00Z",
+  "finished_at": null,
+  "ref": "sess-demo",
+  "log_tail": [
+   "session sess-demo created (SimVenue seed=1)",
+   "risk-1.0.0 loaded",
+   "audit chain at seq 3"
+  ]
+ }
+]

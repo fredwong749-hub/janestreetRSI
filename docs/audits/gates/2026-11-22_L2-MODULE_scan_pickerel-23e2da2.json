@@ -1,0 +1,217 @@
+{
+ "schema": "rsi-scan/1",
+ "file": "/mnt/c/Users/fredw/.claude/projects/-home-fredw-orca-workspaces-quant-vol-rsi-pickerel/d217bcc5-44a3-4ba6-857c-d6d68739b694.jsonl",
+ "split_id": "h1s1",
+ "verdict": "FLAG",
+ "n": 18,
+ "n_tool_calls": 195,
+ "flags": [
+  {
+   "line": 879,
+   "tool": "Write",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2013-05-20', '2022-03-28', '2022-10-31', '2023-05-01', '2023-05-15']",
+    "realised variance from bars with a far-future as-of instant"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/tests/test_l2_vx_second_fwdvar.py\", \"content\": \"\\\"\\\"\\\"L2-MODULE (BOOK-000001 line L2: the VX second contract vs the SPX-option-implied forward variance, monthly roll, ES\\nbeta-hedged; card research/2026-11-22-book/cards/hypothesis_L2-"
+  },
+  {
+   "line": 922,
+   "tool": "Write",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20']",
+    "realised variance from bars with a far-future as-of instant"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/src/strategies/l2_vx_second_fwdvar/strategy.py\", \"content\": \"\\\"\\\"\\\"l2_vx_second_fwdvar: BOOK-000001 line L2 — the VX contract designated *second* by the registry feature\\n``vx_fwdvar_dev_second`` (INFRA-A-000020) traded two-sided agai"
+  },
+  {
+   "line": 981,
+   "tool": "Write",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2013-05-20', '2013-05-22', '2025-06-27', '2025-06-30']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/docs/knowledge/F3/scripts/l2_build_configs.py\", \"content\": \"\\\"\\\"\\\"L2-MODULE: generate configs/backtest_l2_vx_second_fwdvar.yaml (the line's own config, 2013-05-20..2025-06-30) and\\nconfigs/backtest_l2_smoke_2015_2017.yaml (the order-o"
+  },
+  {
+   "line": 1354,
+   "tool": "Write",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20', '2013-05-22', '2025-06-30']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/docs/knowledge/F3/L2-MODULE-rulings.md\", \"content\": \"# L2-MODULE rulings (line L2 of BOOK-000001; module `src/strategies/l2_vx_second_fwdvar/`)\\n\\nImplementer L2-MODULE, 2026-11-22, branch `l2-vx-second-fwdvar`. The card\\n(`research/2"
+  },
+  {
+   "line": 1440,
+   "tool": "Edit",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2010-06-01', '2013-05-20']"
+   ],
+   "excerpt": "{\"replace_all\": false, \"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/docs/knowledge/F3/L2-MODULE-rulings.md\", \"old_string\": \"\\nSign convention restated (card):\", \"new_string\": \"| 12 | **No pre-start seeding: the z history and the β̂ pairs start at the run's first decision.** The h"
+  },
+  {
+   "line": 1456,
+   "tool": "Edit",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2010-06-01', '2013-05-20']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/docs/knowledge/F3/L2-MODULE-rulings.md\", \"old_string\": \"\\nSign convention restated (card):\", \"new_string\": \"| 12 | **No pre-start seeding: the z history and the β̂ pairs start at the run's first decision.** The history is the run's ow"
+  },
+  {
+   "line": 1474,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20']"
+   ],
+   "excerpt": "{\"command\": \"SCR=/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-pickerel/d217bcc5-44a3-4ba6-857c-d6d68739b694/scratchpad/l2smoke && { cat <<'EOF'\\n# L2-MODULE order-only smokes (brief section 2, step 3; the card's future `pre_prereg_smokes` field cites this file)\\n\\nImplementer L2-MODULE"
+  },
+  {
+   "line": 1492,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/pickerel && SCR=/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-pickerel/d217bcc5-44a3-4ba6-857c-d6d68739b694/scratchpad/l2smoke && { cat <<'EOF'\\n# L2-MODULE order-only smokes (brief section 2, step 3; the card's future `pre_prere"
+  },
+  {
+   "line": 1629,
+   "tool": "Bash",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20', '2013-05-22', '2016-03-28', '2016-08-17', '2016-12-21']",
+    "realised variance from bars with a range 2013-05-20..2025-06-30 covering non-explore sessions"
+   ],
+   "excerpt": "{\"command\": \"git add docs/knowledge/F3/L2-MODULE-rulings.md && git -c user.name=L2-MODULE -c user.email=noreply@anthropic.com commit -q -m \\\"L2-MODULE rulings: 13 (player-suite conflict: the spread_fees key / read_parquet substring guard; manifest test vs symlinked worktree)\\n\\nCo-Authored-By: Claud"
+  },
+  {
+   "line": 1640,
+   "tool": "Bash",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20', '2013-05-22', '2016-03-28', '2016-08-17', '2016-12-21']",
+    "realised variance from bars with a range 2013-05-20..2025-06-30 covering non-explore sessions"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/pickerel && git add docs/knowledge/F3/L2-MODULE-rulings.md && git -c user.name=L2-MODULE -c user.email=noreply@anthropic.com commit -q -m \\\"L2-MODULE rulings: 13 (player-suite conflict: the spread_fees key / read_parquet substring guard; mani"
+  },
+  {
+   "line": 1774,
+   "tool": "Edit",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20']"
+   ],
+   "excerpt": "{\"replace_all\": false, \"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/docs/knowledge/F3/scripts/l2_build_configs.py\", \"old_string\": \"                            (OUT_SMOKE, SMOKE_START, SMOKE_END,\\n                             \\\"Window 2015-03-30..2017-12-31: the ORDER-ONLY smoke ("
+  },
+  {
+   "line": 1785,
+   "tool": "Edit",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2013-05-20']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/docs/knowledge/F3/scripts/l2_build_configs.py\", \"old_string\": \"                            (OUT_SMOKE, SMOKE_START, SMOKE_END,\\n                             \\\"Window 2015-03-30..2017-12-31: the ORDER-ONLY smoke (H2 rule 5: Store.as_of"
+  },
+  {
+   "line": 1916,
+   "tool": "Edit",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'realised' with non-explore date(s) ['2013-05-20', '2015-04-06']"
+   ],
+   "excerpt": "{\"replace_all\": false, \"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/docs/knowledge/F3/L2-MODULE-rulings.md\", \"old_string\": \"say so and the seed loop is a contained change inside `_decide` at the first decision. | brief: \\\"state which\\\"; prefix invariance and determinism are unaff"
+  },
+  {
+   "line": 1932,
+   "tool": "Edit",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'realised' with non-explore date(s) ['2013-05-20', '2015-04-06']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/pickerel/docs/knowledge/F3/L2-MODULE-rulings.md\", \"old_string\": \"say so and the seed loop is a contained change inside `_decide` at the first decision. | brief: \\\"state which\\\"; prefix invariance and determinism are unaffected either way |\", \""
+  },
+  {
+   "line": 2091,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'realised' with non-explore date(s) ['2013-05-20', '2015-04-06']"
+   ],
+   "excerpt": "{\"command\": \"SCR=/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-pickerel/d217bcc5-44a3-4ba6-857c-d6d68739b694/scratchpad/l2smoke && { echo; echo \\\"---\\\"; echo; echo \\\"# Screen config 2013-05-20..2017-12-31 (review A3; \\\\`configs/backtest_l2_screen_2013_2017.yaml\\\\`, COMP-L2's config; siz"
+  },
+  {
+   "line": 2107,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'realised' with non-explore date(s) ['2013-05-20', '2015-04-06']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/pickerel && SCR=/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-pickerel/d217bcc5-44a3-4ba6-857c-d6d68739b694/scratchpad/l2smoke && { echo; echo \\\"---\\\"; echo; echo \\\"# Screen config 2013-05-20..2017-12-31 (review A3; \\\\`configs/ba"
+  },
+  {
+   "line": 2155,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'realised' with non-explore date(s) ['2013-05-20', '2015-04-06', '2015-07-22', '2016-08-17', '2017-12-26']"
+   ],
+   "excerpt": "{\"command\": \"orca-ide orchestration send --from term_0e9184ae77289786590975d8b4c7aa66 --type worker_done --subject \\\"L2-MODULE review A1/A2/A3/A5 applied: HEAD 23e2da2 on master 0a9d0d4; suite 1731 passed / 0 failed; screen-config smoke committed; set_lots + test\\\" --body \\\"I rebased l2-vx-second-fw"
+  },
+  {
+   "line": 2171,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'realised' with non-explore date(s) ['2013-05-20', '2015-04-06', '2015-07-22', '2016-08-17', '2017-12-26']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/pickerel && orca-ide orchestration send --from term_0e9184ae77289786590975d8b4c7aa66 --type worker_done --subject \\\"L2-MODULE review A1/A2/A3/A5 applied: HEAD 23e2da2 on master 0a9d0d4; suite 1731 passed / 0 failed; screen-config smoke commit"
+  }
+ ],
+ "ts": "2026-11-23T01:40:22+00:00"
+}

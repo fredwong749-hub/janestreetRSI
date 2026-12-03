@@ -1,0 +1,53 @@
+{
+ "snapshot_id": "snap-20163b17e003",
+ "snapshot_created_at": "2026-11-15T09:12:44Z",
+ "code_sha": "993c9cd",
+ "tables": 13,
+ "rows_total": 909582600,
+ "quarantine_rows": 1220331,
+ "sources": {
+  "real": 10,
+  "assumed": 11
+ },
+ "hypotheses": {
+  "closed": 28,
+  "alive": 0,
+  "held": 1,
+  "blocked": 0,
+  "N": 0
+ },
+ "ledger": {
+  "head_seq": 161,
+  "head_hash": "cf17af21638d8e9255dcd71c24ad29f278627289993e2d8fe91a1b80d0e3d68d",
+  "chain_ok": true
+ },
+ "latest_audit": {
+  "file": "2026-11-15_master-993c9cd_all_frozen-0c335a1.json",
+  "ts": "2026-11-15T10:34:55Z",
+  "components": {
+   "A": {
+    "pass": 14,
+    "total": 14
+   },
+   "B": {
+    "pass": 13,
+    "total": 13
+   },
+   "C": {
+    "pass": 12,
+    "total": 12
+   },
+   "D": {
+    "pass": 2,
+    "total": 14
+   }
+  }
+ },
+ "jobs_running": 1,
+ "banners": [
+  "All PnL is UNVALIDATED (player side).",
+  "28 hypotheses closed, 0 scored trials, N = 0.",
+  "No model has passed Gate 0.",
+  "Toy strategies are the only engine runs."
+ ]
+}

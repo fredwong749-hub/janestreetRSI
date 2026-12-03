@@ -1,0 +1,45 @@
+{
+  "id": "v011",
+  "parent": "v001",
+  "title": "Overnight gap split at the cutoff: the E-mini move already made between the 16:00 cash close and 20:00 enters squared, v001's trailing mean forecasts only the part still to come",
+  "hypothesis": "The gap label runs from D's 16:00 cash close to D+1's 09:30 bar close, and the forecast is made at 20:00, four hours into that window. The S&P futures trade through those hours (after-hours earnings and company news, remarks after the close, Asian sessions opening; variance follows the arrival of information, Andersen & Bollerslev 1998, French & Roll 1986), so part of tomorrow's gap has already happened and is visible at the cutoff: g_known = ln(ES at the cutoff / ES at the cash close). Writing the gap as g_known + g_rest with E[g_rest | cutoff] about 0, the conditional mean of gap2 is g_known^2 + E[g_rest^2]: a move that has already happened enters as its square, not as one more draw averaged into a variance. v001 forecasts the whole gap by the trailing 22-session mean of gap2, so it ignores the evening move entirely: after an evening in which the futures have moved by several times the typical gap it still forecasts a typical gap (a large QLIKE under-forecast), and on every other evening it carries the average evening share as if it were still uncertain. v011 replaces v001's gap rule by g_known(D)^2 plus the same trailing 22-session mean taken over the part that was unknown at each past cutoff, (g(s) - g_known(s-1))^2. One change, h_gap only; h_rth is v001's byte for byte. No fitted constant. This is not v003's idea (v003 used the evening's realised activity as a regime signal for the next session's h_rth, scaled by explore-fitted constants); here the evening return is a component of the gap label itself, and the decomposition needs no constant. It also differs from v009 (gap level rescaled by the day forecast).",
+  "changes": [
+    {
+      "what": "new read stage evening_es: per session S of the last 23 (D and the 22 before it), g_known(S) = ln(close of the last ES.c.0 bar labelled before 20:00 ET / close of the ES.c.0 bar one minute before S's scheduled cash close), same contract as the reference bar; NaN when the reference bar or every later bar is missing; plus the signed SPX gap g(S) = ln(P_0(S) / previous cash close) from v001's session_labels on the same window. New last stage gap_split: h_gap = g_known(D)^2 + mean over the last 22 sessions s of (g(s) - g_known(s-1))^2, a missing g_known counted as 0; h_rth = predict.h_rth; it reports gap_v001 (the parent's h_gap), known2 and rest_mean",
+      "problem": "v001's h_gap is the trailing 22-session mean of gap2: it ignores the part of tomorrow's gap the futures have already moved between the 16:00 cash close and the 20:00 cutoff, under-forecasting the gap after a large evening move and keeping the average evening share as uncertainty on quiet evenings",
+      "expected_effect": "h_gap = known2 + rest_mean: far above the parent's after an evening move that is large relative to the typical gap (known2 of the order of or above gap_v001), slightly below the parent's on calm evenings (rest_mean below gap_v001 by about the average evening share of the gap); h_rth identical to the parent on every sample",
+      "how_to_check": "gap_split.h_gap equals gap_split.known2 + gap_split.rest_mean; gap_split.known2 equals evening_es.g_known_D squared; gap_split.gap_v001 equals the parent's predict.h_gap; gap_split.h_rth, load_rv, fit_har and predict identical to the parent's; on an expiry Friday (ES front series ends at 09:29) g_known_D is NaN and known2 is 0"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "event",
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.9,
+    "direction": "h_gap up by the squared evening move where the futures moved after the close (by a large factor on the few evenings with a big move), slightly down elsewhere (the evening share leaves the trailing variance term); no stratum condition; h_rth unchanged everywhere"
+  },
+  "smoke_dates": [
+    "2020-03-17",
+    "2020-03-16",
+    "2014-07-03",
+    "2015-09-18",
+    "2015-09-01",
+    "2020-01-29",
+    "2021-07-22",
+    "2013-02-08"
+  ],
+  "created": "2026-11-19",
+  "author": "RSI-ROUND-010 (Opus worker, task_05493b9cf4ee)",
+  "rules_revision": "H1.1",
+  "target": "h_gap",
+  "revision": "H1.1",
+  "constants": {
+    "inherited": 0,
+    "new": 0,
+    "pit": 5
+  },
+  "constants_detail": "inherited 0 (v001 has no fixed constant); new 0 (the gap split is an identity, the trailing window is v001's WINDOWS['gap'], the reference minute and the 20:00 bound are exchange / harness cutoff rules); pit 5 = v001's log-HAR (4 OLS coefficients) + Duan smearing for the carried h_rth, expanding window, weekly refit. No params.json. No option-chain read (the H1.1 PIT listing fix does not apply).",
+  "stochastic": false
+}

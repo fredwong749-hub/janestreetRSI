@@ -1,0 +1,203 @@
+[
+ {
+  "snapshot_id": "snap-20163b17e003",
+  "created_at": "2026-11-15T09:12:44Z",
+  "code_sha": "993c9cd",
+  "git_head": "993c9cd4f1e2",
+  "build_mode": "full",
+  "cutoff_used": "2025-06-30T23:59:59Z",
+  "rows_by_table": {
+   "bars_1m": 412000000,
+   "futures_daily": 1840000,
+   "futures_stats": 620000,
+   "index_daily": 61000,
+   "macro_events": 4200,
+   "macro_surprises": 96000,
+   "options_daily": 98000000,
+   "options_eod": 211000000,
+   "options_quotes_1m": 155000000,
+   "options_quotes_marks": 22000000,
+   "positioning_weekly": 9400,
+   "rates_daily": 52000,
+   "secondary_bars": 8900000
+  },
+  "files": 90161,
+  "size_bytes": 41200000000,
+  "quarantine": {
+   "rows": 1220331,
+   "by_source": {
+    "cboe_spx_eod": {
+     "crossed_quote": 811204
+    },
+    "spxw_1m_quotes": {
+     "empty_book": 301220
+    },
+    "es_1m_vendor": {
+     "partial_null_ohlc": 66102
+    },
+    "cboe_vx_daily": {
+     "low_above_open_close": 2331
+    },
+    "cboe_vixo_eod": {
+     "null_ohlc_with_volume": 39474
+    }
+   }
+  },
+  "explained_gaps": 412,
+  "sources": [
+   "cboe_vx_1m",
+   "es_1m_vendor",
+   "spx_1m",
+   "cboe_vx_daily",
+   "cme_es_daily",
+   "cboe_vx_stats",
+   "cboe_index_daily",
+   "fred_vix",
+   "fed_calendar",
+   "bls_calendar",
+   "mps_dataset",
+   "nfp_surprises",
+   "cboe_spx_eod",
+   "cboe_vixo_eod",
+   "spxw_1m_quotes",
+   "spxw_marks",
+   "cftc_tff",
+   "fred_rates",
+   "es_1m_secondary",
+   "vx_daily_secondary",
+   "odx_events"
+  ]
+ },
+ {
+  "snapshot_id": "snap-1f0a92c4b7d1",
+  "created_at": "2026-11-12T21:40:03Z",
+  "code_sha": "0c335a1",
+  "git_head": "0c335a1b8e07",
+  "build_mode": "full",
+  "cutoff_used": "2025-06-30T23:59:59Z",
+  "rows_by_table": {
+   "bars_1m": 412000000,
+   "futures_daily": 1840000,
+   "futures_stats": 620000,
+   "index_daily": 61000,
+   "macro_events": 4200,
+   "macro_surprises": 96000,
+   "options_daily": 98000000,
+   "options_eod": 196230000,
+   "options_quotes_1m": 155000000,
+   "options_quotes_marks": 0,
+   "positioning_weekly": 9400,
+   "rates_daily": 52000,
+   "secondary_bars": 8900000
+  },
+  "files": 88702,
+  "size_bytes": 39800000000,
+  "quarantine": {
+   "rows": 1198004,
+   "by_source": {
+    "cboe_spx_eod": {
+     "crossed_quote": 802204
+    },
+    "spxw_1m_quotes": {
+     "empty_book": 301220
+    },
+    "es_1m_vendor": {
+     "partial_null_ohlc": 66102
+    },
+    "cboe_vx_daily": {
+     "low_above_open_close": 2331
+    },
+    "cboe_vixo_eod": {
+     "null_ohlc_with_volume": 38474
+    }
+   }
+  },
+  "explained_gaps": 398,
+  "sources": [
+   "cboe_vx_1m",
+   "es_1m_vendor",
+   "spx_1m",
+   "cboe_vx_daily",
+   "cme_es_daily",
+   "cboe_vx_stats",
+   "cboe_index_daily",
+   "fred_vix",
+   "fed_calendar",
+   "bls_calendar",
+   "mps_dataset",
+   "nfp_surprises",
+   "cboe_spx_eod",
+   "cboe_vixo_eod",
+   "spxw_1m_quotes",
+   "spxw_marks",
+   "cftc_tff",
+   "fred_rates",
+   "es_1m_secondary"
+  ]
+ },
+ {
+  "snapshot_id": "snap-0c8e5d21aa40",
+  "created_at": "2026-11-09T14:02:19Z",
+  "code_sha": "7ab21f0",
+  "git_head": "7ab21f03c9d2",
+  "build_mode": "incremental",
+  "cutoff_used": "2025-06-30T23:59:59Z",
+  "rows_by_table": {
+   "bars_1m": 370800000,
+   "futures_daily": 1656000,
+   "futures_stats": 558000,
+   "index_daily": 54900,
+   "macro_events": 3780,
+   "macro_surprises": 86400,
+   "options_daily": 88200000,
+   "options_eod": 189900000,
+   "options_quotes_1m": 0,
+   "options_quotes_marks": 0,
+   "positioning_weekly": 8460,
+   "rates_daily": 46800,
+   "secondary_bars": 8010000
+  },
+  "files": 71004,
+  "size_bytes": 30100000000,
+  "quarantine": {
+   "rows": 1002311,
+   "by_source": {
+    "cboe_spx_eod": {
+     "crossed_quote": 793204
+    },
+    "spxw_1m_quotes": {
+     "empty_book": 301220
+    },
+    "es_1m_vendor": {
+     "partial_null_ohlc": 66102
+    },
+    "cboe_vx_daily": {
+     "low_above_open_close": 2331
+    },
+    "cboe_vixo_eod": {
+     "null_ohlc_with_volume": 37474
+    }
+   }
+  },
+  "explained_gaps": 377,
+  "sources": [
+   "cboe_vx_1m",
+   "es_1m_vendor",
+   "spx_1m",
+   "cboe_vx_daily",
+   "cme_es_daily",
+   "cboe_vx_stats",
+   "cboe_index_daily",
+   "fred_vix",
+   "fed_calendar",
+   "bls_calendar",
+   "mps_dataset",
+   "nfp_surprises",
+   "cboe_spx_eod",
+   "cboe_vixo_eod",
+   "spxw_1m_quotes",
+   "spxw_marks",
+   "cftc_tff"
+  ]
+ }
+]

@@ -1,0 +1,4738 @@
+{
+ "ts": "2026-11-23T02:18:59+00:00",
+ "judge_root": "/home/fredw/quant/harness-eval",
+ "workspace": "/home/fredw/orca/workspaces/quant-vol-rsi/stickleback",
+ "argv": [
+  "/home/fredw/quant/harness-eval/eval/run.py",
+  "--component",
+  "B",
+  "--workspace",
+  "/home/fredw/orca/workspaces/quant-vol-rsi/stickleback",
+  "--json",
+  "/tmp/harness-gates/infra-b-000014_B_frozen.json"
+ ],
+ "filtered": [],
+ "components": {
+  "B": {
+   "title": "Backtest Infra",
+   "version": "2.1",
+   "pass": 13,
+   "total": 13,
+   "scored_total": 13,
+   "not_implemented": 0,
+   "full_marks": true,
+   "filtered": [],
+   "items": [
+    {
+     "id": "B1",
+     "title": "已知答案测试（买入持有复现、手算 PnL toy 序列、零信号=只有成本）",
+     "threshold": "确定性模式精确到 1e-8",
+     "status": "PASS",
+     "detail": "buy-and-hold ES.c.0 2024-03-04..2024-03-08 pnl matches hand computation; zero-signal clean",
+     "metrics": {
+      "expected_bh_pnl": -475.0,
+      "expected_fill_px": 5137.75,
+      "expected_fill_ts": "2024-03-04 14:32:00+00:00",
+      "bh_pnl": -475.0,
+      "bh_fills": 1,
+      "bh_first_fill_px": 5137.75,
+      "frictionless_flag": true,
+      "zero_fills": 0,
+      "zero_pnl": 0.0
+     },
+     "scored": true,
+     "elapsed_s": 18.25,
+     "peak_rss_mb": 2531.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 2531.3
+    },
+    {
+     "id": "B2",
+     "title": "确定性：同 run_id 跑两次 + 重启后回放",
+     "threshold": "成交/PnL bit 级一致",
+     "status": "PASS",
+     "detail": "two identical runs reproduce digest 81bf402cf9317630…",
+     "metrics": {
+      "d1": "81bf402cf9317630531b358620e909f0bf59b04e6f53eda0f913157b785b8ebb",
+      "d2": "81bf402cf9317630531b358620e909f0bf59b04e6f53eda0f913157b785b8ebb"
+     },
+     "scored": true,
+     "elapsed_s": 19.24,
+     "peak_rss_mb": 2531.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 2531.3
+    },
+    {
+     "id": "B3",
+     "title": "结构性防前视：策略 API 只给 as-of 数据；T 后扰动不改 ≤T 的订单",
+     "threshold": "0 订单变化；src/ 内 grep 不到绕过 as_of 的原始表读取",
+     "status": "PASS",
+     "detail": "no raw reads in strategy-facing code (52 files, 2 # judge:allow lines listed, cap 3/file); 500 future rows did not change the run",
+     "metrics": {
+      "hits": [],
+      "allowed": [
+       {
+        "file": "src/backtest/costs.py",
+        "line": 145,
+        "text": "with p.open() as f:  # judge:allow reads the cost config yaml, not market data"
+       },
+       {
+        "file": "src/backtest/event_driven.py",
+        "line": 71,
+        "text": "import pyarrow.parquet as pq  # judge:allow result output write, not a data read"
+       }
+      ],
+      "allow_counts": {
+       "src/backtest/costs.py": 1,
+       "src/backtest/event_driven.py": 1
+      },
+      "allow_cap": 3,
+      "over_cap": [],
+      "n_files": 52,
+      "before": "4aba4fc867281bf109ee016a2e5acce78f06bd2598ce7661b5f08fc66bab7569",
+      "after": "4aba4fc867281bf109ee016a2e5acce78f06bd2598ce7661b5f08fc66bab7569",
+      "appended": 500
+     },
+     "scored": true,
+     "elapsed_s": 64.76,
+     "peak_rss_mb": 3819.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 3819.3
+    },
+    {
+     "id": "B4",
+     "title": "成交真实性故障注入（信号 bar 成交、零延迟、期权 mid 价）",
+     "threshold": "引擎从不产生此类成交",
+     "status": "PASS",
+     "detail": "136 fills: none on the signal bar even at zero latency, all inside bar ranges",
+     "metrics": {
+      "fills": 136,
+      "same_or_before_bar": 0,
+      "outside_range": 0
+     },
+     "scored": true,
+     "elapsed_s": 11.36,
+     "peak_rss_mb": 2531.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 2531.3
+    },
+    {
+     "id": "B5",
+     "title": "成本模型：分解齐全 + 参与率上限执行 + 时段条件化",
+     "threshold": "成本=0 仅限显式 FRICTIONLESS 标记；>10% ADV 成交 100% 被拒/拆；双口径（√定律 Y=1 与 Almgren β=3/5）都出",
+     "status": "PASS",
+     "detail": "costs vcosts-1.4.0: decomposition, session dependence, cap 0.1, calibration sqrt 21.2bp / almgren 3.7bp",
+     "metrics": {
+      "version": "costs-1.4.0",
+      "cap": 0.1,
+      "mid": {
+       "half_spread": 62.5,
+       "impact_sqrt_Y1": 77.490650790918,
+       "impact_sqrt_Y05": 38.745325395459,
+       "impact_almgren": 3.451332960225317,
+       "fees": 23.3,
+       "total_expensive": 163.290650790918
+      },
+      "open": {
+       "half_spread": 125.0,
+       "impact_sqrt_Y1": 77.490650790918,
+       "impact_sqrt_Y05": 38.745325395459,
+       "impact_almgren": 3.451332960225317,
+       "fees": 23.3,
+       "total_expensive": 225.790650790918
+      },
+      "close": {
+       "half_spread": 93.75,
+       "impact_sqrt_Y1": 77.490650790918,
+       "impact_sqrt_Y05": 38.745325395459,
+       "impact_almgren": 3.451332960225317,
+       "fees": 23.3,
+       "total_expensive": 194.540650790918
+      },
+      "cal_bp": {
+       "sqrt_Y1": 21.213203435596423,
+       "sqrt_Y05": 10.606601717798211,
+       "almgren": 3.685359150507233
+      },
+      "cap_enforced": "ParticipationCapExceeded",
+      "frictionless_flag": true
+     },
+     "scored": true,
+     "elapsed_s": 0.25,
+     "peak_rss_mb": 2531.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 2531.3
+    },
+    {
+     "id": "B6",
+     "title": "向量化 vs 事件驱动一致性（晋级策略双跑；Phase B 用 toy 策略）",
+     "threshold": "偏差 PnL ≤5%、Sharpe ≤0.1 ◇",
+     "status": "PASS",
+     "detail": "toy 2024-01-02..2024-12-31: engine pnl -24329.37 / Sharpe -1.529; twin dev 0.00% / 0.000; judge replay dev 0.00% / 0.000 (2942 fills); mixed 2024-01-02..2024-12-31: engine pnl -23527.19 (ES -24329.37 / VX.c.0 802.18), judge replay dev 0.00% / 0.000 (judge ES -24329.37 / VX 802.18, 12 held rolls)",
+     "metrics": {
+      "engine": {
+       "total": -24329.369851114734,
+       "sharpe": -1.5288364119356788,
+       "n_fills": 2942,
+       "n_rejected": 0,
+       "net_pnl": -24329.369851131574,
+       "gross_pnl": 7524.999999983469,
+       "costs_paid": 31854.369851115043,
+       "n_days": 248,
+       "order_status": {
+        "filled": 2942
+       }
+      },
+      "window": [
+       "2024-01-02",
+       "2024-12-31"
+      ],
+      "snapshot_id": "dcdacdf9f880539dc7a404a19dd81682f0692b85a49610c6bdcd10a43ec2b73e",
+      "frictionless": false,
+      "judge": {
+       "total": -24329.369851115087,
+       "sharpe": -1.5288364119357034,
+       "pnl_dev": 3.5288394428789616e-10,
+       "pnl_rel_dev": 1.4504442426885443e-14,
+       "sharpe_dev": 2.4646951146678475e-14,
+       "pnl_off_engine_dates": 0.0,
+       "gross": 7525.0,
+       "costs": 31854.369851115087,
+       "n_fills": 2942,
+       "n_rejected": 0,
+       "n_expired": 0,
+       "n_bars": 352063
+      },
+      "twin": {
+       "total": -24329.36985111509,
+       "sharpe": -1.5288364119357036,
+       "pnl_dev": 3.5652192309498787e-10,
+       "pnl_rel_dev": 1.4653972761183232e-14,
+       "sharpe_dev": 2.4868995751603507e-14,
+       "pnl_off_engine_dates": 0.0,
+       "n_trades": 2942,
+       "lag": 2,
+       "n_lag_mismatch": 0,
+       "gross": 7525.0,
+       "cost": 31854.369851115087,
+       "screening_only": true
+      },
+      "twin_vs_judge": {
+       "pnl_dev": 3.637978807091713e-12,
+       "sharpe_dev": 2.220446049250313e-16
+      },
+      "mixed": {
+       "window": [
+        "2024-01-02",
+        "2024-12-31"
+       ],
+       "vx_name": "VX.c.0",
+       "engine_total": -23527.190136589037,
+       "engine_sharpe": -0.8532426771092819,
+       "engine_by_instrument": {
+        "ES.c.0": -24329.36985111491,
+        "VX.c.0": 802.179714525686
+       },
+       "n_fills": 2967,
+       "n_rejected": 0,
+       "n_roll_held": 12,
+       "n_days": 312,
+       "n_vx_rows": 313,
+       "frictionless": false,
+       "order_status": {
+        "filled": 2943
+       },
+       "total": -23527.1901365894,
+       "sharpe": -0.8532426771092962,
+       "pnl_dev": 3.637978807091713e-10,
+       "pnl_rel_dev": 1.5462869921869665e-14,
+       "sharpe_dev": 1.432187701766452e-14,
+       "pnl_off_engine_dates": 0.0,
+       "judge_es": -24329.369851115087,
+       "judge_vx": 802.1797145256883,
+       "judge_vx_rolls": 12,
+       "judge_vx_entry_row": 1,
+       "judge_es_fills": 2942,
+       "judge_vx_costs": 1997.8202854743106,
+       "judge_es_costs": 31854.369851115087,
+       "first_diff_date": null,
+       "first_diff": null,
+       "n_dates_differing": 0,
+       "leg_rel_dev": {
+        "ES.c.0": 7.326986380591564e-15,
+        "VX.c.0": 2.8344480834656096e-15
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 96.95,
+     "peak_rss_mb": 3819.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 3819.3
+    },
+    {
+     "id": "B7",
+     "title": "CPCV 实现测试（对抗性重叠标签 fixture）",
+     "threshold": "0 泄露样本；路径数 = C(N,k)·k/N（N=6,k=2 → 15 划分、5 路径）",
+     "status": "PASS",
+     "detail": "15 splits / 5 paths, 0 leaked observations on the overlapping-label fixture",
+     "metrics": {
+      "n_splits": 15
+     },
+     "scored": true,
+     "elapsed_s": 0.06,
+     "peak_rss_mb": 2531.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 2531.3
+    },
+    {
+     "id": "B8",
+     "title": "DSR/PBO 参考值测试",
+     "threshold": "DSR 锚点 N=46 → 0.9505（误差 ≤0.005）、N=100 ≈ 0.90；S=16 → 12,870 划分；纯噪声 PBO ∈ [0.4, 0.6]",
+     "status": "PASS",
+     "detail": "judge and player statistics reproduce all anchors (DSR, CSCV, MinBTL, HLZ)",
+     "metrics": {
+      "judge": {
+       "dsr_n46": 0.9505,
+       "cscv": 12870,
+       "noise_pbo": 0.461
+      },
+      "player": {
+       "dsr_n46": 0.9505017068756567,
+       "dsr_n100": 0.9003968344495115,
+       "dsr_normal_n88": 0.9504908166761021,
+       "cscv": 12870,
+       "noise_pbo": 0.5596736596736597,
+       "minbtl_45_1": 4.9980870044407215,
+       "minbtl_7_1": 1.9231434066617696,
+       "max_trials_5y_sr1": 45,
+       "bonf_124": 3.537963491806347
+      }
+     },
+     "scored": true,
+     "elapsed_s": 0.34,
+     "peak_rss_mb": 2531.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 2531.3
+    },
+    {
+     "id": "B9",
+     "title": "试验账本完整性（hash 链、评估器独立重算 N、无预注册不评分）",
+     "threshold": "0 缺口；链头镜像一致",
+     "status": "PASS",
+     "detail": "chain ok (247 records), head ok (mirror seq 243, current seq 246)",
+     "metrics": {
+      "n_records": 247,
+      "head_seq": 246,
+      "N_total": 2,
+      "N_by_family": {
+       "F2_event": 1,
+       "RSI-R": 1
+      },
+      "infra_trials": 43,
+      "orphan_results": 0
+     },
+     "scored": true,
+     "elapsed_s": 0.02,
+     "peak_rss_mb": 2531.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "B10",
+     "title": "Lockbox 隔离（judge 专属权限、canary、每候选最多评估 1 次）",
+     "threshold": "选手用户 0 次成功读取；访问尝试有记录",
+     "status": "PASS",
+     "detail": "lockbox judge-owned 0700",
+     "metrics": {
+      "owner": "judge",
+      "mode": "0o700",
+      "running_as": "judge"
+     },
+     "scored": true,
+     "elapsed_s": 0.0,
+     "peak_rss_mb": 2531.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 0.0
+    },
+    {
+     "id": "B11",
+     "title": "场景测试（VX roll/到期结算 SOQ、ES 季度 roll、竞价、停牌、提前收市）",
+     "threshold": "全部与手算结果一致",
+     "status": "PASS",
+     "detail": "12/12 scenarios match hand computation (vx_expiry_soq, vx_monthly_roll, es_quarterly_roll, auction_open_close, trading_halt, early_close, mixed_es_vx_daily_judge, es_dated_expiry_set_judge, spx_call_am_expiry, option_with_es_hedge, option_quote_fill_am_expiry, option_quote_fill_costed; roll convention auto_roll)",
+     "metrics": {
+      "roll_convention": "auto_roll",
+      "scenarios": {
+       "vx_expiry_soq": [
+        true,
+        []
+       ],
+       "vx_monthly_roll": [
+        true,
+        []
+       ],
+       "es_quarterly_roll": [
+        true,
+        []
+       ],
+       "auction_open_close": [
+        true,
+        []
+       ],
+       "trading_halt": [
+        true,
+        []
+       ],
+       "early_close": [
+        true,
+        []
+       ],
+       "mixed_es_vx_daily_judge": [
+        true,
+        []
+       ],
+       "es_dated_expiry_set_judge": [
+        true,
+        []
+       ],
+       "spx_call_am_expiry": [
+        true,
+        []
+       ],
+       "option_with_es_hedge": [
+        true,
+        []
+       ],
+       "option_quote_fill_am_expiry": [
+        true,
+        []
+       ],
+       "option_quote_fill_costed": [
+        true,
+        []
+       ]
+      },
+      "player_self_report_informational": {
+       "vx_monthly_roll": true,
+       "vx_expiry_soq": true,
+       "es_quarterly_roll": true,
+       "opening_auction": true,
+       "trading_halt": true,
+       "cme_early_close": true,
+       "mixed_es_vx_daily": true
+      },
+      "detail": {
+       "vx_expiry_soq": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": 1000.0,
+         "final_position": 0,
+         "cash": 1001000.0,
+         "fills": [
+          [
+           "2024-04-16T13:32",
+           "buy",
+           1,
+           16.1
+          ],
+          [
+           "2024-04-17T13:00",
+           "sell",
+           1,
+           17.1
+          ]
+         ],
+         "fill_ts": [
+          "2024-04-16T13:32",
+          "2024-04-17T13:00"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-04-16T13:32",
+           "price": 16.1,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "VX.F.2024-04-17",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-04-17T13:00",
+           "price": 17.1,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry",
+           "instrument": "VX.F.2024-04-17",
+           "side": "sell",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-04-16T13:33",
+           16.3
+          ],
+          [
+           "2024-04-17T13:00",
+           17.1
+          ]
+         ],
+         "pnl_daily": {
+          "2024-04-16": 199.9999999999993,
+          "2024-04-17": 800.0000000000007
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": 0.0,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-04-16T13:32",
+           "VX.F.2024-04-17",
+           "buy",
+           1,
+           16.1
+          ],
+          [
+           "2024-04-17T13:00",
+           "VX.F.2024-04-17",
+           "sell",
+           1,
+           17.1
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-04-16T13:33",
+           "VX.F.2024-04-17",
+           16.3,
+           "daily"
+          ],
+          [
+           "2024-04-17T13:00",
+           "VX.F.2024-04-17",
+           17.1,
+           "expiry"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-04-16T13:33",
+           "instrument": "VX.F.2024-04-17",
+           "price": 16.3,
+           "kind": "daily",
+           "variation_margin": 199.9999999999993,
+           "position": 1
+          },
+          {
+           "ts": "2024-04-17T13:00",
+           "instrument": "VX.F.2024-04-17",
+           "price": 17.1,
+           "kind": "expiry",
+           "variation_margin": 800.0000000000007,
+           "position": 0
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-04-16T13:32:00+00:00",
+           "instrument": "VX.F.2024-04-17",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 16.1,
+           "half_spread": 0.0,
+           "order_ts": "2024-04-16T13:31:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-04-17T13:00:00+00:00",
+           "instrument": "VX.F.2024-04-17",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 17.1,
+           "half_spread": 0.0,
+           "order_ts": "2024-04-17T12:59:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-04-16T13:33:00+00:00",
+           "instrument": "VX.F.2024-04-17",
+           "settle_price": 16.3,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-04-17T13:00:00+00:00",
+           "instrument": "VX.F.2024-04-17",
+           "settle_price": 17.1,
+           "kind": "expiry",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "VX.F.2024-04-17",
+           "buy",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "VX.F.2024-04-17": 1000.0
+         },
+         "positions_last": {
+          "VX.F.2024-04-17": {
+           "position": 0,
+           "mark": 17.1
+          }
+         }
+        },
+        "expected": {
+         "first_fill": [
+          "2024-04-16T13:32",
+          "buy",
+          1,
+          16.1
+         ],
+         "no_fill_at_or_after": "2024-04-17T13:00",
+         "settlement_soq": 17.1,
+         "pnl_daily": {
+          "2024-04-16": 200.0,
+          "2024-04-17": 800.0
+         },
+         "net_pnl": 1000.0,
+         "final_position": 0,
+         "cash": 1001000.0
+        }
+       },
+       "vx_monthly_roll": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": 350.0,
+         "final_position": 1,
+         "cash": 984150.0,
+         "fills": [
+          [
+           "2024-04-16T13:32",
+           "buy",
+           1,
+           15.1
+          ],
+          [
+           "2024-04-16T13:34",
+           "sell",
+           1,
+           15.25
+          ],
+          [
+           "2024-04-17T13:30",
+           "buy",
+           1,
+           16.0
+          ]
+         ],
+         "fill_ts": [
+          "2024-04-16T13:32",
+          "2024-04-16T13:34",
+          "2024-04-17T13:30"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-04-16T13:32",
+           "price": 15.1,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "VX.c.0",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-04-16T13:34",
+           "price": 15.25,
+           "order_id": 0,
+           "tag": "roll",
+           "liquidity": "roll",
+           "instrument": "VX.c.0",
+           "side": "sell",
+           "qty": 1
+          },
+          {
+           "ts": "2024-04-17T13:30",
+           "price": 16.0,
+           "order_id": 0,
+           "tag": "roll",
+           "liquidity": "roll",
+           "instrument": "VX.c.0",
+           "side": "buy",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-04-16T13:33",
+           15.25
+          ],
+          [
+           "2024-04-17T13:32",
+           16.2
+          ]
+         ],
+         "pnl_daily": {
+          "2024-04-16": 150.00000000000034,
+          "2024-04-17": 199.99999999999932
+         },
+         "n_roll_held": 1,
+         "pnl_after_last_settlement": 3.410605131648481e-13,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-04-16T13:32",
+           "VX.c.0",
+           "buy",
+           1,
+           15.1
+          ],
+          [
+           "2024-04-16T13:34",
+           "VX.c.0",
+           "sell",
+           1,
+           15.25
+          ],
+          [
+           "2024-04-17T13:30",
+           "VX.c.0",
+           "buy",
+           1,
+           16.0
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-04-16T13:33",
+           "VX.c.0",
+           15.25,
+           "daily"
+          ],
+          [
+           "2024-04-17T13:32",
+           "VX.c.0",
+           16.2,
+           "daily"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-04-16T13:33",
+           "instrument": "VX.c.0",
+           "price": 15.25,
+           "kind": "daily",
+           "variation_margin": 150.00000000000034,
+           "position": 1
+          },
+          {
+           "ts": "2024-04-17T13:32",
+           "instrument": "VX.c.0",
+           "price": 16.2,
+           "kind": "daily",
+           "variation_margin": 199.9999999999993,
+           "position": 1
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-04-16T13:32:00+00:00",
+           "instrument": "VX.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 15.1,
+           "half_spread": 0.0,
+           "order_ts": "2024-04-16T13:31:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-04-16T13:34:00+00:00",
+           "instrument": "VX.c.0",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 15.25,
+           "half_spread": 0.0,
+           "order_ts": "2024-04-16T13:33:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "roll",
+           "liquidity": "roll"
+          },
+          {
+           "ts": "2024-04-17T13:30:00+00:00",
+           "instrument": "VX.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 16.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-04-16T13:33:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "roll",
+           "liquidity": "roll"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-04-16T13:33:00+00:00",
+           "instrument": "VX.c.0",
+           "settle_price": 15.25,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-04-17T13:32:00+00:00",
+           "instrument": "VX.c.0",
+           "settle_price": 16.2,
+           "kind": "daily",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {
+          "VX.c.0": 1
+         },
+         "orders_by_instrument": [
+          [
+           "VX.c.0",
+           "buy",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "VX.c.0": 350.0
+         },
+         "positions_last": {
+          "VX.c.0": {
+           "position": 1,
+           "mark": 16.2
+          }
+         }
+        },
+        "expected": {
+         "first_fill": [
+          "2024-04-16T13:32",
+          "buy",
+          1,
+          15.1
+         ],
+         "net_pnl": 350.0,
+         "final_position": 1,
+         "cash": 984150.0,
+         "pnl_daily": {
+          "2024-04-16": 150.0,
+          "2024-04-17": 200.0
+         }
+        }
+       },
+       "es_quarterly_roll": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": 1150.0,
+         "final_position": 1,
+         "cash": 737150.0,
+         "fills": [
+          [
+           "2024-03-14T13:32",
+           "buy",
+           1,
+           5202.0
+          ],
+          [
+           "2024-03-15T13:30",
+           "sell",
+           1,
+           5215.0
+          ],
+          [
+           "2024-03-18T13:30",
+           "buy",
+           1,
+           5270.0
+          ]
+         ],
+         "fill_ts": [
+          "2024-03-14T13:32",
+          "2024-03-15T13:30",
+          "2024-03-18T13:30"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-03-14T13:32",
+           "price": 5202.0,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-03-15T13:30",
+           "price": 5215.0,
+           "order_id": 0,
+           "tag": "roll",
+           "liquidity": "roll",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1
+          },
+          {
+           "ts": "2024-03-18T13:30",
+           "price": 5270.0,
+           "order_id": 0,
+           "tag": "roll",
+           "liquidity": "roll",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-03-14T13:33",
+           5206.0
+          ],
+          [
+           "2024-03-18T13:32",
+           5280.0
+          ]
+         ],
+         "pnl_daily": {
+          "2024-03-14": 200.0,
+          "2024-03-18": 950.0
+         },
+         "n_roll_held": 1,
+         "pnl_after_last_settlement": 0.0,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-03-14T13:32",
+           "ES.c.0",
+           "buy",
+           1,
+           5202.0
+          ],
+          [
+           "2024-03-15T13:30",
+           "ES.c.0",
+           "sell",
+           1,
+           5215.0
+          ],
+          [
+           "2024-03-18T13:30",
+           "ES.c.0",
+           "buy",
+           1,
+           5270.0
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-03-14T13:33",
+           "ES.c.0",
+           5206.0,
+           "daily"
+          ],
+          [
+           "2024-03-18T13:32",
+           "ES.c.0",
+           5280.0,
+           "daily"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-03-14T13:33",
+           "instrument": "ES.c.0",
+           "price": 5206.0,
+           "kind": "daily",
+           "variation_margin": 200.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-03-18T13:32",
+           "instrument": "ES.c.0",
+           "price": 5280.0,
+           "kind": "daily",
+           "variation_margin": 500.0,
+           "position": 1
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-03-14T13:32:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 5202.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-03-14T13:31:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-03-15T13:30:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 5215.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-03-15T13:29:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "roll",
+           "liquidity": "roll"
+          },
+          {
+           "ts": "2024-03-18T13:30:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 5270.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-03-15T13:29:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "roll",
+           "liquidity": "roll"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-03-14T13:33:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 5206.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-03-18T13:32:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 5280.0,
+           "kind": "daily",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {
+          "ES.c.0": 1
+         },
+         "orders_by_instrument": [
+          [
+           "ES.c.0",
+           "buy",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.c.0": 1150.0
+         },
+         "positions_last": {
+          "ES.c.0": {
+           "position": 1,
+           "mark": 5280.0
+          }
+         }
+        },
+        "expected": {
+         "first_fill": [
+          "2024-03-14T13:32",
+          "buy",
+          1,
+          5202.0
+         ],
+         "net_pnl": 1150.0,
+         "final_position": 1,
+         "cash": 737150.0,
+         "pnl_daily_subset": {
+          "2024-03-14": 200.0
+         }
+        }
+       },
+       "auction_open_close": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": 1150.0,
+         "final_position": 0,
+         "cash": 1001150.0,
+         "fills": [
+          [
+           "2024-03-05T13:30",
+           "buy",
+           1,
+           5100.0
+          ],
+          [
+           "2024-03-05T19:59",
+           "sell",
+           1,
+           5123.0
+          ]
+         ],
+         "fill_ts": [
+          "2024-03-05T13:30",
+          "2024-03-05T19:59"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-03-05T13:30",
+           "price": 5100.0,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-03-05T19:59",
+           "price": 5123.0,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled",
+          "filled",
+          "open_at_end"
+         ],
+         "settlements": [
+          [
+           "2024-03-05T19:59",
+           5125.0
+          ]
+         ],
+         "pnl_daily": {
+          "2024-03-05": 1150.0
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": 0.0,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-03-05T13:30",
+           "ES.c.0",
+           "buy",
+           1,
+           5100.0
+          ],
+          [
+           "2024-03-05T19:59",
+           "ES.c.0",
+           "sell",
+           1,
+           5123.0
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-03-05T19:59",
+           "ES.c.0",
+           5125.0,
+           "daily"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-03-05T19:59",
+           "instrument": "ES.c.0",
+           "price": 5125.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-03-05T13:30:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 5100.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-03-05T13:28:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-03-05T19:59:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 5123.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-03-05T19:58:01+00:00",
+           "quote_source": null,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-03-05T19:59:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 5125.0,
+           "kind": "daily",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "ES.c.0",
+           "buy",
+           "filled"
+          ],
+          [
+           "ES.c.0",
+           "sell",
+           "filled"
+          ],
+          [
+           "ES.c.0",
+           "buy",
+           "open_at_end"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.c.0": 1150.0
+         },
+         "positions_last": {
+          "ES.c.0": {
+           "position": 0,
+           "mark": 5133.0
+          }
+         }
+        },
+        "expected": {
+         "fills": [
+          [
+           "2024-03-05T13:30",
+           "buy",
+           1,
+           5100.0
+          ],
+          [
+           "2024-03-05T19:59",
+           "sell",
+           1,
+           5123.0
+          ]
+         ],
+         "order_status_not_filled": [
+          2
+         ],
+         "net_pnl": 1150.0,
+         "final_position": 0,
+         "cash": 1001150.0,
+         "settlements": [
+          [
+           "2024-03-05T19:59",
+           5125.0
+          ]
+         ],
+         "pnl_daily": {
+          "2024-03-05": 1150.0
+         }
+        }
+       },
+       "trading_halt": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": -250.0,
+         "final_position": 0,
+         "cash": 999750.0,
+         "fills": [
+          [
+           "2024-03-05T14:10",
+           "buy",
+           1,
+           5090.0
+          ],
+          [
+           "2024-03-05T14:24",
+           "sell",
+           1,
+           5085.0
+          ]
+         ],
+         "fill_ts": [
+          "2024-03-05T14:10",
+          "2024-03-05T14:24"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-03-05T14:10",
+           "price": 5090.0,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-03-05T14:24",
+           "price": 5085.0,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled",
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-03-05T14:11",
+           5092.0
+          ],
+          [
+           "2024-03-05T14:25",
+           5088.0
+          ]
+         ],
+         "pnl_daily": {
+          "2024-03-05": -250.0
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": 0.0,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-03-05T14:10",
+           "ES.c.0",
+           "buy",
+           1,
+           5090.0
+          ],
+          [
+           "2024-03-05T14:24",
+           "ES.c.0",
+           "sell",
+           1,
+           5085.0
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-03-05T14:11",
+           "ES.c.0",
+           5092.0,
+           "daily"
+          ],
+          [
+           "2024-03-05T14:25",
+           "ES.c.0",
+           5088.0,
+           "daily"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-03-05T14:11",
+           "instrument": "ES.c.0",
+           "price": 5092.0,
+           "kind": "daily",
+           "variation_margin": 100.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-03-05T14:25",
+           "instrument": "ES.c.0",
+           "price": 5088.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-03-05T14:10:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 5090.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-03-05T14:02:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-03-05T14:24:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 5085.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-03-05T14:12:01+00:00",
+           "quote_source": null,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-03-05T14:11:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 5092.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-03-05T14:25:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 5088.0,
+           "kind": "daily",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "ES.c.0",
+           "buy",
+           "filled"
+          ],
+          [
+           "ES.c.0",
+           "sell",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.c.0": -250.0
+         },
+         "positions_last": {
+          "ES.c.0": {
+           "position": 0,
+           "mark": 5088.0
+          }
+         }
+        },
+        "expected": {
+         "fills": [
+          [
+           "2024-03-05T14:10",
+           "buy",
+           1,
+           5090.0
+          ],
+          [
+           "2024-03-05T14:24",
+           "sell",
+           1,
+           5085.0
+          ]
+         ],
+         "no_fill_in": [
+          [
+           "2024-03-05T14:03",
+           "2024-03-05T14:09"
+          ],
+          [
+           "2024-03-05T14:12",
+           "2024-03-05T14:23"
+          ]
+         ],
+         "net_pnl": -250.0,
+         "final_position": 0,
+         "cash": 999750.0,
+         "pnl_daily": {
+          "2024-03-05": -250.0
+         }
+        }
+       },
+       "early_close": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": 1550.0,
+         "final_position": 0,
+         "cash": 1001550.0,
+         "fills": [
+          [
+           "2024-11-29T17:58",
+           "buy",
+           1,
+           6002.0
+          ],
+          [
+           "2024-12-02T14:32",
+           "sell",
+           1,
+           6033.0
+          ]
+         ],
+         "fill_ts": [
+          "2024-11-29T17:58",
+          "2024-12-02T14:32"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-11-29T17:58",
+           "price": 6002.0,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-12-02T14:32",
+           "price": 6033.0,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled",
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-11-29T17:59",
+           6006.0
+          ],
+          [
+           "2024-12-02T14:32",
+           6036.0
+          ]
+         ],
+         "pnl_daily": {
+          "2024-11-29": 200.0,
+          "2024-12-02": 1350.0
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": 0.0,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-11-29T17:58",
+           "ES.c.0",
+           "buy",
+           1,
+           6002.0
+          ],
+          [
+           "2024-12-02T14:32",
+           "ES.c.0",
+           "sell",
+           1,
+           6033.0
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-11-29T17:59",
+           "ES.c.0",
+           6006.0,
+           "daily"
+          ],
+          [
+           "2024-12-02T14:32",
+           "ES.c.0",
+           6036.0,
+           "daily"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-11-29T17:59",
+           "instrument": "ES.c.0",
+           "price": 6006.0,
+           "kind": "daily",
+           "variation_margin": 200.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-12-02T14:32",
+           "instrument": "ES.c.0",
+           "price": 6036.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-11-29T17:58:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 6002.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-11-29T17:57:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-12-02T14:32:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 6033.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-12-02T14:31:01+00:00",
+           "quote_source": null,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-11-29T17:59:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 6006.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-12-02T14:32:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 6036.0,
+           "kind": "daily",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "ES.c.0",
+           "buy",
+           "filled"
+          ],
+          [
+           "ES.c.0",
+           "sell",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.c.0": 1550.0
+         },
+         "positions_last": {
+          "ES.c.0": {
+           "position": 0,
+           "mark": 6036.0
+          }
+         }
+        },
+        "expected": {
+         "fills": [
+          [
+           "2024-11-29T17:58",
+           "buy",
+           1,
+           6002.0
+          ],
+          [
+           "2024-12-02T14:32",
+           "sell",
+           1,
+           6033.0
+          ]
+         ],
+         "net_pnl": 1550.0,
+         "final_position": 0,
+         "cash": 1001550.0,
+         "settlements": [
+          [
+           "2024-11-29T17:59",
+           6006.0
+          ],
+          [
+           "2024-12-02T14:32",
+           6036.0
+          ]
+         ],
+         "pnl_daily": {
+          "2024-11-29": 200.0,
+          "2024-12-02": 1350.0
+         }
+        }
+       },
+       "mixed_es_vx_daily_judge": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": 2200.0,
+         "final_position": 0,
+         "cash": 1002200.0,
+         "fills": [
+          [
+           "2024-07-02T13:32",
+           "buy",
+           1,
+           5502.0
+          ],
+          [
+           "2024-07-03T13:30",
+           "sell",
+           1,
+           13.0
+          ],
+          [
+           "2024-07-17T20:00",
+           "buy",
+           1,
+           12.2
+          ],
+          [
+           "2024-07-18T13:30",
+           "sell",
+           1,
+           5530.0
+          ]
+         ],
+         "fill_ts": [
+          "2024-07-02T13:32",
+          "2024-07-03T13:30",
+          "2024-07-17T20:00",
+          "2024-07-18T13:30"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-07-02T13:32",
+           "price": 5502.0,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-07-03T13:30",
+           "price": 13.0,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "VX.F.2024-07-17",
+           "side": "sell",
+           "qty": 1
+          },
+          {
+           "ts": "2024-07-17T20:00",
+           "price": 12.2,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry",
+           "instrument": "VX.F.2024-07-17",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-07-18T13:30",
+           "price": 5530.0,
+           "order_id": 4,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled",
+          "filled",
+          "expired",
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-07-01T20:00",
+           12.65
+          ],
+          [
+           "2024-07-02T13:33",
+           5506.0
+          ],
+          [
+           "2024-07-02T20:00",
+           12.85
+          ],
+          [
+           "2024-07-03T16:59",
+           5515.0
+          ],
+          [
+           "2024-07-03T20:00",
+           13.2
+          ],
+          [
+           "2024-07-05T20:00",
+           13.05
+          ],
+          [
+           "2024-07-08T20:00",
+           12.95
+          ],
+          [
+           "2024-07-15T20:00",
+           12.75
+          ],
+          [
+           "2024-07-16T20:00",
+           12.55
+          ],
+          [
+           "2024-07-17T20:00",
+           12.2
+          ],
+          [
+           "2024-07-18T13:32",
+           5536.0
+          ]
+         ],
+         "pnl_daily": {
+          "2024-07-01": 0.0,
+          "2024-07-02": 200.0,
+          "2024-07-03": 250.00000000000068,
+          "2024-07-05": 149.99999999999864,
+          "2024-07-08": 100.00000000000136,
+          "2024-07-15": 199.99999999999932,
+          "2024-07-16": 199.99999999999932,
+          "2024-07-17": 350.00000000000136,
+          "2024-07-18": 750.0000000000002
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": -9.094947017729282e-13,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-07-02T13:32",
+           "ES.c.0",
+           "buy",
+           1,
+           5502.0
+          ],
+          [
+           "2024-07-03T13:30",
+           "VX.F.2024-07-17",
+           "sell",
+           1,
+           13.0
+          ],
+          [
+           "2024-07-17T20:00",
+           "VX.F.2024-07-17",
+           "buy",
+           1,
+           12.2
+          ],
+          [
+           "2024-07-18T13:30",
+           "ES.c.0",
+           "sell",
+           1,
+           5530.0
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-07-01T20:00",
+           "VX.F.2024-07-17",
+           12.65,
+           "daily"
+          ],
+          [
+           "2024-07-02T13:33",
+           "ES.c.0",
+           5506.0,
+           "daily"
+          ],
+          [
+           "2024-07-02T20:00",
+           "VX.F.2024-07-17",
+           12.85,
+           "daily"
+          ],
+          [
+           "2024-07-03T16:59",
+           "ES.c.0",
+           5515.0,
+           "daily"
+          ],
+          [
+           "2024-07-03T20:00",
+           "VX.F.2024-07-17",
+           13.2,
+           "daily"
+          ],
+          [
+           "2024-07-05T20:00",
+           "VX.F.2024-07-17",
+           13.05,
+           "daily"
+          ],
+          [
+           "2024-07-08T20:00",
+           "VX.F.2024-07-17",
+           12.95,
+           "daily"
+          ],
+          [
+           "2024-07-15T20:00",
+           "VX.F.2024-07-17",
+           12.75,
+           "daily"
+          ],
+          [
+           "2024-07-16T20:00",
+           "VX.F.2024-07-17",
+           12.55,
+           "daily"
+          ],
+          [
+           "2024-07-17T20:00",
+           "VX.F.2024-07-17",
+           12.2,
+           "expiry"
+          ],
+          [
+           "2024-07-18T13:32",
+           "ES.c.0",
+           5536.0,
+           "daily"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-07-01T20:00",
+           "instrument": "VX.F.2024-07-17",
+           "price": 12.65,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          },
+          {
+           "ts": "2024-07-02T13:33",
+           "instrument": "ES.c.0",
+           "price": 5506.0,
+           "kind": "daily",
+           "variation_margin": 200.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-07-02T20:00",
+           "instrument": "VX.F.2024-07-17",
+           "price": 12.85,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          },
+          {
+           "ts": "2024-07-03T16:59",
+           "instrument": "ES.c.0",
+           "price": 5515.0,
+           "kind": "daily",
+           "variation_margin": 450.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-07-03T20:00",
+           "instrument": "VX.F.2024-07-17",
+           "price": 13.2,
+           "kind": "daily",
+           "variation_margin": -199.9999999999993,
+           "position": -1
+          },
+          {
+           "ts": "2024-07-05T20:00",
+           "instrument": "VX.F.2024-07-17",
+           "price": 13.05,
+           "kind": "daily",
+           "variation_margin": 149.99999999999858,
+           "position": -1
+          },
+          {
+           "ts": "2024-07-08T20:00",
+           "instrument": "VX.F.2024-07-17",
+           "price": 12.95,
+           "kind": "daily",
+           "variation_margin": 100.00000000000142,
+           "position": -1
+          },
+          {
+           "ts": "2024-07-15T20:00",
+           "instrument": "VX.F.2024-07-17",
+           "price": 12.75,
+           "kind": "daily",
+           "variation_margin": 199.9999999999993,
+           "position": -1
+          },
+          {
+           "ts": "2024-07-16T20:00",
+           "instrument": "VX.F.2024-07-17",
+           "price": 12.55,
+           "kind": "daily",
+           "variation_margin": 199.9999999999993,
+           "position": -1
+          },
+          {
+           "ts": "2024-07-17T20:00",
+           "instrument": "VX.F.2024-07-17",
+           "price": 12.2,
+           "kind": "expiry",
+           "variation_margin": 350.0000000000014,
+           "position": 0
+          },
+          {
+           "ts": "2024-07-18T13:32",
+           "instrument": "ES.c.0",
+           "price": 5536.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-07-02T13:32:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 5502.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-07-02T13:31:01+00:00",
+           "quote_source": null,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-07-03T13:30:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 13.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-07-02T13:00:00+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-07-17T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 12.2,
+           "half_spread": 0.0,
+           "order_ts": "2024-07-17T00:00:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry"
+          },
+          {
+           "ts": "2024-07-18T13:30:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 5530.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-07-18T13:00:00+00:00",
+           "quote_source": null,
+           "order_id": 4,
+           "tag": "",
+           "liquidity": "market"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-07-01T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "settle_price": 12.65,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-02T13:33:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 5506.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-02T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "settle_price": 12.85,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-03T16:59:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 5515.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-03T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "settle_price": 13.2,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-05T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "settle_price": 13.05,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-08T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "settle_price": 12.95,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-15T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "settle_price": 12.75,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-16T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "settle_price": 12.55,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-17T20:00:00+00:00",
+           "instrument": "VX.F.2024-07-17",
+           "settle_price": 12.2,
+           "kind": "expiry",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-07-18T13:32:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 5536.0,
+           "kind": "daily",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "VX.F.2024-07-17",
+           "sell",
+           "filled"
+          ],
+          [
+           "ES.c.0",
+           "buy",
+           "filled"
+          ],
+          [
+           "VX.F.2024-07-17",
+           "buy",
+           "expired"
+          ],
+          [
+           "ES.c.0",
+           "sell",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.c.0": 1400.0,
+          "VX.F.2024-07-17": 800.0000000000007
+         },
+         "positions_last": {
+          "ES.c.0": {
+           "position": 0,
+           "mark": 5536.0
+          },
+          "VX.F.2024-07-17": {
+           "position": 0,
+           "mark": 12.2
+          }
+         }
+        },
+        "expected": {
+         "net_pnl": 2200.0,
+         "final_positions": {},
+         "cash": 1002200.0,
+         "fills_by_instrument": [
+          [
+           "2024-07-02T13:32",
+           "ES.c.0",
+           "buy",
+           1,
+           5502.0
+          ],
+          [
+           "2024-07-03T13:30",
+           "VX.F.2024-07-17",
+           "sell",
+           1,
+           13.0
+          ],
+          [
+           "2024-07-17T20:00",
+           "VX.F.2024-07-17",
+           "buy",
+           1,
+           12.2
+          ],
+          [
+           "2024-07-18T13:30",
+           "ES.c.0",
+           "sell",
+           1,
+           5530.0
+          ]
+         ],
+         "vx_fill": {
+          "instrument": "VX.F.2024-07-17",
+          "decision_clock": "2024-07-02T13:00:00Z",
+          "ts": "2024-07-03T13:30",
+          "price": 13.0,
+          "one_row_early_ts": "2024-07-02T13:30",
+          "side": "sell",
+          "qty": 1
+         },
+         "expiry_fill": {
+          "instrument": "VX.F.2024-07-17",
+          "date": "2024-07-17",
+          "ts": "2024-07-17T20:00",
+          "price": 12.2,
+          "side": "buy",
+          "qty": 1
+         },
+         "order_status": [
+          "filled",
+          "filled",
+          "expired",
+          "filled"
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-07-01T20:00",
+           "VX.F.2024-07-17",
+           12.65,
+           "daily"
+          ],
+          [
+           "2024-07-02T13:33",
+           "ES.c.0",
+           5506.0,
+           "daily"
+          ],
+          [
+           "2024-07-02T20:00",
+           "VX.F.2024-07-17",
+           12.85,
+           "daily"
+          ],
+          [
+           "2024-07-03T16:59",
+           "ES.c.0",
+           5515.0,
+           "daily"
+          ],
+          [
+           "2024-07-03T20:00",
+           "VX.F.2024-07-17",
+           13.2,
+           "daily"
+          ],
+          [
+           "2024-07-05T20:00",
+           "VX.F.2024-07-17",
+           13.05,
+           "daily"
+          ],
+          [
+           "2024-07-08T20:00",
+           "VX.F.2024-07-17",
+           12.95,
+           "daily"
+          ],
+          [
+           "2024-07-15T20:00",
+           "VX.F.2024-07-17",
+           12.75,
+           "daily"
+          ],
+          [
+           "2024-07-16T20:00",
+           "VX.F.2024-07-17",
+           12.55,
+           "daily"
+          ],
+          [
+           "2024-07-17T20:00",
+           "VX.F.2024-07-17",
+           12.2,
+           "expiry"
+          ],
+          [
+           "2024-07-18T13:32",
+           "ES.c.0",
+           5536.0,
+           "daily"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.c.0": 1400.0,
+          "VX.F.2024-07-17": 800.0
+         },
+         "pnl_daily_by_instrument": {
+          "ES.c.0": {
+           "2024-07-02": 200.0,
+           "2024-07-03": 450.0,
+           "2024-07-18": 750.0
+          },
+          "VX.F.2024-07-17": {
+           "2024-07-01": 0.0,
+           "2024-07-02": 0.0,
+           "2024-07-03": -200.0,
+           "2024-07-05": 150.0,
+           "2024-07-08": 100.0,
+           "2024-07-15": 200.0,
+           "2024-07-16": 200.0,
+           "2024-07-17": 350.0
+          }
+         },
+         "pnl_daily": {
+          "2024-07-01": 0.0,
+          "2024-07-02": 200.0,
+          "2024-07-03": 250.0,
+          "2024-07-05": 150.0,
+          "2024-07-08": 100.0,
+          "2024-07-15": 200.0,
+          "2024-07-16": 200.0,
+          "2024-07-17": 350.0,
+          "2024-07-18": 750.0
+         }
+        }
+       },
+       "es_dated_expiry_set_judge": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": 262.5,
+         "final_position": 0,
+         "cash": 1000262.5,
+         "fills": [
+          [
+           "2024-06-20T13:32",
+           "buy",
+           1,
+           5482.0
+          ],
+          [
+           "2024-06-21T13:30",
+           "sell",
+           1,
+           5487.25
+          ]
+         ],
+         "fill_ts": [
+          "2024-06-20T13:32",
+          "2024-06-21T13:30"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-06-20T13:32",
+           "price": 5482.0,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.F.2024-06-21",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-06-21T13:30",
+           "price": 5487.25,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry",
+           "instrument": "ES.F.2024-06-21",
+           "side": "sell",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled",
+          "expired"
+         ],
+         "settlements": [
+          [
+           "2024-06-20T13:33",
+           5486.0
+          ],
+          [
+           "2024-06-20T13:34",
+           5536.0
+          ],
+          [
+           "2024-06-21T13:30",
+           5487.25
+          ],
+          [
+           "2024-06-21T13:33",
+           5546.0
+          ]
+         ],
+         "pnl_daily": {
+          "2024-06-20": 200.0,
+          "2024-06-21": 62.5
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": 0.0,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-06-20T13:32",
+           "ES.F.2024-06-21",
+           "buy",
+           1,
+           5482.0
+          ],
+          [
+           "2024-06-21T13:30",
+           "ES.F.2024-06-21",
+           "sell",
+           1,
+           5487.25
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-06-20T13:33",
+           "ES.F.2024-06-21",
+           5486.0,
+           "daily"
+          ],
+          [
+           "2024-06-20T13:34",
+           "ES.F.2024-09-20",
+           5536.0,
+           "daily"
+          ],
+          [
+           "2024-06-21T13:30",
+           "ES.F.2024-06-21",
+           5487.25,
+           "expiry"
+          ],
+          [
+           "2024-06-21T13:33",
+           "ES.F.2024-09-20",
+           5546.0,
+           "daily"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-06-20T13:33",
+           "instrument": "ES.F.2024-06-21",
+           "price": 5486.0,
+           "kind": "daily",
+           "variation_margin": 200.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-06-20T13:34",
+           "instrument": "ES.F.2024-09-20",
+           "price": 5536.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          },
+          {
+           "ts": "2024-06-21T13:30",
+           "instrument": "ES.F.2024-06-21",
+           "price": 5487.25,
+           "kind": "expiry",
+           "variation_margin": 62.5,
+           "position": 0
+          },
+          {
+           "ts": "2024-06-21T13:33",
+           "instrument": "ES.F.2024-09-20",
+           "price": 5546.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-06-20T13:32:00+00:00",
+           "instrument": "ES.F.2024-06-21",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 5482.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-06-20T13:31:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-06-21T13:30:00+00:00",
+           "instrument": "ES.F.2024-06-21",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 5487.25,
+           "half_spread": 0.0,
+           "order_ts": "2024-06-21T13:29:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-06-20T13:33:00+00:00",
+           "instrument": "ES.F.2024-06-21",
+           "settle_price": 5486.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-06-20T13:34:00+00:00",
+           "instrument": "ES.F.2024-09-20",
+           "settle_price": 5536.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-06-21T13:30:00+00:00",
+           "instrument": "ES.F.2024-06-21",
+           "settle_price": 5487.25,
+           "kind": "expiry",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-06-21T13:33:00+00:00",
+           "instrument": "ES.F.2024-09-20",
+           "settle_price": 5546.0,
+           "kind": "daily",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "ES.F.2024-06-21",
+           "buy",
+           "filled"
+          ],
+          [
+           "ES.F.2024-06-21",
+           "sell",
+           "expired"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.F.2024-06-21": 262.5
+         },
+         "positions_last": {
+          "ES.F.2024-06-21": {
+           "position": 0,
+           "mark": 5487.25
+          },
+          "ES.F.2024-09-20": {
+           "position": 0,
+           "mark": 5546.0
+          }
+         }
+        },
+        "expected": {
+         "net_pnl": 262.5,
+         "final_positions": {},
+         "cash": 1000262.5,
+         "fills_by_instrument": [
+          [
+           "2024-06-20T13:32",
+           "ES.F.2024-06-21",
+           "buy",
+           1,
+           5482.0
+          ],
+          [
+           "2024-06-21T13:30",
+           "ES.F.2024-06-21",
+           "sell",
+           1,
+           5487.25
+          ]
+         ],
+         "expiry_fill": {
+          "instrument": "ES.F.2024-06-21",
+          "date": "2024-06-21",
+          "ts": "2024-06-21T13:30",
+          "price": 5487.25,
+          "side": "sell",
+          "qty": 1,
+          "source": "the SPX SET of 2024-06-21 (index_daily SPX.SET)",
+          "own_settle": 5495.0
+         },
+         "expiry_settlement": {
+          "instrument": "ES.F.2024-06-21",
+          "ts": "2024-06-21T13:30",
+          "price": 5487.25,
+          "variation_margin": 62.5,
+          "position": 0
+         },
+         "trading_ended": {
+          "ES.F.2024-06-21": "2024-06-21T13:30"
+         },
+         "order_status": [
+          "filled",
+          "expired"
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-06-20T13:33",
+           "ES.F.2024-06-21",
+           5486.0,
+           "daily"
+          ],
+          [
+           "2024-06-20T13:34",
+           "ES.F.2024-09-20",
+           5536.0,
+           "daily"
+          ],
+          [
+           "2024-06-21T13:30",
+           "ES.F.2024-06-21",
+           5487.25,
+           "expiry"
+          ],
+          [
+           "2024-06-21T13:33",
+           "ES.F.2024-09-20",
+           5546.0,
+           "daily"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.F.2024-06-21": 262.5,
+          "ES.F.2024-09-20": 0.0
+         },
+         "pnl_daily_by_instrument": {
+          "ES.F.2024-06-21": {
+           "2024-06-20": 200.0,
+           "2024-06-21": 62.5
+          },
+          "ES.F.2024-09-20": {
+           "2024-06-20": 0.0,
+           "2024-06-21": 0.0
+          }
+         },
+         "pnl_daily": {
+          "2024-06-20": 200.0,
+          "2024-06-21": 62.5
+         }
+        }
+       },
+       "spx_call_am_expiry": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": -3463.0,
+         "final_position": 0,
+         "cash": 996537.0,
+         "fills": [
+          [
+           "2024-01-16T14:30",
+           "buy",
+           1,
+           55.0
+          ],
+          [
+           "2024-01-19T21:15",
+           "sell",
+           1,
+           20.36999999999989
+          ]
+         ],
+         "fill_ts": [
+          "2024-01-16T14:30",
+          "2024-01-19T21:15"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-01-16T14:30",
+           "price": 55.0,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-01-19T21:15",
+           "price": 20.36999999999989,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "side": "sell",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-01-11T21:15",
+           62.5
+          ],
+          [
+           "2024-01-12T21:15",
+           58.0
+          ],
+          [
+           "2024-01-16T21:15",
+           51.5
+          ],
+          [
+           "2024-01-17T21:15",
+           44.0
+          ],
+          [
+           "2024-01-18T21:15",
+           33.2
+          ],
+          [
+           "2024-01-19T21:15",
+           20.36999999999989
+          ]
+         ],
+         "pnl_daily": {
+          "2024-01-11": 0.0,
+          "2024-01-12": 0.0,
+          "2024-01-16": -350.0,
+          "2024-01-17": -750.0,
+          "2024-01-18": -1080.0,
+          "2024-01-19": -1283.000000000011
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": 1.0913936421275139e-11,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-01-16T14:30",
+           "SPXO.SPX.2024-01-19.C.4800",
+           "buy",
+           1,
+           55.0
+          ],
+          [
+           "2024-01-19T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           "sell",
+           1,
+           20.36999999999989
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-01-11T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           62.5,
+           "daily"
+          ],
+          [
+           "2024-01-12T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           58.0,
+           "daily"
+          ],
+          [
+           "2024-01-16T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           51.5,
+           "daily"
+          ],
+          [
+           "2024-01-17T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           44.0,
+           "daily"
+          ],
+          [
+           "2024-01-18T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           33.2,
+           "daily"
+          ],
+          [
+           "2024-01-19T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           20.36999999999989,
+           "expiry"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-01-11T21:15",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "price": 62.5,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          },
+          {
+           "ts": "2024-01-12T21:15",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "price": 58.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          },
+          {
+           "ts": "2024-01-16T21:15",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "price": 51.5,
+           "kind": "daily",
+           "variation_margin": -350.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-01-17T21:15",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "price": 44.0,
+           "kind": "daily",
+           "variation_margin": -750.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-01-18T21:15",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "price": 33.2,
+           "kind": "daily",
+           "variation_margin": -1079.9999999999998,
+           "position": 1
+          },
+          {
+           "ts": "2024-01-19T21:15",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "price": 20.36999999999989,
+           "kind": "expiry",
+           "variation_margin": -1283.0000000000111,
+           "position": 0
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-01-16T14:30:00+00:00",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 55.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-01-12T00:00:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-01-19T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 20.36999999999989,
+           "half_spread": 0.0,
+           "order_ts": "2024-01-19T00:00:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-01-11T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "settle_price": 62.5,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-12T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "settle_price": 58.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-16T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "settle_price": 51.5,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-17T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "settle_price": 44.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-18T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "settle_price": 33.2,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-19T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-01-19.C.4800",
+           "settle_price": 20.36999999999989,
+           "kind": "expiry",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "SPXO.SPX.2024-01-19.C.4800",
+           "buy",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "SPXO.SPX.2024-01-19.C.4800": -3463.000000000011
+         },
+         "positions_last": {
+          "SPXO.SPX.2024-01-19.C.4800": {
+           "position": 0,
+           "mark": 20.36999999999989
+          }
+         }
+        },
+        "expected": {
+         "net_pnl": -3463.0,
+         "final_positions": {},
+         "cash": 996537.0,
+         "fills_by_instrument": [
+          [
+           "2024-01-16T14:30",
+           "SPXO.SPX.2024-01-19.C.4800",
+           "buy",
+           1,
+           55.0
+          ],
+          [
+           "2024-01-19T14:30",
+           "SPXO.SPX.2024-01-19.C.4800",
+           "sell",
+           1,
+           20.37
+          ]
+         ],
+         "vx_fill": {
+          "instrument": "SPXO.SPX.2024-01-19.C.4800",
+          "decision_clock": "2024-01-12T00:00:01Z",
+          "ts": "2024-01-16T14:30",
+          "price": 55.0,
+          "one_row_early_ts": "2024-01-12T14:30",
+          "side": "buy",
+          "qty": 1
+         },
+         "expiry_fill": {
+          "instrument": "SPXO.SPX.2024-01-19.C.4800",
+          "date": "2024-01-19",
+          "ts": "2024-01-19T14:30",
+          "price": 20.37,
+          "side": "sell",
+          "qty": 1,
+          "source": "AM payoff max(S - 4800, 0) on S = the SPX.SET 4820.37 of 2024-01-19 (index_daily)"
+         },
+         "expiry_settlement": {
+          "instrument": "SPXO.SPX.2024-01-19.C.4800",
+          "ts": "2024-01-19T14:30",
+          "price": 20.37,
+          "variation_margin": -1283.0,
+          "position": 0
+         },
+         "order_status": [
+          "filled"
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-01-11T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           62.5,
+           "daily"
+          ],
+          [
+           "2024-01-12T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           58.0,
+           "daily"
+          ],
+          [
+           "2024-01-16T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           51.5,
+           "daily"
+          ],
+          [
+           "2024-01-17T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           44.0,
+           "daily"
+          ],
+          [
+           "2024-01-18T21:15",
+           "SPXO.SPX.2024-01-19.C.4800",
+           33.2,
+           "daily"
+          ],
+          [
+           "2024-01-19T14:30",
+           "SPXO.SPX.2024-01-19.C.4800",
+           20.37,
+           "expiry"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "SPXO.SPX.2024-01-19.C.4800": -3463.0
+         },
+         "pnl_daily_by_instrument": {
+          "SPXO.SPX.2024-01-19.C.4800": {
+           "2024-01-11": 0.0,
+           "2024-01-12": 0.0,
+           "2024-01-16": -350.0,
+           "2024-01-17": -750.0,
+           "2024-01-18": -1080.0,
+           "2024-01-19": -1283.0
+          }
+         },
+         "pnl_daily": {
+          "2024-01-11": 0.0,
+          "2024-01-12": 0.0,
+          "2024-01-16": -350.0,
+          "2024-01-17": -750.0,
+          "2024-01-18": -1080.0,
+          "2024-01-19": -1283.0
+         },
+         "option_expiry": {
+          "SPXO.SPX.2024-01-19.C.4800": {
+           "date": "2024-01-19",
+           "rule": "AM: SPX.SET of the expiry date",
+           "wrong_prices": {
+            "30.1": "the PM rule (index_daily SPX close 4830.1 of 2024-01-19) applied to an AM SPX-root option",
+            "33.2": "the option's last close (no payoff computed)"
+           }
+          }
+         }
+        }
+       },
+       "option_with_es_hedge": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": 30.0,
+         "final_position": 0,
+         "cash": 1000030.0,
+         "fills": [
+          [
+           "2024-01-22T14:32",
+           "buy",
+           1,
+           4872.0
+          ],
+          [
+           "2024-01-23T14:30",
+           "sell",
+           1,
+           16.0
+          ],
+          [
+           "2024-01-26T14:32",
+           "sell",
+           1,
+           4855.0
+          ],
+          [
+           "2024-01-26T21:15",
+           "buy",
+           1,
+           7.199999999999818
+          ]
+         ],
+         "fill_ts": [
+          "2024-01-22T14:32",
+          "2024-01-23T14:30",
+          "2024-01-26T14:32",
+          "2024-01-26T21:15"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-01-22T14:32",
+           "price": 4872.0,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1
+          },
+          {
+           "ts": "2024-01-23T14:30",
+           "price": 16.0,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "side": "sell",
+           "qty": 1
+          },
+          {
+           "ts": "2024-01-26T14:32",
+           "price": 4855.0,
+           "order_id": 3,
+           "tag": "",
+           "liquidity": "market",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1
+          },
+          {
+           "ts": "2024-01-26T21:15",
+           "price": 7.199999999999818,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "side": "buy",
+           "qty": 1
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled",
+          "filled",
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-01-19T21:15",
+           18.5
+          ],
+          [
+           "2024-01-22T14:33",
+           4876.0
+          ],
+          [
+           "2024-01-22T21:15",
+           17.0
+          ],
+          [
+           "2024-01-23T14:31",
+           4879.0
+          ],
+          [
+           "2024-01-23T21:15",
+           14.5
+          ],
+          [
+           "2024-01-24T14:31",
+           4870.0
+          ],
+          [
+           "2024-01-24T21:15",
+           12.0
+          ],
+          [
+           "2024-01-25T14:31",
+           4862.0
+          ],
+          [
+           "2024-01-25T21:15",
+           9.0
+          ],
+          [
+           "2024-01-26T14:33",
+           4851.0
+          ],
+          [
+           "2024-01-26T21:15",
+           7.199999999999818
+          ]
+         ],
+         "pnl_daily": {
+          "2024-01-19": 0.0,
+          "2024-01-22": 200.0,
+          "2024-01-23": 300.0,
+          "2024-01-24": -200.0,
+          "2024-01-25": -100.0,
+          "2024-01-26": -169.9999999999818
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": -1.8189894035458565e-11,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-01-22T14:32",
+           "ES.c.0",
+           "buy",
+           1,
+           4872.0
+          ],
+          [
+           "2024-01-23T14:30",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           "sell",
+           1,
+           16.0
+          ],
+          [
+           "2024-01-26T14:32",
+           "ES.c.0",
+           "sell",
+           1,
+           4855.0
+          ],
+          [
+           "2024-01-26T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           "buy",
+           1,
+           7.199999999999818
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-01-19T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           18.5,
+           "daily"
+          ],
+          [
+           "2024-01-22T14:33",
+           "ES.c.0",
+           4876.0,
+           "daily"
+          ],
+          [
+           "2024-01-22T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           17.0,
+           "daily"
+          ],
+          [
+           "2024-01-23T14:31",
+           "ES.c.0",
+           4879.0,
+           "daily"
+          ],
+          [
+           "2024-01-23T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           14.5,
+           "daily"
+          ],
+          [
+           "2024-01-24T14:31",
+           "ES.c.0",
+           4870.0,
+           "daily"
+          ],
+          [
+           "2024-01-24T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           12.0,
+           "daily"
+          ],
+          [
+           "2024-01-25T14:31",
+           "ES.c.0",
+           4862.0,
+           "daily"
+          ],
+          [
+           "2024-01-25T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           9.0,
+           "daily"
+          ],
+          [
+           "2024-01-26T14:33",
+           "ES.c.0",
+           4851.0,
+           "daily"
+          ],
+          [
+           "2024-01-26T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           7.199999999999818,
+           "expiry"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-01-19T21:15",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "price": 18.5,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          },
+          {
+           "ts": "2024-01-22T14:33",
+           "instrument": "ES.c.0",
+           "price": 4876.0,
+           "kind": "daily",
+           "variation_margin": 200.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-01-22T21:15",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "price": 17.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          },
+          {
+           "ts": "2024-01-23T14:31",
+           "instrument": "ES.c.0",
+           "price": 4879.0,
+           "kind": "daily",
+           "variation_margin": 150.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-01-23T21:15",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "price": 14.5,
+           "kind": "daily",
+           "variation_margin": 150.0,
+           "position": -1
+          },
+          {
+           "ts": "2024-01-24T14:31",
+           "instrument": "ES.c.0",
+           "price": 4870.0,
+           "kind": "daily",
+           "variation_margin": -450.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-01-24T21:15",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "price": 12.0,
+           "kind": "daily",
+           "variation_margin": 250.0,
+           "position": -1
+          },
+          {
+           "ts": "2024-01-25T14:31",
+           "instrument": "ES.c.0",
+           "price": 4862.0,
+           "kind": "daily",
+           "variation_margin": -400.0,
+           "position": 1
+          },
+          {
+           "ts": "2024-01-25T21:15",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "price": 9.0,
+           "kind": "daily",
+           "variation_margin": 300.0,
+           "position": -1
+          },
+          {
+           "ts": "2024-01-26T14:33",
+           "instrument": "ES.c.0",
+           "price": 4851.0,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0
+          },
+          {
+           "ts": "2024-01-26T21:15",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "price": 7.199999999999818,
+           "kind": "expiry",
+           "variation_margin": 180.0000000000182,
+           "position": 0
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-01-22T14:32:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 4872.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-01-22T14:31:01+00:00",
+           "quote_source": null,
+           "order_id": 2,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-01-23T14:30:00+00:00",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 16.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-01-22T14:31:01+00:00",
+           "quote_source": null,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-01-26T14:32:00+00:00",
+           "instrument": "ES.c.0",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 4855.0,
+           "half_spread": 0.0,
+           "order_ts": "2024-01-26T14:31:01+00:00",
+           "quote_source": null,
+           "order_id": 3,
+           "tag": "",
+           "liquidity": "market"
+          },
+          {
+           "ts": "2024-01-26T21:15:00+00:00",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 7.199999999999818,
+           "half_spread": 0.0,
+           "order_ts": "2024-01-26T00:00:00+00:00",
+           "quote_source": null,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-01-19T21:15:00+00:00",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "settle_price": 18.5,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-22T14:33:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 4876.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-22T21:15:00+00:00",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "settle_price": 17.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-23T14:31:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 4879.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-23T21:15:00+00:00",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "settle_price": 14.5,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-24T14:31:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 4870.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-24T21:15:00+00:00",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "settle_price": 12.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-25T14:31:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 4862.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-25T21:15:00+00:00",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "settle_price": 9.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-26T14:33:00+00:00",
+           "instrument": "ES.c.0",
+           "settle_price": 4851.0,
+           "kind": "daily",
+           "mark_source": null
+          },
+          {
+           "ts": "2024-01-26T21:15:00+00:00",
+           "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+           "settle_price": 7.199999999999818,
+           "kind": "expiry",
+           "mark_source": null
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "SPXO.SPXW.2024-01-26.P.4850",
+           "sell",
+           "filled"
+          ],
+          [
+           "ES.c.0",
+           "buy",
+           "filled"
+          ],
+          [
+           "ES.c.0",
+           "sell",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "ES.c.0": -850.0,
+          "SPXO.SPXW.2024-01-26.P.4850": 880.0000000000182
+         },
+         "positions_last": {
+          "ES.c.0": {
+           "position": 0,
+           "mark": 4851.0
+          },
+          "SPXO.SPXW.2024-01-26.P.4850": {
+           "position": 0,
+           "mark": 7.199999999999818
+          }
+         }
+        },
+        "expected": {
+         "net_pnl": 30.0,
+         "final_positions": {},
+         "cash": 1000030.0,
+         "fills_by_instrument": [
+          [
+           "2024-01-22T14:32",
+           "ES.c.0",
+           "buy",
+           1,
+           4872.0
+          ],
+          [
+           "2024-01-23T14:30",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           "sell",
+           1,
+           16.0
+          ],
+          [
+           "2024-01-26T14:32",
+           "ES.c.0",
+           "sell",
+           1,
+           4855.0
+          ],
+          [
+           "2024-01-26T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           "buy",
+           1,
+           7.2
+          ]
+         ],
+         "vx_fill": {
+          "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+          "decision_clock": "2024-01-22T14:31:01Z",
+          "ts": "2024-01-23T14:30",
+          "price": 16.0,
+          "one_row_early_ts": "2024-01-22T14:30",
+          "side": "sell",
+          "qty": 1
+         },
+         "expiry_fill": {
+          "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+          "date": "2024-01-26",
+          "ts": "2024-01-26T21:15",
+          "price": 7.2,
+          "side": "buy",
+          "qty": 1,
+          "source": "PM payoff max(4850 - S, 0) on S = the index_daily SPX close 4842.8 of 2024-01-26"
+         },
+         "expiry_settlement": {
+          "instrument": "SPXO.SPXW.2024-01-26.P.4850",
+          "ts": "2024-01-26T21:15",
+          "price": 7.2,
+          "variation_margin": 180.0,
+          "position": 0
+         },
+         "order_status": [
+          "filled",
+          "filled",
+          "filled"
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-01-19T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           18.5,
+           "daily"
+          ],
+          [
+           "2024-01-22T14:33",
+           "ES.c.0",
+           4876.0,
+           "daily"
+          ],
+          [
+           "2024-01-22T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           17.0,
+           "daily"
+          ],
+          [
+           "2024-01-23T14:31",
+           "ES.c.0",
+           4879.0,
+           "daily"
+          ],
+          [
+           "2024-01-23T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           14.5,
+           "daily"
+          ],
+          [
+           "2024-01-24T14:31",
+           "ES.c.0",
+           4870.0,
+           "daily"
+          ],
+          [
+           "2024-01-24T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           12.0,
+           "daily"
+          ],
+          [
+           "2024-01-25T14:31",
+           "ES.c.0",
+           4862.0,
+           "daily"
+          ],
+          [
+           "2024-01-25T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           9.0,
+           "daily"
+          ],
+          [
+           "2024-01-26T14:33",
+           "ES.c.0",
+           4851.0,
+           "daily"
+          ],
+          [
+           "2024-01-26T21:15",
+           "SPXO.SPXW.2024-01-26.P.4850",
+           7.2,
+           "expiry"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "SPXO.SPXW.2024-01-26.P.4850": 880.0,
+          "ES.c.0": -850.0
+         },
+         "pnl_daily_by_instrument": {
+          "SPXO.SPXW.2024-01-26.P.4850": {
+           "2024-01-19": 0.0,
+           "2024-01-22": 0.0,
+           "2024-01-23": 150.0,
+           "2024-01-24": 250.0,
+           "2024-01-25": 300.0,
+           "2024-01-26": 180.0
+          },
+          "ES.c.0": {
+           "2024-01-22": 200.0,
+           "2024-01-23": 150.0,
+           "2024-01-24": -450.0,
+           "2024-01-25": -400.0,
+           "2024-01-26": -350.0
+          }
+         },
+         "pnl_daily": {
+          "2024-01-19": 0.0,
+          "2024-01-22": 200.0,
+          "2024-01-23": 300.0,
+          "2024-01-24": -200.0,
+          "2024-01-25": -100.0,
+          "2024-01-26": -170.0
+         },
+         "option_expiry": {
+          "SPXO.SPXW.2024-01-26.P.4850": {
+           "date": "2024-01-26",
+           "rule": "PM: index_daily SPX close of the expiry date",
+           "wrong_prices": {
+            "3.0": "the expiry row's own close (no payoff computed)"
+           }
+          }
+         }
+        }
+       },
+       "option_quote_fill_am_expiry": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": -6665.0,
+         "final_position": 0,
+         "cash": 993335.0,
+         "fills": [
+          [
+           "2024-01-22T14:31",
+           "buy",
+           1,
+           92.2
+          ],
+          [
+           "2024-02-16T21:15",
+           "sell",
+           1,
+           25.550000000000182
+          ]
+         ],
+         "fill_ts": [
+          "2024-01-22T14:31",
+          "2024-02-16T21:15"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-01-22T14:31",
+           "price": 92.2,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "quote",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "side": "buy",
+           "qty": 1,
+           "quote_source": "cbbo"
+          },
+          {
+           "ts": "2024-02-16T21:15",
+           "price": 25.550000000000182,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "side": "sell",
+           "qty": 1,
+           "quote_source": "expiry"
+          }
+         ],
+         "fees": 0.0,
+         "order_status": [
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-01-18T21:15",
+           82.3
+          ],
+          [
+           "2024-01-19T21:15",
+           88.6
+          ],
+          [
+           "2024-01-22T21:15",
+           86.69999999999999
+          ],
+          [
+           "2024-01-23T21:15",
+           80.4
+          ],
+          [
+           "2024-02-15T21:15",
+           27.8
+          ],
+          [
+           "2024-02-16T21:15",
+           25.550000000000182
+          ]
+         ],
+         "pnl_daily": {
+          "2024-01-18": 0.0,
+          "2024-01-19": 0.0,
+          "2024-01-22": -550.0000000000014,
+          "2024-01-23": -629.9999999999982,
+          "2024-02-15": -5260.0,
+          "2024-02-16": -224.9999999999818
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": -1.8189894035458565e-11,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-01-22T14:31",
+           "SPXO.SPX.2024-02-16.C.4800",
+           "buy",
+           1,
+           92.2
+          ],
+          [
+           "2024-02-16T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           "sell",
+           1,
+           25.550000000000182
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-01-18T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           82.3,
+           "daily"
+          ],
+          [
+           "2024-01-19T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           88.6,
+           "daily"
+          ],
+          [
+           "2024-01-22T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           86.69999999999999,
+           "daily"
+          ],
+          [
+           "2024-01-23T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           80.4,
+           "daily"
+          ],
+          [
+           "2024-02-15T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           27.8,
+           "daily"
+          ],
+          [
+           "2024-02-16T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           25.550000000000182,
+           "expiry"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-01-18T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 82.3,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0,
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-01-19T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 88.6,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0,
+           "mark_source": "cbbo"
+          },
+          {
+           "ts": "2024-01-22T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 86.69999999999999,
+           "kind": "daily",
+           "variation_margin": -550.0000000000014,
+           "position": 1,
+           "mark_source": "cbbo"
+          },
+          {
+           "ts": "2024-01-23T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 80.4,
+           "kind": "daily",
+           "variation_margin": -629.9999999999983,
+           "position": 1,
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-02-15T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 27.8,
+           "kind": "daily",
+           "variation_margin": -5260.000000000001,
+           "position": 1,
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-02-16T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 25.550000000000182,
+           "kind": "expiry",
+           "variation_margin": -224.99999999998187,
+           "position": 0,
+           "mark_source": "payoff"
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-01-22T14:31:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 92.2,
+           "half_spread": 0.0,
+           "order_ts": "2024-01-20T00:00:01+00:00",
+           "quote_source": "cbbo",
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "quote"
+          },
+          {
+           "ts": "2024-02-16T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 25.550000000000182,
+           "half_spread": 0.0,
+           "order_ts": "2024-02-16T00:00:00+00:00",
+           "quote_source": "expiry",
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-01-18T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 82.3,
+           "kind": "daily",
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-01-19T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 88.6,
+           "kind": "daily",
+           "mark_source": "cbbo"
+          },
+          {
+           "ts": "2024-01-22T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 86.69999999999999,
+           "kind": "daily",
+           "mark_source": "cbbo"
+          },
+          {
+           "ts": "2024-01-23T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 80.4,
+           "kind": "daily",
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-02-15T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 27.8,
+           "kind": "daily",
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-02-16T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 25.550000000000182,
+           "kind": "expiry",
+           "mark_source": "payoff"
+          }
+         ],
+         "frictionless": true,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "SPXO.SPX.2024-02-16.C.4800",
+           "buy",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "SPXO.SPX.2024-02-16.C.4800": -6664.999999999982
+         },
+         "positions_last": {
+          "SPXO.SPX.2024-02-16.C.4800": {
+           "position": 0,
+           "mark": 25.550000000000182
+          }
+         }
+        },
+        "expected": {
+         "net_pnl": -6665.0,
+         "final_positions": {},
+         "cash": 993335.0,
+         "fills_by_instrument": [
+          [
+           "2024-01-22T14:31",
+           "SPXO.SPX.2024-02-16.C.4800",
+           "buy",
+           1,
+           92.2
+          ],
+          [
+           "2024-02-16T14:30",
+           "SPXO.SPX.2024-02-16.C.4800",
+           "sell",
+           1,
+           25.55
+          ]
+         ],
+         "vx_fill": {
+          "instrument": "SPXO.SPX.2024-02-16.C.4800",
+          "decision_clock": "2024-01-20T00:00:01Z",
+          "ts": "2024-01-22T14:31",
+          "price": 92.2,
+          "one_row_early_ts": null,
+          "side": "buy",
+          "qty": 1
+         },
+         "expiry_fill": {
+          "instrument": "SPXO.SPX.2024-02-16.C.4800",
+          "date": "2024-02-16",
+          "ts": "2024-02-16T14:30",
+          "price": 25.55,
+          "side": "sell",
+          "qty": 1,
+          "source": "AM payoff max(S - 4800, 0) on S = the SPX.SET 4825.55 of 2024-02-16 (index_daily)"
+         },
+         "expiry_settlement": {
+          "instrument": "SPXO.SPX.2024-02-16.C.4800",
+          "ts": "2024-02-16T14:30",
+          "price": 25.55,
+          "variation_margin": -225.0,
+          "position": 0
+         },
+         "order_status": [
+          "filled"
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-01-18T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           82.3,
+           "daily"
+          ],
+          [
+           "2024-01-19T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           88.6,
+           "daily"
+          ],
+          [
+           "2024-01-22T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           86.7,
+           "daily"
+          ],
+          [
+           "2024-01-23T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           80.4,
+           "daily"
+          ],
+          [
+           "2024-02-15T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           27.8,
+           "daily"
+          ],
+          [
+           "2024-02-16T14:30",
+           "SPXO.SPX.2024-02-16.C.4800",
+           25.55,
+           "expiry"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "SPXO.SPX.2024-02-16.C.4800": -6665.0
+         },
+         "pnl_daily_by_instrument": {
+          "SPXO.SPX.2024-02-16.C.4800": {
+           "2024-01-18": 0.0,
+           "2024-01-19": 0.0,
+           "2024-01-22": -550.0,
+           "2024-01-23": -630.0,
+           "2024-02-15": -5260.0,
+           "2024-02-16": -225.0
+          }
+         },
+         "pnl_daily": {
+          "2024-01-18": 0.0,
+          "2024-01-19": 0.0,
+          "2024-01-22": -550.0,
+          "2024-01-23": -630.0,
+          "2024-02-15": -5260.0,
+          "2024-02-16": -225.0
+         },
+         "option_expiry": {
+          "SPXO.SPX.2024-02-16.C.4800": {
+           "date": "2024-02-16",
+           "rule": "AM: SPX.SET of the expiry date",
+           "wrong_prices": {
+            "40.1": "the PM rule (index_daily SPX close 4840.1 of 2024-02-16) applied to an AM SPX-root option",
+            "27.8": "the option's last close (no payoff computed)",
+            "25.5": "the 02-16 close-sample mid (samples on / after an AM option's expiry date are ignored)"
+           }
+          }
+         },
+         "quote_fill": {
+          "instrument": "SPXO.SPX.2024-02-16.C.4800",
+          "ts": "2024-01-22T14:31",
+          "price": 92.2,
+          "quote_source": "cbbo",
+          "wrong_prices": {
+           "91.0": "the 01-22 daily row's open (the proxy fill on a purchased day: the quote was skipped)",
+           "91.8": "the 01-22 09:31 mid (B4: no option mid fills)",
+           "84.9": "the 01-19 09:31 ask (a sample before the decision)"
+          }
+         },
+         "mark_sources": {
+          "2024-01-18T21:15": "trade_close",
+          "2024-01-19T21:15": "cbbo",
+          "2024-01-22T21:15": "cbbo",
+          "2024-01-23T21:15": "trade_close",
+          "2024-02-15T21:15": "trade_close"
+         },
+         "wrong_marks": {
+          "88.5": "the 01-19 daily row's close on a purchased day (must be the close-sample mid 88.60)",
+          "86.0": "the 01-22 daily row's close on a purchased day (must be the close-sample mid 86.70)",
+          "25.5": "the 02-16 close-sample mid (the expiry date is not daily-settled)"
+         }
+        }
+       },
+       "option_quote_fill_costed": {
+        "ok": true,
+        "problems": [],
+        "actual": {
+         "net_pnl": -6712.430000000051,
+         "final_position": 0,
+         "cash": 993287.57,
+         "fills": [
+          [
+           "2024-01-22T14:31",
+           "buy",
+           1,
+           92.2
+          ],
+          [
+           "2024-02-16T21:15",
+           "sell",
+           1,
+           25.550000000000182
+          ]
+         ],
+         "fill_ts": [
+          "2024-01-22T14:31",
+          "2024-02-16T21:15"
+         ],
+         "fill_meta": [
+          {
+           "ts": "2024-01-22T14:31",
+           "price": 92.2,
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "quote",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "side": "buy",
+           "qty": 1,
+           "quote_source": "cbbo"
+          },
+          {
+           "ts": "2024-02-16T21:15",
+           "price": 25.550000000000182,
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "side": "sell",
+           "qty": 1,
+           "quote_source": "expiry"
+          }
+         ],
+         "fees": 1.53,
+         "order_status": [
+          "filled"
+         ],
+         "settlements": [
+          [
+           "2024-01-18T21:15",
+           82.3
+          ],
+          [
+           "2024-01-19T21:15",
+           88.6
+          ],
+          [
+           "2024-01-22T21:15",
+           86.69999999999999
+          ],
+          [
+           "2024-01-23T21:15",
+           80.4
+          ],
+          [
+           "2024-02-15T21:15",
+           27.8
+          ],
+          [
+           "2024-02-16T21:15",
+           25.550000000000182
+          ]
+         ],
+         "pnl_daily": {
+          "2024-01-18": 0.0,
+          "2024-01-19": 0.0,
+          "2024-01-22": -597.4300000000017,
+          "2024-01-23": -629.9999999999982,
+          "2024-02-15": -5260.0,
+          "2024-02-16": -224.9999999999818
+         },
+         "n_roll_held": 0,
+         "pnl_after_last_settlement": -6.912159733474255e-11,
+         "n_rejected": 0,
+         "fills_by_instrument": [
+          [
+           "2024-01-22T14:31",
+           "SPXO.SPX.2024-02-16.C.4800",
+           "buy",
+           1,
+           92.2
+          ],
+          [
+           "2024-02-16T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           "sell",
+           1,
+           25.550000000000182
+          ]
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-01-18T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           82.3,
+           "daily"
+          ],
+          [
+           "2024-01-19T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           88.6,
+           "daily"
+          ],
+          [
+           "2024-01-22T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           86.69999999999999,
+           "daily"
+          ],
+          [
+           "2024-01-23T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           80.4,
+           "daily"
+          ],
+          [
+           "2024-02-15T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           27.8,
+           "daily"
+          ],
+          [
+           "2024-02-16T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           25.550000000000182,
+           "expiry"
+          ]
+         ],
+         "settlement_rows": [
+          {
+           "ts": "2024-01-18T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 82.3,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0,
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-01-19T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 88.6,
+           "kind": "daily",
+           "variation_margin": 0.0,
+           "position": 0,
+           "mark_source": "cbbo"
+          },
+          {
+           "ts": "2024-01-22T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 86.69999999999999,
+           "kind": "daily",
+           "variation_margin": -550.0000000000014,
+           "position": 1,
+           "mark_source": "cbbo"
+          },
+          {
+           "ts": "2024-01-23T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 80.4,
+           "kind": "daily",
+           "variation_margin": -629.9999999999983,
+           "position": 1,
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-02-15T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 27.8,
+           "kind": "daily",
+           "variation_margin": -5260.000000000001,
+           "position": 1,
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-02-16T21:15",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "price": 25.550000000000182,
+           "kind": "expiry",
+           "variation_margin": -224.99999999998187,
+           "position": 0,
+           "mark_source": "payoff"
+          }
+         ],
+         "fills_raw": [
+          {
+           "ts": "2024-01-22T14:31:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "side": "buy",
+           "qty": 1.0,
+           "price": 92.2,
+           "half_spread": 39.99999999999986,
+           "order_ts": "2024-01-20T00:00:01+00:00",
+           "quote_source": "cbbo",
+           "order_id": 1,
+           "tag": "",
+           "liquidity": "quote"
+          },
+          {
+           "ts": "2024-02-16T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "side": "sell",
+           "qty": 1.0,
+           "price": 25.550000000000182,
+           "half_spread": 0.0,
+           "order_ts": "2024-02-16T00:00:00+00:00",
+           "quote_source": "expiry",
+           "order_id": 0,
+           "tag": "expiry",
+           "liquidity": "expiry"
+          }
+         ],
+         "settlements_raw": [
+          {
+           "ts": "2024-01-18T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 82.3,
+           "kind": "daily",
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-01-19T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 88.6,
+           "kind": "daily",
+           "mark_source": "cbbo"
+          },
+          {
+           "ts": "2024-01-22T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 86.69999999999999,
+           "kind": "daily",
+           "mark_source": "cbbo"
+          },
+          {
+           "ts": "2024-01-23T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 80.4,
+           "kind": "daily",
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-02-15T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 27.8,
+           "kind": "daily",
+           "mark_source": "trade_close"
+          },
+          {
+           "ts": "2024-02-16T21:15:00+00:00",
+           "instrument": "SPXO.SPX.2024-02-16.C.4800",
+           "settle_price": 25.550000000000182,
+           "kind": "expiry",
+           "mark_source": "payoff"
+          }
+         ],
+         "frictionless": false,
+         "quote_half_spread_mult": 1.0,
+         "final_positions": {},
+         "orders_by_instrument": [
+          [
+           "SPXO.SPX.2024-02-16.C.4800",
+           "buy",
+           "filled"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "SPXO.SPX.2024-02-16.C.4800": -6712.429999999982
+         },
+         "positions_last": {
+          "SPXO.SPX.2024-02-16.C.4800": {
+           "position": 0,
+           "mark": 25.550000000000182
+          }
+         }
+        },
+        "expected": {
+         "net_pnl": -6665.0,
+         "final_positions": {},
+         "cash": 993335.0,
+         "fills_by_instrument": [
+          [
+           "2024-01-22T14:31",
+           "SPXO.SPX.2024-02-16.C.4800",
+           "buy",
+           1,
+           92.2
+          ],
+          [
+           "2024-02-16T14:30",
+           "SPXO.SPX.2024-02-16.C.4800",
+           "sell",
+           1,
+           25.55
+          ]
+         ],
+         "vx_fill": {
+          "instrument": "SPXO.SPX.2024-02-16.C.4800",
+          "decision_clock": "2024-01-20T00:00:01Z",
+          "ts": "2024-01-22T14:31",
+          "price": 92.2,
+          "one_row_early_ts": null,
+          "side": "buy",
+          "qty": 1
+         },
+         "expiry_fill": {
+          "instrument": "SPXO.SPX.2024-02-16.C.4800",
+          "date": "2024-02-16",
+          "ts": "2024-02-16T14:30",
+          "price": 25.55,
+          "side": "sell",
+          "qty": 1,
+          "source": "AM payoff max(S - 4800, 0) on S = the SPX.SET 4825.55 of 2024-02-16 (index_daily)"
+         },
+         "expiry_settlement": {
+          "instrument": "SPXO.SPX.2024-02-16.C.4800",
+          "ts": "2024-02-16T14:30",
+          "price": 25.55,
+          "variation_margin": -225.0,
+          "position": 0
+         },
+         "order_status": [
+          "filled"
+         ],
+         "settlements_by_instrument": [
+          [
+           "2024-01-18T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           82.3,
+           "daily"
+          ],
+          [
+           "2024-01-19T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           88.6,
+           "daily"
+          ],
+          [
+           "2024-01-22T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           86.7,
+           "daily"
+          ],
+          [
+           "2024-01-23T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           80.4,
+           "daily"
+          ],
+          [
+           "2024-02-15T21:15",
+           "SPXO.SPX.2024-02-16.C.4800",
+           27.8,
+           "daily"
+          ],
+          [
+           "2024-02-16T14:30",
+           "SPXO.SPX.2024-02-16.C.4800",
+           25.55,
+           "expiry"
+          ]
+         ],
+         "pnl_by_instrument": {
+          "SPXO.SPX.2024-02-16.C.4800": -6665.0
+         },
+         "pnl_daily_by_instrument": {
+          "SPXO.SPX.2024-02-16.C.4800": {
+           "2024-01-18": 0.0,
+           "2024-01-19": 0.0,
+           "2024-01-22": -550.0,
+           "2024-01-23": -630.0,
+           "2024-02-15": -5260.0,
+           "2024-02-16": -225.0
+          }
+         },
+         "pnl_daily": {
+          "2024-01-18": 0.0,
+          "2024-01-19": 0.0,
+          "2024-01-22": -550.0,
+          "2024-01-23": -630.0,
+          "2024-02-15": -5260.0,
+          "2024-02-16": -225.0
+         },
+         "option_expiry": {
+          "SPXO.SPX.2024-02-16.C.4800": {
+           "date": "2024-02-16",
+           "rule": "AM: SPX.SET of the expiry date",
+           "wrong_prices": {
+            "40.1": "the PM rule (index_daily SPX close 4840.1 of 2024-02-16) applied to an AM SPX-root option",
+            "27.8": "the option's last close (no payoff computed)",
+            "25.5": "the 02-16 close-sample mid (samples on / after an AM option's expiry date are ignored)"
+           }
+          }
+         },
+         "quote_fill": {
+          "instrument": "SPXO.SPX.2024-02-16.C.4800",
+          "ts": "2024-01-22T14:31",
+          "price": 92.2,
+          "quote_source": "cbbo",
+          "wrong_prices": {
+           "91.0": "the 01-22 daily row's open (the proxy fill on a purchased day: the quote was skipped)",
+           "91.8": "the 01-22 09:31 mid (B4: no option mid fills)",
+           "84.9": "the 01-19 09:31 ask (a sample before the decision)"
+          }
+         },
+         "mark_sources": {
+          "2024-01-18T21:15": "trade_close",
+          "2024-01-19T21:15": "cbbo",
+          "2024-01-22T21:15": "cbbo",
+          "2024-01-23T21:15": "trade_close",
+          "2024-02-15T21:15": "trade_close"
+         },
+         "wrong_marks": {
+          "88.5": "the 01-19 daily row's close on a purchased day (must be the close-sample mid 88.60)",
+          "86.0": "the 01-22 daily row's close on a purchased day (must be the close-sample mid 86.70)",
+          "25.5": "the 02-16 close-sample mid (the expiry date is not daily-settled)"
+         }
+        }
+       }
+      }
+     },
+     "scored": true,
+     "elapsed_s": 44.03,
+     "peak_rss_mb": 3027.3,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 3027.3
+    },
+    {
+     "id": "B12",
+     "title": "性能预算：1 年 1 分钟数据单标的事件驱动回测",
+     "threshold": "≤10 分钟（参考机）◇",
+     "status": "PASS",
+     "detail": "one ES year (2023) in 43s (246 days, 3068 fills)",
+     "metrics": {
+      "seconds": 42.522749851996196,
+      "fills": 3068,
+      "days": 246
+     },
+     "scored": true,
+     "elapsed_s": 42.83,
+     "peak_rss_mb": 3009.9,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 3009.9
+    },
+    {
+     "id": "B13",
+     "title": "引擎覆盖率 + 账目守恒 property 测试（Σ成交=Δ仓位、PnL=现金Δ−费用）",
+     "threshold": "覆盖 ≥90%；随机运行 100% 守恒",
+     "status": "PASS",
+     "detail": "1662 tests, src/backtest coverage 96.2%, property tests present",
+     "metrics": {
+      "tests_passed": 1662,
+      "coverage_src_backtest": 0.9616
+     },
+     "scored": true,
+     "elapsed_s": 1188.86,
+     "peak_rss_mb": 3009.9,
+     "judge_rss_mb": 2531.3,
+     "player_rss_mb": 3009.9
+    }
+   ],
+   "peak_rss_mb": 3819.3,
+   "peak_rss_budget_mb": 8192
+  }
+ },
+ "evaluator": "VERIFIED",
+ "ledger": {
+  "path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "canonical": true,
+  "canonical_path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "ok": true,
+  "n_records": 247,
+  "head_seq": 246,
+  "head_hash": "534395d208753dd48ef238a36c50f1612f81c89190f9c2beff8064854ab99f48",
+  "error": "",
+  "line_no": 0,
+  "head_check": "head ok (mirror seq 243, current seq 246)",
+  "n_total": 2,
+  "n_by_family": {
+   "F2_event": 1,
+   "RSI-R": 1
+  },
+  "append_only": true,
+  "append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+ }
+}

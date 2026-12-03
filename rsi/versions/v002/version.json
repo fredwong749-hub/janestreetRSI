@@ -1,0 +1,45 @@
+{
+  "id": "v002",
+  "parent": "v001",
+  "title": "Log-linear HAR x IV2: next-session implied variance enters the forecast multiplicatively (weights fitted on explore)",
+  "hypothesis": "v001 reads only past realised variance, so it is blind to two things the D 16:00 option chain already prices: after a variance spike HAR's persistence keeps the forecast high while the option market prices the decay, and before a scheduled release (FOMC in particular) HAR sees nothing while the nearest-expiry implied variance carries the event premium. Both are disagreements by a factor, not by an amount: on explore, r-bar's whole gain over v001 sits in the two tails of ln(IV2/HAR) and is zero in the middle. A level blend with a fixed HAR weight (r-bar) moves the forecast only part of the way toward IV2 when the two disagree by a factor; the log-linear encompassing regression ln rv = a + b ln HAR + c ln IV2 (Christensen & Prabhala 1998) lets the forecast follow IV2 proportionally, and the explore fit gives IV2 the larger weight (about 0.65 in logs, HAR about 0.36, sum near 1, i.e. a geometric blend with a level correction for the variance risk premium and the overnight share).",
+  "changes": [
+    {
+      "what": "new read stage implied_var (r-bar's IV2 read, ruling R7, helpers verbatim; also reports store_rows) and new final stage combine: ln h_rth = lc_a + lc_har * fit_har.har_log + lc_iv * ln implied_var.iv2_cc + lc_smear (constants fitted once on explore by OLS + Duan smearing, params.json); v001's h_rth when there is no IV2; h_gap unchanged",
+      "problem": "v001 forecasts from realised variance only, so it misses the option market's forward-looking information: decay after spikes (HAR too high) and scheduled-event premia (HAR too low); the disagreement is multiplicative, so a level blend under-reacts in both tails",
+      "expected_effect": "ln(h_rth / v001) is about 0.65 * ln(iv2_cc / v001 h_rth) minus a near-constant level shift (about 0.3, the variance risk premium plus the overnight share of close-to-close IV2): down where IV2 is low relative to HAR (decay after spikes), up where IV2 exceeds HAR by more than that margin (high-IV2 days, event eves with a large one-session premium); every stratum changes; QLIKE gain concentrated in the two tails of ln(IV2/HAR)",
+      "how_to_check": "combine.ln_iv_over_har vs combine.ln_h_over_v001: same ordering, slope about 0.65, intercept about -0.3; combine.used_iv true exactly when implied_var.iv_method != no_chain (else h_rth == combine.h_v001); combine.h_v001 equals the parent's predict.h_rth; implied_var.iv2_cc equals the harness IV2 (close-to-close)"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "event",
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.95,
+    "direction": "toward IV2 in logs: down where IV2 is low relative to HAR (after spikes), up where IV2 exceeds HAR by more than the VRP/overnight margin (high-IV2 and large event-premium eves); unchanged only on no_chain days"
+  },
+  "smoke_dates": [
+    "2017-10-31",
+    "2018-04-10",
+    "2011-08-09",
+    "2018-03-05",
+    "2016-09-09",
+    "2014-08-12",
+    "2016-04-18",
+    "2016-03-01"
+  ],
+  "created": "2026-11-16",
+  "author": "RSI-ROUND-001",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 0,
+    "new": 4,
+    "pit": 5
+  },
+  "constants_detail": "new 4 = lc_a, lc_har, lc_iv, lc_smear (explore-fitted, RSI-ROUND-001); pit 5 = v001's log-HAR (4 OLS coefficients) + Duan smearing, expanding window, weekly refit (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

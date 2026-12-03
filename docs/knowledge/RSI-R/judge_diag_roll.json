@@ -1,0 +1,51 @@
+{
+ "k_quantile": 0.5,
+ "rolls": [
+  {
+   "inst": "ES.c.0",
+   "pos": -10,
+   "old_cid": 10571,
+   "new_cid": 21336,
+   "old_event_time": "2020-03-20 13:29:00+00:00",
+   "old_phase": "eth",
+   "new_event_time": "2020-03-22 22:00:00+00:00",
+   "new_phase": "eth",
+   "ok": true
+  },
+  {
+   "inst": "ES.c.0",
+   "pos": 1,
+   "old_cid": 19100,
+   "new_cid": 5482,
+   "old_event_time": "2020-12-18 14:29:00+00:00",
+   "old_phase": "eth",
+   "new_event_time": "2020-12-20 23:00:00+00:00",
+   "new_phase": "eth",
+   "ok": true
+  },
+  {
+   "inst": "ES.c.0",
+   "pos": 1,
+   "old_cid": 206299,
+   "new_cid": 95414,
+   "old_event_time": "2023-03-17 13:29:00+00:00",
+   "old_phase": "eth",
+   "new_event_time": "2023-03-19 22:00:00+00:00",
+   "new_phase": "eth",
+   "ok": true
+  },
+  {
+   "inst": "ES.c.0",
+   "pos": 1,
+   "old_cid": 95414,
+   "new_cid": 3445,
+   "old_event_time": "2023-06-16 13:30:00+00:00",
+   "old_phase": "closed",
+   "new_event_time": "2023-06-18 22:00:00+00:00",
+   "new_phase": "eth",
+   "ok": false,
+   "error": "NonTradablePhase: session phase 'closed' is not tradable"
+  }
+ ],
+ "error": "NonTradablePhase: session phase 'closed' is not tradable"
+}

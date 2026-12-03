@@ -1,0 +1,7 @@
+{
+  "_comment": "Fitted once on the explore zone by RSI-ROUND-001 from the parent's explore run (rsi/runs/r-bar/explore.jsonl, parent side = v001): OLS of ln rv_rth on [1, fit_har.har_log, ln implied_var.iv2_cc] over the 1194 explore samples with a finite IV2 (8 no_chain samples excluded); lc_smear = ln mean exp(OLS residual) (Duan 1983 smearing). 'bias' is absent as in v001 (Duan smearing on the HAR training residuals stays active in predict).",
+  "lc_a": -0.3473446572941209,
+  "lc_har": 0.3618767587081427,
+  "lc_iv": 0.6456638973273534,
+  "lc_smear": 0.185469846375573
+}

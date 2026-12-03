@@ -1,0 +1,45 @@
+{
+  "id": "v005",
+  "parent": "v002",
+  "title": "Expiry-clock term in v002's combine: a one-session straddle's per-session implied variance is read as richer than a multi-session straddle's",
+  "hypothesis": "v002 reads the option market's next-session variance as iv2_cc = w / tau, the ATM total variance of the nearest usable expiry divided by its NYSE-session clock tau, and maps it to the forecast with one intercept for every clock. But an option price carries, besides the variance it expects, a premium for the risk of the window it spans (variance and jump risk premia, Bakshi & Kapadia 2003; Pan 2002), and part of that premium is attached to the contract rather than spread evenly per session. Dividing by tau spreads that part over tau sessions; when the nearest expiry is one session away (tau = 1) it all lands on the next session. So, with a single intercept, v002 reads too much next-session variance from one-session straddles and too little from multi-session ones. Diagnosis on the parent's explore run: v002's log error ln(rv/h) is lower by a similar amount on tau = 1 days in each time half of explore, in each stratum (event, highvol, quiet), and inside and outside windows that contain non-session days, so it is not the weekend/holiday calendar effect v004 targeted. The fix gives combine a clock-dependent intercept (one new term, the indicator iv_tau == 1, with v002's HAR and IV2 weights kept verbatim): the forecast moves down on one-session-clock days and up on multi-session-clock days, by a factor, in every stratum.",
+  "changes": [
+    {
+      "what": "combine: ln h_rth = lc_a + lc_har * fit_har.har_log + lc_iv * ln implied_var.iv2_cc + lc_clock1 * 1(implied_var.iv_tau == 1) + lc_smear. lc_har and lc_iv are v002's verbatim; lc_a, lc_clock1 (about -0.18 in logs) and lc_smear are fitted once on explore on the v002-weighted residual (params.json). combine now also reports iv_tau, clock1, h_v002 (the parent's forecast) and clock_shift = ln(h_rth / h_v002). No IV2 (no_chain) -> v001's h_rth exactly as v002; h_gap unchanged.",
+      "problem": "v002 maps w / tau to the next session with one intercept for every expiry clock, so the contract-level premium in a one-session straddle is read entirely as next-session variance, while for multi-session straddles it is diluted over tau sessions: v002 is too high when the nearest expiry is one session away and too low when it is further out.",
+      "expected_effect": "Every day with a finite IV2 moves by a constant factor relative to v002: down by about 9 % (clock_shift about -0.09) when implied_var.iv_tau == 1, up by about 9 % (clock_shift about +0.08) when iv_tau >= 2; the ranking of days within each clock class is unchanged (same HAR and IV2 weights); no_chain days are unchanged. The change is in all three strata in proportion to their mix of one-session and multi-session clocks.",
+      "how_to_check": "combine.clock1 is true exactly when implied_var.iv_tau == 1; combine.clock_shift takes exactly two values on used_iv days, negative when clock1 is true and positive when false; combine.h_v002 equals the parent's combine.h_rth; on no_chain days (combine.used_iv false) h_rth equals combine.h_v001 and clock_shift is 0."
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "event",
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.95,
+    "direction": "down by a constant factor on days whose nearest usable expiry is one session away (iv_tau == 1), up by a constant factor when it is two or more sessions away; unchanged on no_chain days"
+  },
+  "smoke_dates": [
+    "2011-09-20",
+    "2019-05-09",
+    "2018-02-21",
+    "2018-10-23",
+    "2017-07-05",
+    "2015-12-30",
+    "2015-11-19",
+    "2016-04-18"
+  ],
+  "created": "2026-11-17",
+  "author": "RSI-ROUND-004",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 4,
+    "new": 3,
+    "pit": 5
+  },
+  "constants_detail": "inherited 4 = v002's lc_har, lc_iv and v002_lc_a, v002_lc_smear (the last two only for the reported h_v002); new 3 = lc_a, lc_clock1, lc_smear (explore-fitted, RSI-ROUND-004); pit 5 = v001's log-HAR (4 OLS coefficients) + Duan smearing, expanding window, weekly refit (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

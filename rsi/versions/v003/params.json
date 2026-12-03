@@ -1,0 +1,15 @@
+{
+  "_comment": "w, k, phi: the harness's explore fit for r-bar, copied verbatim from rsi/versions/r-bar/params.json (sha256 of the harness file in _source), so stages implied_var/event_day/blend reproduce the bar exactly. ev_a, ev_b: fitted once on the explore zone by RSI-ROUND-002 (QLIKE of rv_rth for the r-bar VERSION's h_rth (candidate side of rsi/runs/r-bar/explore.jsonl, = this version's blend stage; not the benchmark r_bar column, which runs on the benchmark HAR and is about 3.7 % lower) x exp(ev_a + ev_b * s), 1202 samples, s computed with this version's evening_table/evening_surprise; s missing on 36 samples -> 0). ev_lo, ev_hi: the 1st / 99th explore percentiles of s (clip).",
+  "_source": {
+    "split_id": "h1s1",
+    "file": "/home/fredw/quant/ext/rsi-measure-h1s1/benchmarks_h1s1.json",
+    "sha256": "8f85e51cf7c7798d8ade2d8546384f706f0d3c32ac8ce5f012431aa36dc0bff9"
+  },
+  "w": 0.65,
+  "k": 1.0,
+  "phi": 0.19090870462537995,
+  "ev_a": -0.15879674765711327,
+  "ev_b": 0.1277251020047419,
+  "ev_lo": -1.4122607987784976,
+  "ev_hi": 2.345548621709652
+}

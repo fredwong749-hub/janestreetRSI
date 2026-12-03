@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.hypothesis/
+.pytest_cache/
+data/raw/*
+data/canonical/*
+data/canonical/.*
+data/snapshots/*
+!data/snapshots/*.json
+!data/**/.gitkeep
+TRIAL_LEDGER.jsonl
+.coverage
+data/quarantine/*
+rsi/runs/
+rsi/cache/

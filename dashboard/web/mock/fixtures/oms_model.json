@@ -1,0 +1,448 @@
+{
+ "states": [
+  "PENDING_NEW",
+  "NEW",
+  "PARTIALLY_FILLED",
+  "FILLED",
+  "PENDING_CANCEL",
+  "PENDING_REPLACE",
+  "CANCELED",
+  "EXPIRED",
+  "REJECTED"
+ ],
+ "transitions": [
+  {
+   "from": "PENDING_NEW",
+   "event": "PENDING_NEW",
+   "to": "PENDING_NEW"
+  },
+  {
+   "from": "PENDING_NEW",
+   "event": "NEW",
+   "to": "NEW"
+  },
+  {
+   "from": "PENDING_NEW",
+   "event": "REJECTED",
+   "to": "REJECTED"
+  },
+  {
+   "from": "PENDING_NEW",
+   "event": "ORDER_STATUS",
+   "to": "PENDING_NEW"
+  },
+  {
+   "from": "PENDING_NEW",
+   "event": "CANCEL_REJECT",
+   "to": "PENDING_NEW"
+  },
+  {
+   "from": "NEW",
+   "event": "TRADE",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "NEW",
+   "event": "TRADE",
+   "to": "FILLED"
+  },
+  {
+   "from": "NEW",
+   "event": "PENDING_CANCEL",
+   "to": "PENDING_CANCEL"
+  },
+  {
+   "from": "NEW",
+   "event": "PENDING_REPLACE",
+   "to": "PENDING_REPLACE"
+  },
+  {
+   "from": "NEW",
+   "event": "CANCELED",
+   "to": "CANCELED"
+  },
+  {
+   "from": "NEW",
+   "event": "REPLACED",
+   "to": "NEW"
+  },
+  {
+   "from": "NEW",
+   "event": "EXPIRED",
+   "to": "EXPIRED"
+  },
+  {
+   "from": "NEW",
+   "event": "RESTATED",
+   "to": "NEW"
+  },
+  {
+   "from": "NEW",
+   "event": "ORDER_STATUS",
+   "to": "NEW"
+  },
+  {
+   "from": "NEW",
+   "event": "CANCEL_REJECT",
+   "to": "NEW"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "TRADE",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "TRADE",
+   "to": "FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "PENDING_CANCEL",
+   "to": "PENDING_CANCEL"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "PENDING_REPLACE",
+   "to": "PENDING_REPLACE"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "CANCELED",
+   "to": "CANCELED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "REPLACED",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "REPLACED",
+   "to": "FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "EXPIRED",
+   "to": "EXPIRED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "RESTATED",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "TRADE_CORRECT",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "TRADE_CORRECT",
+   "to": "FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "TRADE_CANCEL",
+   "to": "NEW"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "TRADE_CANCEL",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "ORDER_STATUS",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "PARTIALLY_FILLED",
+   "event": "CANCEL_REJECT",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "FILLED",
+   "event": "TRADE_CORRECT",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "FILLED",
+   "event": "TRADE_CORRECT",
+   "to": "FILLED"
+  },
+  {
+   "from": "FILLED",
+   "event": "TRADE_CANCEL",
+   "to": "NEW"
+  },
+  {
+   "from": "FILLED",
+   "event": "TRADE_CANCEL",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "FILLED",
+   "event": "ORDER_STATUS",
+   "to": "FILLED"
+  },
+  {
+   "from": "FILLED",
+   "event": "CANCEL_REJECT",
+   "to": "FILLED"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "TRADE",
+   "to": "FILLED"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "TRADE",
+   "to": "PENDING_CANCEL"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "CANCELED",
+   "to": "CANCELED"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "EXPIRED",
+   "to": "EXPIRED"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "TRADE_CORRECT",
+   "to": "FILLED"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "TRADE_CORRECT",
+   "to": "PENDING_CANCEL"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "TRADE_CANCEL",
+   "to": "PENDING_CANCEL"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "ORDER_STATUS",
+   "to": "PENDING_CANCEL"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "CANCEL_REJECT",
+   "to": "NEW"
+  },
+  {
+   "from": "PENDING_CANCEL",
+   "event": "CANCEL_REJECT",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "TRADE",
+   "to": "FILLED"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "TRADE",
+   "to": "PENDING_REPLACE"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "REPLACED",
+   "to": "NEW"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "REPLACED",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "REPLACED",
+   "to": "FILLED"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "CANCELED",
+   "to": "CANCELED"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "EXPIRED",
+   "to": "EXPIRED"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "TRADE_CORRECT",
+   "to": "FILLED"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "TRADE_CORRECT",
+   "to": "PENDING_REPLACE"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "TRADE_CANCEL",
+   "to": "PENDING_REPLACE"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "ORDER_STATUS",
+   "to": "PENDING_REPLACE"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "CANCEL_REJECT",
+   "to": "NEW"
+  },
+  {
+   "from": "PENDING_REPLACE",
+   "event": "CANCEL_REJECT",
+   "to": "PARTIALLY_FILLED"
+  },
+  {
+   "from": "CANCELED",
+   "event": "TRADE_CORRECT",
+   "to": "CANCELED"
+  },
+  {
+   "from": "CANCELED",
+   "event": "TRADE_CANCEL",
+   "to": "CANCELED"
+  },
+  {
+   "from": "CANCELED",
+   "event": "ORDER_STATUS",
+   "to": "CANCELED"
+  },
+  {
+   "from": "CANCELED",
+   "event": "CANCEL_REJECT",
+   "to": "CANCELED"
+  },
+  {
+   "from": "EXPIRED",
+   "event": "TRADE_CORRECT",
+   "to": "EXPIRED"
+  },
+  {
+   "from": "EXPIRED",
+   "event": "TRADE_CANCEL",
+   "to": "EXPIRED"
+  },
+  {
+   "from": "EXPIRED",
+   "event": "ORDER_STATUS",
+   "to": "EXPIRED"
+  },
+  {
+   "from": "EXPIRED",
+   "event": "CANCEL_REJECT",
+   "to": "EXPIRED"
+  },
+  {
+   "from": "REJECTED",
+   "event": "ORDER_STATUS",
+   "to": "REJECTED"
+  },
+  {
+   "from": "REJECTED",
+   "event": "CANCEL_REJECT",
+   "to": "REJECTED"
+  }
+ ],
+ "terminal": [
+  "FILLED",
+  "CANCELED",
+  "EXPIRED",
+  "REJECTED"
+ ],
+ "fix_tags": {
+  "OrdStatus": 39,
+  "ExecType": 150,
+  "CumQty": 14,
+  "LeavesQty": 151,
+  "AvgPx": 6,
+  "ClOrdID": 11,
+  "OrigClOrdID": 41,
+  "ExecID": 17
+ },
+ "risk_checks": [
+  {
+   "name": "restricted",
+   "description": "instrument not on the restricted list"
+  },
+  {
+   "name": "max_order_qty",
+   "description": "order qty ≤ per-instrument max"
+  },
+  {
+   "name": "max_position",
+   "description": "|position + open same-side + order| ≤ max"
+  },
+  {
+   "name": "max_order_notional",
+   "description": "qty × price × multiplier ≤ max_order_notional_usd"
+  },
+  {
+   "name": "price_collar",
+   "description": "|limit − reference| ≤ collar × reference"
+  },
+  {
+   "name": "rate_limit",
+   "description": "accepted orders in the sliding window ≤ max"
+  },
+  {
+   "name": "max_capital",
+   "description": "gross notional incl. open orders ≤ max_capital_usd"
+  },
+  {
+   "name": "daily_loss",
+   "description": "realized + unrealized loss today < daily_loss_limit_usd"
+  },
+  {
+   "name": "kill_switch",
+   "description": "kill switch not engaged"
+  },
+  {
+   "name": "stale_reference",
+   "description": "reference price age ≤ stale_market_data_seconds"
+  }
+ ],
+ "limits": {
+  "version": "risk-1.0.0",
+  "instruments": {
+   "ES": {
+    "max_order_qty": 50,
+    "max_position": 200
+   },
+   "VX": {
+    "max_order_qty": 100,
+    "max_position": 400
+   }
+  },
+  "max_order_notional_usd": 15000000,
+  "price_collar_frac": 0.05,
+  "rate_limit": {
+   "max_orders": 20,
+   "window_seconds": 1
+  },
+  "restricted": [],
+  "max_capital_usd": 60000000,
+  "daily_loss_limit_usd": 250000,
+  "kill_switch": {
+   "max_seconds": 1
+  }
+ },
+ "exec_algos": [
+  "twap",
+  "vwap",
+  "pov"
+ ]
+}

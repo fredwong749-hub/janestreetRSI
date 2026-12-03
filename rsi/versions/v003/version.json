@@ -1,0 +1,45 @@
+{
+  "id": "v003",
+  "parent": "v001",
+  "title": "Evening futures read: the bar's HAR/IV2 forecast updated by E-mini activity between the 16:00 close and the 20:00 cutoff",
+  "hypothesis": "Every forecast in the loop so far (v001's HAR, r-bar's HAR/IV2 blend, v002's log-linear HAR x IV2) is built from information dated 16:00 or earlier: the RTH realised-variance history and the 16:00 option snapshot. The forecast is made at 20:00, and variance follows the arrival of information (Andersen & Bollerslev 1998; French & Roll 1986), so whatever arrives in those four hours (after-hours company news, foreign sessions opening, remarks after the close) is missing from all of them. The S&P futures trade through those hours; their realised activity from 16:00 to the cutoff, relative to their own normal evening, is a point-in-time reading of how much news has arrived. An unusually active evening means more information is in flight and tomorrow's session is more variable than a 16:00 forecast says; an unusually quiet evening means less. On explore this surprise predicts the log error of r-bar, v002 and v001 alike (OLS slope about 0.13 per log unit, NW t about 6) and survives controls for D's own RTH surprise and for ln(IV2/HAR), so it is not a re-read of what HAR or IV2 already hold. Because it is new information rather than a better weighting of old information, it should help most where the 16:00 forecasts are weakest: high-vol days, where neither r-bar nor v002 improves on HAR.",
+  "changes": [
+    {
+      "what": "new read stage evening_es (bars_1m ES.c.0, D and the 22 sessions before it): per session the sum of squared 1-minute log returns of the front future from its 16:00 price (close of the 15:59 bar) to the last bar before 20:00, same contract only; ev_full when the futures reopened by 18:00, ev_hour = 16:00-17:00 only; s = ln(D's value / median of the same measure over the previous 22 sessions), the full-evening measure on normal weekdays and the one-hour measure on Fridays / holiday eves. New final stage evening_update: h_rth = blend.h_rth x exp(ev_a + ev_b x clip(s, ev_lo, ev_hi)), s missing -> 0, constants fitted once on explore by QLIKE (params.json). The base (implied_var, event_day, blend with r-bar's harness w, k, phi) is r-bar's verbatim so that v003 minus the bar is exactly the evening read. What v002 does NOT do: v002 (and r-bar) read nothing dated after 16:00; v003 adds no new implied-volatility reading and does not re-fit v002's log-linear HAR x IV2 weights, it reads a different table (bars_1m of the E-mini future) in a time window no version has used.",
+      "problem": "v001 (and the bar and v002) forecast at 20:00 from information dated 16:00 or earlier, so news that arrives after the cash close (visible in the futures before the cutoff) reaches the forecast only one day late, through tomorrow's realised variance; after an active evening the next session is under-forecast, after a dead-quiet one over-forecast",
+      "expected_effect": "ln(h_rth / blend.h_rth) = ev_a + ev_b x s: about -0.16 on a typical evening (s near 0; this part is a level correction of the bar's Duan-smeared HAR blend, worth about 0.006 of QLIKE on explore), up to about +0.14 after the most active evenings (s about 2.3), down to about -0.34 after the quietest (s about -1.4); ordering of the factor follows s exactly; relative to v001 every output moves (it also carries the bar's IV2 blend)",
+      "how_to_check": "evening_es.s, .kind (full/hour/none), .ev_D, .ev_ref_median in the smoke outputs: kind = hour on Fridays and none only without a 16:00 futures price; evening_update.factor = exp(ev_a + ev_b x s_used) increasing in evening_es.s; evening_update.h_bar equals r-bar's blend h_rth on the same day; h_rth = h_bar x factor; h_gap identical to the parent's"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "event",
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.95,
+    "direction": "vs the bar: up after unusually active evenings (s > about 1.2), down after quiet ones and by about 15 % on a typical evening; the QLIKE gain over r-bar and v002 expected mainly on highvol and quiet days, none expected on event days (the release is already in IV2 and happens after the evening)"
+  },
+  "smoke_dates": [
+    "2020-03-04",
+    "2011-08-31",
+    "2011-09-09",
+    "2014-07-31",
+    "2017-04-13",
+    "2019-06-17",
+    "2022-10-25",
+    "2022-09-16"
+  ],
+  "created": "2026-11-17",
+  "author": "RSI-ROUND-002",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 0,
+    "new": 7,
+    "pit": 5
+  },
+  "constants_detail": "parent v001 has none, so new 7 = w, k, phi (copied from r-bar's harness-written H1 params) + ev_a, ev_b (explore-fitted) + ev_lo, ev_hi (explore percentiles); pit 5 = v001's log-HAR (4 OLS coefficients) + Duan smearing, expanding window, weekly refit (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

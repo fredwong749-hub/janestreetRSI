@@ -1,0 +1,28 @@
+# Pre-trade risk limits (Rubric C4, SEC Rule 15c3-5 checklist) for the SIMULATED OMS.
+# Every number here is ASSUMED (paper trading only); a live deployment needs a human-signed revision.
+# Contract multipliers and the participation cap are NOT repeated here: they are read from
+# configs/costs.yaml (the same file the backtest uses).  Any edit needs a new `version`.
+version: "risk-1.0.0"
+currency: USD
+
+instruments:                    # keyed by the costs.yaml instrument key; an instrument with no entry is rejected
+  ES:
+    max_order_qty: 50           # contracts per order
+    max_position: 200           # |position| after all open orders on the same side fill, contracts
+  VX:
+    max_order_qty: 100
+    max_position: 400
+
+max_order_notional_usd: 15000000     # qty * price * multiplier, per order
+price_collar_frac: 0.05              # |limit - reference| <= frac * reference; market orders use the reference
+rate_limit:
+  max_orders: 20                     # accepted orders in any sliding window of window_seconds
+  window_seconds: 1.0
+restricted: []                       # instruments (or costs.yaml keys) that may not be traded
+max_capital_usd: 60000000            # gross notional: |positions| + open orders + this order
+daily_loss_limit_usd: 250000         # loss above this rejects every new order
+
+kill_switch:
+  max_seconds: 1.0                   # drill budget: trigger -> gateway rejecting + all cancels issued
+alerts:
+  stale_market_data_seconds: 5.0     # a reference price older than this is a critical alert

@@ -1,0 +1,163 @@
+{
+ "rows": 1519088,
+ "rows_salvaged": 66102,
+ "by_source": [
+  {
+   "source": "cboe_spx_eod",
+   "reason": "crossed_quote",
+   "rows": 304048
+  },
+  {
+   "source": "cboe_spx_eod",
+   "reason": "null_ask",
+   "rows": 95
+  },
+  {
+   "source": "cboe_spx_eod",
+   "reason": "nonpositive_ask",
+   "rows": 25
+  },
+  {
+   "source": "cboe_spx_eod",
+   "reason": "empty_book",
+   "rows": 196196
+  },
+  {
+   "source": "cboe_spx_eod",
+   "reason": "iv_out_of_range",
+   "rows": 4351
+  },
+  {
+   "source": "cboe_vixo_eod",
+   "reason": "crossed_quote",
+   "rows": 103
+  },
+  {
+   "source": "cboe_vixo_eod",
+   "reason": "null_ask",
+   "rows": 737050
+  },
+  {
+   "source": "cboe_vixo_eod",
+   "reason": "nonpositive_ask",
+   "rows": 14
+  },
+  {
+   "source": "cboe_vixo_eod",
+   "reason": "empty_book",
+   "rows": 3386
+  },
+  {
+   "source": "spxw_1m_quotes",
+   "reason": "empty_book",
+   "rows": 39175
+  },
+  {
+   "source": "spxw_1m_quotes",
+   "reason": "null_ask",
+   "rows": 80053
+  },
+  {
+   "source": "es_1m_vendor",
+   "reason": "ohlc_violation",
+   "rows": 15
+  },
+  {
+   "source": "es_1m_vendor",
+   "reason": "zero_volume_trade_bar",
+   "rows": 593
+  },
+  {
+   "source": "cboe_vx_1m",
+   "reason": "ohlc_violation",
+   "rows": 316
+  },
+  {
+   "source": "cboe_vx_1m",
+   "reason": "zero_volume_trade_bar",
+   "rows": 55
+  },
+  {
+   "source": "cboe_vx_1m",
+   "reason": "outside_session",
+   "rows": 152167
+  },
+  {
+   "source": "cboe_vx_daily",
+   "reason": "settle_missing",
+   "rows": 12
+  },
+  {
+   "source": "cboe_vx_daily",
+   "reason": "ohlc_violation",
+   "rows": 1434
+  }
+ ],
+ "rules": [
+  {
+   "table": "options_eod",
+   "reason": "crossed_quote",
+   "text": "bid > ask on the same quote"
+  },
+  {
+   "table": "options_eod",
+   "reason": "null_ask",
+   "text": "ask missing"
+  },
+  {
+   "table": "options_eod",
+   "reason": "nonpositive_ask",
+   "text": "ask <= 0"
+  },
+  {
+   "table": "options_eod",
+   "reason": "empty_book",
+   "text": "both sides missing"
+  },
+  {
+   "table": "options_eod",
+   "reason": "iv_out_of_range",
+   "text": "implied vol outside (0, 5]"
+  },
+  {
+   "table": "options_quotes_1m",
+   "reason": "empty_book",
+   "text": "both sides missing"
+  },
+  {
+   "table": "options_quotes_1m",
+   "reason": "null_ask",
+   "text": "ask missing"
+  },
+  {
+   "table": "options_quotes_1m",
+   "reason": "crossed_quote",
+   "text": "bid > ask on the same quote"
+  },
+  {
+   "table": "bars_1m",
+   "reason": "ohlc_violation",
+   "text": "low > min(open, close) or high < max(open, close) → OHLC nulled (salvaged=true)"
+  },
+  {
+   "table": "bars_1m",
+   "reason": "zero_volume_trade_bar",
+   "text": "trade bar with zero volume from a source that only prints on trades"
+  },
+  {
+   "table": "bars_1m",
+   "reason": "outside_session",
+   "text": "timestamp outside the declared session"
+  },
+  {
+   "table": "futures_daily",
+   "reason": "settle_missing",
+   "text": "no settlement on a settlement day"
+  },
+  {
+   "table": "futures_daily",
+   "reason": "ohlc_violation",
+   "text": "low > min(open, close) or high < max(open, close) → OHLC nulled (salvaged=true)"
+  }
+ ]
+}

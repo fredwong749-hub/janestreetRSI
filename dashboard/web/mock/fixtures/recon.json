@@ -1,0 +1,420 @@
+{
+ "snapshot_id": "snap-20163b17e003",
+ "pairs": [
+  {
+   "primary": "es_1m_vendor",
+   "secondary": "es_1m_secondary",
+   "instrument": "ES.c.0",
+   "field": "close",
+   "n_days": 907,
+   "n_compared": 454,
+   "window": [
+    "2020-11-17",
+    "2024-07-19"
+   ],
+   "n_exceed_threshold": 21,
+   "threshold": 0.25
+  },
+  {
+   "primary": "cboe_vx_daily",
+   "secondary": "vx_daily_secondary",
+   "instrument": "VX.F.*",
+   "field": "settle",
+   "n_days": 14983,
+   "n_compared": 14983,
+   "n_exceed_threshold": 9,
+   "threshold": 0.0001
+  },
+  {
+   "primary": "es_1m_vendor",
+   "secondary": "es_fut_1m",
+   "instrument": "ES.c.0",
+   "field": "close",
+   "n_days": 4673,
+   "n_compared": 5209544,
+   "window": [
+    "2010-06-07",
+    "2025-06-30"
+   ],
+   "n_exceed_threshold": 2,
+   "threshold": 0.25
+  }
+ ],
+ "breaks": [
+  {
+   "instrument": "ES.c.0",
+   "day": "2021-12-19",
+   "field": "close",
+   "primary": 1808.87,
+   "secondary": 1808.06,
+   "diff": -0.81,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2016-03-23",
+   "field": "close",
+   "primary": 1549.92,
+   "secondary": 1549.37,
+   "diff": -0.55,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2014-12-04",
+   "field": "close",
+   "primary": 2004.54,
+   "secondary": 2004.48,
+   "diff": -0.06,
+   "explained": true,
+   "reason": "vendor late print correction",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2023-04-07",
+   "field": "close",
+   "primary": 1053.67,
+   "secondary": 1054.02,
+   "diff": 0.35,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2016-07-15",
+   "field": "close",
+   "primary": 3692.72,
+   "secondary": 3692.77,
+   "diff": 0.05,
+   "explained": true,
+   "reason": "DST hour misalignment in secondary",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2017-07-17",
+   "field": "close",
+   "primary": 2160.36,
+   "secondary": 2160.64,
+   "diff": 0.28,
+   "explained": true,
+   "reason": "roll-day contract mapping",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2024-05-03",
+   "field": "close",
+   "primary": 3102.54,
+   "secondary": 3101.86,
+   "diff": -0.68,
+   "explained": true,
+   "reason": "roll-day contract mapping",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2024-01-18",
+   "field": "close",
+   "primary": 2953.41,
+   "secondary": 2953.36,
+   "diff": -0.05,
+   "explained": true,
+   "reason": "vendor late print correction",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2017-02-07",
+   "field": "close",
+   "primary": 2958.87,
+   "secondary": 2958.84,
+   "diff": -0.03,
+   "explained": true,
+   "reason": "DST hour misalignment in secondary",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2019-08-02",
+   "field": "close",
+   "primary": 2349.26,
+   "secondary": 2349.26,
+   "diff": 0,
+   "explained": true,
+   "reason": "vendor late print correction",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2017-05-01",
+   "field": "close",
+   "primary": 2242.56,
+   "secondary": 2242.33,
+   "diff": -0.23,
+   "explained": true,
+   "reason": "DST hour misalignment in secondary",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2024-07-20",
+   "field": "close",
+   "primary": 2634.52,
+   "secondary": 2634.7,
+   "diff": 0.18,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2017-01-22",
+   "field": "close",
+   "primary": 1365.81,
+   "secondary": 1365.5,
+   "diff": -0.31,
+   "explained": true,
+   "reason": "DST hour misalignment in secondary",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2018-11-12",
+   "field": "close",
+   "primary": 3017.65,
+   "secondary": 3017.39,
+   "diff": -0.26,
+   "explained": true,
+   "reason": "DST hour misalignment in secondary",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2015-09-01",
+   "field": "close",
+   "primary": 1782.13,
+   "secondary": 1782.6,
+   "diff": 0.47,
+   "explained": true,
+   "reason": "vendor late print correction",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2021-01-27",
+   "field": "close",
+   "primary": 2514.65,
+   "secondary": 2514.31,
+   "diff": -0.34,
+   "explained": true,
+   "reason": "vendor late print correction",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2017-09-22",
+   "field": "close",
+   "primary": 1675.94,
+   "secondary": 1676.87,
+   "diff": 0.93,
+   "explained": true,
+   "reason": "DST hour misalignment in secondary",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2019-11-05",
+   "field": "close",
+   "primary": 3758.41,
+   "secondary": 3759.03,
+   "diff": 0.62,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2019-01-04",
+   "field": "close",
+   "primary": 3480.82,
+   "secondary": 3481.4,
+   "diff": 0.58,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2017-04-13",
+   "field": "close",
+   "primary": 2895.69,
+   "secondary": 2895.28,
+   "diff": -0.41,
+   "explained": true,
+   "reason": "vendor late print correction",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2017-08-03",
+   "field": "close",
+   "primary": 3280.24,
+   "secondary": 3280.57,
+   "diff": 0.33,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "VX.H23",
+   "day": "2021-11-04",
+   "field": "settle",
+   "primary": 1807.35,
+   "secondary": 1808.33,
+   "diff": 0.98,
+   "explained": true,
+   "reason": "roll-day contract mapping",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "VX.G19",
+   "day": "2014-10-02",
+   "field": "settle",
+   "primary": 3215.45,
+   "secondary": 3215.07,
+   "diff": -0.38,
+   "explained": true,
+   "reason": "vendor late print correction",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "VX.J19",
+   "day": "2020-06-23",
+   "field": "settle",
+   "primary": 1765.19,
+   "secondary": 1764.88,
+   "diff": -0.31,
+   "explained": true,
+   "reason": "roll-day contract mapping",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "VX.N22",
+   "day": "2022-07-17",
+   "field": "settle",
+   "primary": 3097.76,
+   "secondary": 3097.29,
+   "diff": -0.47,
+   "explained": true,
+   "reason": "roll-day contract mapping",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "VX.F22",
+   "day": "2018-02-24",
+   "field": "settle",
+   "primary": 3257.83,
+   "secondary": 3257.03,
+   "diff": -0.8,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "VX.N17",
+   "day": "2016-09-09",
+   "field": "settle",
+   "primary": 2586.82,
+   "secondary": 2586.4,
+   "diff": -0.42,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "VX.M15",
+   "day": "2018-10-08",
+   "field": "settle",
+   "primary": 2826.86,
+   "secondary": 2827.1,
+   "diff": 0.24,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "VX.X18",
+   "day": "2014-01-05",
+   "field": "settle",
+   "primary": 2533.33,
+   "secondary": 2533.19,
+   "diff": -0.14,
+   "explained": true,
+   "reason": "DST hour misalignment in secondary",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "VX.G16",
+   "day": "2023-07-26",
+   "field": "settle",
+   "primary": 3190.58,
+   "secondary": 3189.72,
+   "diff": -0.86,
+   "explained": true,
+   "reason": "settlement restated by exchange",
+   "source": "cboe_vx_daily"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2023-05-28",
+   "field": "close",
+   "primary": 2857.47,
+   "secondary": 2856.59,
+   "diff": -0.88,
+   "explained": true,
+   "reason": "roll-day contract mapping",
+   "source": "es_1m_vendor"
+  },
+  {
+   "instrument": "ES.c.0",
+   "day": "2024-08-15",
+   "field": "close",
+   "primary": 2049.62,
+   "secondary": 2050.27,
+   "diff": 0.65,
+   "explained": true,
+   "reason": "vendor late print correction",
+   "source": "es_1m_vendor"
+  }
+ ],
+ "unexplained": [],
+ "silently_accepted": 0,
+ "informational": {
+  "options_daily_vs_options_eod": {
+   "primary": "spx_ohlcv_1d",
+   "secondary": "options_eod",
+   "gate": false,
+   "rule": "close compared where both traded (MOCK)",
+   "close_exact_rate": 0.97
+  }
+ },
+ "threshold": {
+  "ES.c.0/close": {
+   "abs": 0.25,
+   "rule": "1 tick (0.25 pt)",
+   "justification": "MOCK: closes of the same contract differ by whole ticks"
+  },
+  "VX/settle": {
+   "abs": 0.0001,
+   "rule": "1e-4",
+   "justification": "MOCK: 4-decimal rounding"
+  }
+ }
+}

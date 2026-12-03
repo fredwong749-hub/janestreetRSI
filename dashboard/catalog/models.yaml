@@ -1,0 +1,600 @@
+# Curated hypothesis lines for the research heat map / ranking (DASH-API-001).
+#
+# One entry per hypothesis in the knowledge forest (docs/knowledge/F{1,2,3}). Every number is copied by hand from the
+# file named in `source` (the killed card's `cause` text unless stated); `null` where that file states no such number.
+# Nothing here is a score: all numbers are Store.as_of stand-ins from debate falsification scripts, never engine runs
+# scored by the frozen evaluator, and every PnL-derived figure is UNVALIDATED.
+#
+# headline = the pre-registered mechanism line (K1, or the card's equivalent: F-m2, S1-a, Stage 1):
+#   statistic  t (HAC / Newey-West t of the mechanism coefficient or mean, as the card reports it)
+#   samples    whole | post2016 | ex2020 | ex2022 | clause  (canonical heat-map columns; `labels` gives each cell's
+#              actual sample: "post2016" holds the card's post-publication / post-2014..2017 reading, "clause" the
+#              reopen-clause sample, e.g. 2022-25)
+#   threshold / direction: the KILL line (pass iff value `direction` threshold); `extra` = other reported readings
+# k2 = the cost line: m0 (edge-death multiple: gross / 1x cost; pass needs >= 3 in the F3 panels) and/or net_t
+# status: killed iff docs/knowledge/F*/killed/<id>.md exists (an `r` re-open is recorded in its base card's file)
+# cause_class: no-mechanism | cost | forecast-fails | D9 | D10 | D2 | beta | other
+version: 1
+curated_on: 2026-11-15
+curated_by: DASH-API-001 (dashboard backend worker)
+models:
+  # ------------------------------------------------------------------------------------------------- F1
+  - id: F1-000001
+    family: F1
+    title: HAR4 forecast of SPX 10:00->10:00 variance mapped to a vol-managed long ES position
+    status: killed
+    headline:
+      line: F-m2
+      name: alpha of the managed book on the constant-fraction book (HAC t)
+      statistic: t
+      samples: {whole: 0.99, post2016: null, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "2010-06..2025-06"}
+      threshold: 2.0
+      direction: ">="
+      extra: []
+      source: "docs/knowledge/F1/killed/F1-000001.md (threshold debate_2026-11-11_F1-000001.md F-m2 row)"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (debate R3, unanimous)"
+    cause_class: [beta, D9]
+  - id: F1-000002
+    family: F1
+    title: "F1 mapping closure: no trading mapping of the validated HAR forecast exists inside the tradable set"
+    status: killed
+    headline:
+      line: K1
+      name: closure card (no single mechanism statistic recorded)
+      statistic: t
+      samples: {whole: null, post2016: null, ex2020: null, ex2022: null, clause: null}
+      labels: {}
+      threshold: null
+      direction: ">="
+      extra: []
+      source: "docs/knowledge/F1/killed/F1-000002.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (debate, closure)"
+    cause_class: [no-mechanism]
+  - id: F1-000003
+    family: F1
+    title: "Delta-hedged ATM SPX straddle held to the SET, sign and size from the gap ln sigma_ATM^2 - ln(252 x HAR4 forecast)"
+    status: killed
+    headline:
+      line: Stage 1
+      name: encompassing lambda on ln V-hat (t)
+      statistic: t
+      samples: {whole: 4.91, post2016: null, ex2020: null, ex2022: null, clause: 2.29}
+      labels: {whole: "2012-25 (VIX^2)", clause: "options window"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "beta line 2022-25 alpha t", value: 0.04}
+      source: "docs/knowledge/F1/killed/F1-000003.md"
+    k2: {m0: 2.40, net_t: null, source: "docs/knowledge/F1/killed/F1-000003.md"}
+    verdict: "KILL (Stage 2 cost-dominated / one-era; Stage 1 passes)"
+    cause_class: [cost]
+  - id: F1-000003r
+    family: F1
+    title: "Delta-hedged ATM SPX straddle (F1-000003) re-opened on cbbo quotes and engine quote fills"
+    status: killed
+    headline:
+      line: Stage 1
+      name: encompassing lambda on ln V-hat (t) - Stage 1 stands, not redone
+      statistic: t
+      samples: {whole: 4.91, post2016: null, ex2020: null, ex2022: null, clause: 2.29}
+      labels: {whole: "2012-25 (VIX^2)", clause: "options window"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "2022-25 alpha t (weekly)", value: -1.55}
+        - {label: "2022-25 alpha t (cycle)", value: -2.43}
+        - {label: "G0 net SR 1x", value: -0.278}
+      source: "docs/knowledge/F1/killed/F1-000003.md (second cause entry, the re-kill)"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (cost-dominated, mark-free; gross negative before cost)"
+    cause_class: [cost]
+  # ------------------------------------------------------------------------------------------------- F2
+  - id: F2-000001
+    family: F2
+    title: "ES last-half-hour timing on the sign of the SPX rest-of-day return (prev close -> 15:29 ET), gated"
+    status: killed
+    headline:
+      line: K1
+      name: E[sign(r_ROD) r_LH] on gated days (NW t)
+      statistic: t
+      samples: {whole: null, post2016: -0.1, ex2020: null, ex2022: null, clause: null}
+      labels: {post2016: "2019-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "2010-13", value: 1.2}
+        - {label: "2014-18", value: 2.0}
+      source: "docs/knowledge/F2/killed/F2-000001.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails + cost-dominated)"
+    cause_class: [forecast-fails, cost]
+  - id: F2-000002
+    family: F2
+    title: "ES month-end liquidity cycle (Etula, Rinne, Suominen & Vaittinen 2020 'Dash for Cash')"
+    status: killed
+    headline:
+      line: K1
+      name: calendar alpha per in-market day (HAC t)
+      statistic: t
+      samples: {whole: null, post2016: 1.27, ex2020: null, ex2022: null, clause: null}
+      labels: {post2016: "ES 2014-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "SPX 2008-13 (published sample)", value: 2.10}
+        - {label: "SPX 2014-25", value: 1.77}
+        - {label: "SPX 2019-25", value: 0.93}
+      source: "docs/knowledge/F2/killed/F2-000002.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails + D9-tail + mostly-beta)"
+    cause_class: [forecast-fails, D9, beta]
+  - id: F2-000003
+    family: F2
+    title: "Pre-FOMC announcement drift (Lucca & Moench 2015): long ES.c.0 inside the pre-announcement window"
+    status: killed
+    headline:
+      line: K1
+      name: beta-bound delta on decision days (t)
+      statistic: t
+      samples: {whole: 1.15, post2016: 2.06, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "ES 2010-25", post2016: "ES 2014-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "drift 2016-01..2025-06 (t)", value: 2.80}
+        - {label: "drift 2020-25 (t)", value: 2.65}
+        - {label: "beta bound SPX 2008-25", value: 2.72}
+      source: "docs/knowledge/F2/killed/F2-000003.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails + D2-below-gate + D10 + D9)"
+    cause_class: [forecast-fails, D2, D10, D9]
+  - id: F2-000004
+    family: F2
+    title: "Pre-NFP overnight 'heightened-uncertainty' premium (Hu, Pan, Wang & Zhu 2022): long ES.c.0"
+    status: killed
+    headline:
+      line: K1
+      name: NFP-eve night return (t)
+      statistic: t
+      samples: {whole: 0.04, post2016: null, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "ES 2010-06..2025-06 (n 176)"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "published 16:00->08:25 window, 2010-06..2018-05", value: 1.63}
+      source: "docs/knowledge/F2/killed/F2-000004.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (no-mechanism + D9-tail)"
+    cause_class: [no-mechanism, D9]
+  - id: F2-000005
+    family: F2
+    title: "Daily-active overnight-drift windows on ES (Boyarchenko-Larsen-Whelan, FRBNY SR 917): long ES.c.0 02:01 -> 03:01 ET"
+    status: killed
+    headline:
+      line: K1
+      name: 02:00-03:00 ET hour mean return (t)
+      statistic: t
+      samples: {whole: 2.8, post2016: 1.9, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "2010-25", post2016: "2014-25 (n 2,957)"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "beta bound vs +3 h control, 2014-25", value: 0.82}
+        - {label: "beta bound vs +3 h control, full sample", value: 1.13}
+        - {label: "00:00-03:00 window 2014-25", value: 3.0}
+      source: "docs/knowledge/F2/killed/F2-000005.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (cost-dominated: 0.57 bp vs 2.10 bp round trip)"
+    cause_class: [cost]
+  - id: F2-000006
+    family: F2
+    title: "ES third-Friday SOQ price spike (Baltussen, Terstegge & Whelan 2024): two-leg book on the dated ES contracts"
+    status: killed
+    headline:
+      line: K1
+      name: event-night minus control-night delta (t)
+      statistic: t
+      samples: {whole: 0.71, post2016: -0.06, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "2010-25", post2016: "2014-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "two-leg 2010-13", value: 3.3}
+        - {label: "two-leg 2014-25", value: 1.05}
+        - {label: "event vs 2nd/4th-Friday control 2010-25", value: 1.6}
+      source: "docs/knowledge/F2/killed/F2-000006.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails + cost + D9 + D10)"
+    cause_class: [forecast-fails, cost, D9, D10]
+  - id: F2-000007
+    family: F2
+    title: "FOMC-cycle even weeks (Cieslak, Morse & Vissing-Jorgensen): long ES.c.0 on every NYSE day in an even week"
+    status: killed
+    headline:
+      line: K1
+      name: even minus odd week delta (HAC t)
+      statistic: t
+      samples: {whole: -0.14, post2016: -1.77, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "2010-25", post2016: "2017-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "2010-06..2016 (published sample end)", value: 2.21}
+        - {label: "2014-25", value: -0.43}
+        - {label: "SPX 2008-25", value: 1.11}
+      source: "docs/knowledge/F2/killed/F2-000007.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails + mostly-beta + D9-tail)"
+    cause_class: [forecast-fails, beta, D9]
+  - id: F2-000008
+    family: F2
+    title: "Post-FOMC monetary momentum (Neuhierl & Weber): hold -sign(mps) x ES.c.0"
+    status: killed
+    headline:
+      line: K1
+      name: rule's signed 15-day return per event (HAC t)
+      statistic: t
+      samples: {whole: -0.91, post2016: -0.48, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "ES 2010-06..2023-12", post2016: "2016-23"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "2014-23", value: -0.57}
+        - {label: "beta1 on D_exp (t)", value: 0.28}
+      source: "docs/knowledge/F2/killed/F2-000008.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (no-mechanism + mostly-beta + D9-tail)"
+    cause_class: [no-mechanism, beta, D9]
+  - id: F2-000009
+    family: F2
+    title: "Weekly ES timing on CFTC dealer net-positioning extremes (Hazelkorn, Moskowitz & Vasudevan 2023)"
+    status: killed
+    headline:
+      line: K1
+      name: dealer z -> next-week ES return (HAC t)
+      statistic: t
+      samples: {whole: 1.02, post2016: 1.02, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "2010-25", post2016: "2014-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "2018-25", value: 1.25}
+        - {label: "2010-17", value: -0.15}
+        - {label: "extremes rule signed weekly return 2014-25", value: 0.46}
+      source: "docs/knowledge/F2/killed/F2-000009.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails + D9-tail + D10-concentration)"
+    cause_class: [forecast-fails, D9, D10]
+  - id: F2-000010
+    family: F2
+    title: "Weekly ES timing on the option-implied futures basis (Hazelkorn, Moskowitz & Vasudevan 2023)"
+    status: killed
+    headline:
+      line: K1-a
+      name: next-week ES.F return on b^w (NW t; pass iff t <= -2)
+      statistic: t
+      samples: {whole: -2.24, post2016: -1.95, ex2020: null, ex2022: -1.67, clause: null}
+      labels: {whole: "2010-2023 (not the clause's sample)", post2016: "2014-2023 (the K1 sample)", ex2022: "2014-2023 ex-2022-H2"}
+      threshold: -2.0
+      direction: "<="
+      extra:
+        - {label: "2018-2023", value: -1.92}
+        - {label: "lag-1 joint t(b | c)", value: -1.96}
+      source: "docs/knowledge/F2/killed/F2-000010.md (direction debate_2026-11-15_F2-000010.md K1-a)"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails K1-a, K1-b + bridge-rejected)"
+    cause_class: [forecast-fails, other]
+  - id: F2-000011
+    family: F2
+    title: "Pre-FOMC drift gated on an options-implied FOMC-uncertainty state (SPXW ex-ante event gap; F2-000003 successor)"
+    status: killed
+    headline:
+      line: K1
+      name: gated pre-FOMC ES r_w mean (NW(5) t)
+      statistic: t
+      samples: {whole: 2.24, post2016: 3.33, ex2020: 1.90, ex2022: null, clause: 1.82}
+      labels: {whole: "2010-06..2023-12 (46 gated of 88)", post2016: "2016-23", ex2020: "ex-2020 (K1-c)", clause: "gated - ungated (K1-d)"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "encompassing b_G (K3-a; b_V t 3.60)", value: 1.63}
+        - {label: "ratio form", value: 2.03}
+      source: "docs/knowledge/F2/killed/F2-000011.md (cause; numbers R3 928fbf7)"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails: dominated by VIX(t-2) + D6-below-gate + D10 positive years)"
+    cause_class: [forecast-fails, D10, other]
+  # ------------------------------------------------------------------------------------------------- F3
+  - id: F3-000001
+    family: F3
+    title: "Weekly short of the nearest VX contract when the daily roll (settle - VIX)/days > theta"
+    status: killed
+    headline:
+      line: K1
+      name: no mechanism t recorded (K1 D9, K2 D2, K3 filter vs unconditional short all FAIL)
+      statistic: t
+      samples: {whole: null, post2016: null, ex2020: null, ex2022: null, clause: null}
+      labels: {}
+      threshold: null
+      direction: ">="
+      extra:
+        - {label: "best net Sharpe at $80/side (A, theta 0)", value: 0.004}
+      source: "docs/knowledge/F3/killed/F3-000001.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (debate R3; D9-tail + cost-dominated + beta-minus-filter)"
+    cause_class: [D9, cost, beta]
+  - id: F3-000002
+    family: F3
+    title: "F3 carry closure: no fixed-size short-VX book with a VX/ES-only hedge or sizing overlay clears D2 and D9 together"
+    status: killed
+    headline:
+      line: K1
+      name: closure card (no single mechanism statistic recorded)
+      statistic: t
+      samples: {whole: null, post2016: null, ex2020: null, ex2022: null, clause: null}
+      labels: {}
+      threshold: null
+      direction: ">="
+      extra:
+        - {label: "naked short net SR 1x (nearest)", value: 0.47}
+        - {label: "short-VX beta on ES (contracts per lot)", value: 0.41}
+      source: "docs/knowledge/F3/killed/F3-000002.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (family closure on the current tradable set)"
+    cause_class: [D9, D2, beta]
+  - id: F3-000003
+    family: F3
+    title: "VIX premium state (Cheng 2019): P = VX settle - E[VIX at expiry] from an expanding ln-VIX projection"
+    status: killed
+    headline:
+      line: K1
+      name: settle_D - SOQ_T on P, coefficient b (HAC t)
+      statistic: t
+      samples: {whole: 1.70, post2016: 1.69, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "full sample (card states no range)", post2016: "2014-"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "5-day change on P (t)", value: -1.77}
+        - {label: "(G0 - V1) weekly intercept t", value: 0.91}
+      source: "docs/knowledge/F3/killed/F3-000003.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (forecast-fails + D10-concentration; G2 D9)"
+    cause_class: [forecast-fails, D10, D9]
+  - id: F3-000004
+    family: F3
+    title: "Non-univariate VIX-at-expiry forecast (rolling direct projection of ln VIX_{t+h})"
+    status: killed
+    headline:
+      line: S1-1
+      name: forecast-encompassing lambda_new vs the univariate projection (HAC t)
+      statistic: t
+      samples: {whole: 1.72, post2016: 1.68, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "full sample (card states no range)", post2016: "2014-"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "S1-2 vs HAR-augmented projection (2015-02-)", value: 1.22}
+        - {label: "S1-5 5-day settle change (t)", value: -1.18}
+        - {label: "S1-4 to-expiry line (t, passes)", value: 5.34}
+      source: "docs/knowledge/F3/killed/F3-000004.md"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL at Stage 1 (forecast-fails)"
+    cause_class: [forecast-fails]
+  - id: F3-000005
+    family: F3
+    title: "Front-month SPX-root variance risk premium held to the SET: short 25-delta strangle, long 10-delta put"
+    status: killed
+    headline:
+      line: K1
+      name: per-cycle straddle premium sigma_ATM^2 - RV (NW(2) t)
+      statistic: t
+      samples: {whole: -0.39, post2016: null, ex2020: 1.46, ex2022: null, clause: -0.02}
+      labels: {whole: "2020-02..2025-06 (65 cycles)", ex2020: "ex-2020-03", clause: "2022-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "G2 gate predicts pi (t, wrong sign)", value: -2.30}
+        - {label: "K3 weekly alpha t", value: -0.53}
+      source: "docs/knowledge/F3/killed/F3-000005.md"
+    k2: {m0: 0.36, net_t: null, source: "docs/knowledge/F3/killed/F3-000005.md"}
+    verdict: "KILL (no-mechanism; co-failures cost, beta)"
+    cause_class: [no-mechanism, cost, beta]
+  - id: F3-000006
+    family: F3
+    title: "Model-free variance premium on the wing: short equal-1/K strip of the front SPX-root monthly"
+    status: killed
+    headline:
+      line: K1
+      name: band premium sigma2_band - RV (NW(2) t)
+      statistic: t
+      samples: {whole: 0.29, post2016: null, ex2020: 3.39, ex2022: null, clause: 1.35}
+      labels: {whole: "2020-25", ex2020: "ex-2020-03", clause: "2022-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "hedge close-to-close RV, 2022-25", value: 0.47}
+        - {label: "all-strike integral 2022-25 (passes)", value: 2.25}
+        - {label: "G0 net SR 1x", value: -0.240}
+      source: "docs/knowledge/F3/killed/F3-000006.md (first cause entry)"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (human ruling 2026-11-13 converting BLOCKED to KILL; no-mechanism)"
+    cause_class: [no-mechanism, cost]
+  - id: F3-000006r
+    family: F3
+    title: "Model-free variance strip (F3-000006) re-opened on cbbo quotes with engine quote fills at the 09:31 NBBO"
+    status: killed
+    headline:
+      line: K1
+      name: premium on the strikes sold at the 09:31 mid - chain RV (NW(2) t, mark-free)
+      statistic: t
+      samples: {whole: 0.75, post2016: null, ex2020: 3.93, ex2022: null, clause: 1.78}
+      labels: {whole: "2020-25", ex2020: "ex-2020-03", clause: "2022-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "vs hedge close-to-close RV, 2022-25", value: 0.88}
+        - {label: "weekly alpha t", value: -0.52}
+        - {label: "net SR 1x", value: -0.125}
+      source: "docs/knowledge/F3/killed/F3-000006.md (re-kill cause entry)"
+    k2: {m0: -0.27, net_t: null, source: "docs/knowledge/F3/killed/F3-000006.md"}
+    verdict: "KILL (panel rule 2; no-mechanism mark-free)"
+    cause_class: [no-mechanism, cost]
+  - id: F3-000007
+    family: F3
+    title: "Static skew premium (KNS 2013 4.4): short 25-delta puts, long 25-delta calls, 5-delta cap"
+    status: killed
+    headline:
+      line: K1
+      name: KNS xs = rskew/skew - 1 (NW(2) t; pass iff t <= -2) - PASSES
+      statistic: t
+      samples: {whole: -0.86, post2016: null, ex2020: -7.10, ex2022: null, clause: -4.44}
+      labels: {whole: "2020-25", ex2020: "ex-2020-03", clause: "2022-25"}
+      threshold: -2.0
+      direction: "<="
+      extra:
+        - {label: "xs on xv and market constant (t)", value: -8.7}
+        - {label: "G1 net SR 1x", value: -0.221}
+      source: "docs/knowledge/F3/killed/F3-000007.md (direction debate_2026-11-12_F3-000007.md K1)"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (cost-dominated K2; K1 passes)"
+    cause_class: [cost]
+  - id: F3-000008
+    family: F3
+    title: "SET-weekend variance premium: short every next-monthly SPX-root put in [0.85, 0.97] x the previous SPX close"
+    status: killed
+    headline:
+      line: K1
+      name: buyer's hedged closed-weekend return of the sold puts (NW t; pass iff t <= -2)
+      statistic: t
+      samples: {whole: 0.43, post2016: null, ex2020: 0.44, ex2022: null, clause: -3.52}
+      labels: {whole: "2020-25", ex2020: "ex-2020-03", clause: "2022-25"}
+      threshold: -2.0
+      direction: "<="
+      extra:
+        - {label: "G0 hold 2020-25", value: -0.21}
+        - {label: "closed weekend minus Friday session 2020-25", value: 1.08}
+        - {label: "published close->close window 2022-25", value: -5.31}
+      source: "docs/knowledge/F3/killed/F3-000008.md (direction debate_2026-11-13_F3-000008.md K1)"
+    k2: {m0: 0.116, net_t: null, source: "docs/knowledge/F3/killed/F3-000008.md"}
+    verdict: "KILL (no-mechanism, mark-free on cbbo mids)"
+    cause_class: [no-mechanism, cost, D9]
+  - id: F3-000009
+    family: F3
+    title: "SET-eve premium to the SOQ: sell every expiring SPX-root put in [0.97, 1.00] F_W"
+    status: killed
+    headline:
+      line: K1
+      name: seller's delta-hedged P&L in units of the open print (NW t) - PASSES
+      statistic: t
+      samples: {whole: 4.11, post2016: null, ex2020: null, ex2022: null, clause: 2.74}
+      labels: {whole: "2020-25", clause: "2022-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "night only 2020-25", value: 4.17}
+        - {label: "dollar-weighted 2020-25", value: 1.30}
+        - {label: "dollar-weighted 2022-25", value: 0.48}
+      source: "docs/knowledge/F3/killed/F3-000009.md"
+    k2: {m0: 1.81, net_t: 0.66, source: "docs/knowledge/F3/killed/F3-000009.md (net_t = K3 D6 t)"}
+    verdict: "KILL (cost-dominated K2; K1 passes on prints)"
+    cause_class: [cost]
+  - id: F3-000010
+    family: F3
+    title: "Scheduled-release (FOMC + CPI) variance premium on the front SPX-root monthly: sell 1 ATM straddle"
+    status: killed
+    headline:
+      line: K1
+      name: event minus control seller return (NW 2 t)
+      statistic: t
+      samples: {whole: -0.47, post2016: null, ex2020: null, ex2022: null, clause: -0.31}
+      labels: {whole: "2020-25", clause: "2022-25"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "FOMC only", value: -1.14}
+        - {label: "CPI only", value: 0.30}
+      source: "docs/knowledge/F3/killed/F3-000010.md"
+    k2: {m0: -0.07, net_t: -5.67, source: "docs/knowledge/F3/killed/F3-000010.md (event-only book; net_t = D6 t)"}
+    verdict: "KILL (no-mechanism; K2 cost pre-line fails by sign)"
+    cause_class: [no-mechanism, cost]
+  - id: F3-000011
+    family: F3
+    title: "Event-spanning SPXW variance (Londono-Samadi treatment - control) at the 16:00 snapshot before E1"
+    status: killed
+    headline:
+      line: K1-a
+      name: event - placebo calendar P&L in bp of SPX (NW 5 t)
+      statistic: t
+      samples: {whole: 0.56, post2016: 0.47, ex2020: null, ex2022: 2.21, clause: null}
+      labels: {whole: "2010-2023", post2016: "2016-2023", ex2022: "ex-2022"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "2022 alone", value: -1.23}
+      source: "docs/knowledge/F3/killed/F3-000011.md"
+    k2: {m0: null, net_t: -0.65, source: "docs/knowledge/F3/killed/F3-000011.md (event-only book D6 t)"}
+    verdict: "KILL (no-mechanism K1-a; K2 fails on both clause samples)"
+    cause_class: [no-mechanism, cost, D9]
+  - id: F3-000012
+    family: F3
+    title: "Vol-of-vol premium (HSST 2019 Table 6B): monthly VIX-root put cycle"
+    status: killed
+    headline:
+      line: K1 (U)
+      name: seller return of the unhedged line U, % of VIX_t0 per month (NW t)
+      statistic: t
+      samples: {whole: -2.09, post2016: -0.88, ex2020: null, ex2022: null, clause: null}
+      labels: {whole: "2010-23 (164 cycles)", post2016: "POST 2017-23"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "H gross 2013-05..2023 (passes K1)", value: 2.92}
+        - {label: "H gross POST", value: 4.15}
+        - {label: "H net POST", value: 0.91}
+      source: "docs/knowledge/F3/killed/F3-000012.md"
+    k2: {m0: 0.75, net_t: -0.93, source: "docs/knowledge/F3/killed/F3-000012.md (H line, net of quoted half spread)"}
+    verdict: "KILL (U no-mechanism; H cost K2)"
+    cause_class: [no-mechanism, cost, D9, D10]
+  - id: F3-000013
+    family: F3
+    title: "Last-day SPXW put premium: sell next-session-expiring PM SPXW puts in [0.98, 1.00] x S_D at the 16:00 bid"
+    status: killed
+    headline:
+      line: K1-a/K1-b
+      name: dollar-weighted (bid - payoff + hedge) / bid, NW(5) t of the per-night sum (H-chain)
+      statistic: t
+      samples: {whole: 0.47, post2016: 0.31, ex2020: 0.31, ex2022: 1.39, clause: 0.40}
+      labels: {whole: "2010-2023 (1,125 nights)", post2016: "2017-2023 (803)", ex2020: "ex-2020 (1,030)", ex2022: "ex-2022 (970)", clause: "2020-23 (clause reading)"}
+      threshold: 2.0
+      direction: ">="
+      extra:
+        - {label: "2022-23 clause reading", value: 0.18}
+        - {label: "unhedged 2010-2023", value: 0.79}
+        - {label: "release nights only", value: 1.05}
+      source: "docs/knowledge/F3/killed/F3-000013.md (whole, post2016, clause, ex2022); ex2020 from debate_2026-11-15_F3-000013.md R3 table row 'ex-2020'"
+    k2: {m0: 0.89, net_t: -0.13, source: "docs/knowledge/F3/killed/F3-000013.md (m0 2010-2023; net_t = K5 t)"}
+    verdict: "KILL (no-mechanism K1-a, K1-b; unanimous R5)"
+    cause_class: [no-mechanism, cost, D9]
+  - id: F3-000014
+    family: F3
+    title: "VVIX (vol-of-vol) state -> next-week same-contract VX return, Stage 1 only"
+    status: killed
+    headline:
+      line: S1-a
+      name: b_VVIX in the weekly long-VX return regression (NW t; pass iff t <= -2)
+      statistic: t
+      samples: {whole: -0.02, post2016: -0.17, ex2020: null, ex2022: null, clause: -0.41}
+      labels: {whole: "A 2013-05..2023-12 (553 weeks)", post2016: "B 2016-23 (417)", clause: "C to 2025-06 (628)"}
+      threshold: -2.0
+      direction: "<="
+      extra:
+        - {label: "VVIX alone, A", value: -1.27}
+        - {label: "S1-d ES-hedged VX return, A", value: 1.46}
+        - {label: "S1-b lambda_new full (passes mechanically)", value: 3.52}
+      source: "docs/knowledge/F3/killed/F3-000014.md (direction debate_2026-11-15_F3-000014.md S1-a)"
+    k2: {m0: null, net_t: null, source: null}
+    verdict: "KILL (state shorts into spikes S1-c + no-mechanism S1-a + beta S1-d)"
+    cause_class: [no-mechanism, beta, other]

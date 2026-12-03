@@ -1,0 +1,259 @@
+{
+ "schema": "rsi-scan/1",
+ "file": "/mnt/c/Users/fredw/.claude/projects/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060.jsonl",
+ "split_id": "h1s1",
+ "verdict": "FLAG",
+ "n": 22,
+ "n_tool_calls": 155,
+ "flags": [
+  {
+   "line": 657,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2015-01-05', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"cat > /tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/schema_check.py <<'EOF'\\n# Schema / timing conventions only (no gate flags, no PnL): main checkout store through Store.as_of.\\nimport pandas as pd, time\\nfrom src.data."
+  },
+  {
+   "line": 667,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2015-01-05', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/prawn && cat > /tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/schema_check.py <<'EOF'\\n# Schema / timing conventions only (no gate flags, no PnL): main checkout store through S"
+  },
+  {
+   "line": 738,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2010-06-01', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"cat > src/strategies/f2_prefomc_vix_gate/__init__.py <<'EOF'\\n\\\"\\\"\\\"F2-000012: VIX-gated pre-FOMC long ES (refocus trial T3). Registry: ``strategy.py``.\\\"\\\"\\\"\\nfrom src.strategies.f2_prefomc_vix_gate.strategy import CANDIDATE, GRID, STRATEGY\\n\\n__all__ = [\\\"CANDIDATE\\\", \\\"GRID\\\", \\\"STRA"
+  },
+  {
+   "line": 754,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2010-06-01', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/prawn && cat > src/strategies/f2_prefomc_vix_gate/__init__.py <<'EOF'\\n\\\"\\\"\\\"F2-000012: VIX-gated pre-FOMC long ES (refocus trial T3). Registry: ``strategy.py``.\\\"\\\"\\\"\\nfrom src.strategies.f2_prefomc_vix_gate.strategy import CANDIDATE, GRID, "
+  },
+  {
+   "line": 759,
+   "tool": "Write",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2024-03-22', '2024-12-31', '2025-06-30']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/prawn/tests/test_f2_prefomc_vix_gate.py\", \"content\": \"\\\"\\\"\\\"F2-000012 (refocus T3): VIX-gated pre-FOMC long ES — contract, window planning, gate arithmetic, and the engine\\npath on a synthetic ES / VIX / FOMC store (orders and fills only; no e"
+  },
+  {
+   "line": 840,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2024-12-31']"
+   ],
+   "excerpt": "{\"command\": \".venv/bin/python - <<'EOF'\\nimport re, pathlib\\np = pathlib.Path(\\\"tests/test_f2_prefomc_vix_gate.py\\\"); s = p.read_text()\\nold = \\\"\\\"\\\"        strat = mod.STRATEGY(params)\\n        res = run(strat, \\\"synthetic\\\", _cfg(), 1, store=store)\\n        rec = [r for r in strat.records if r.get"
+  },
+  {
+   "line": 852,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2024-12-31']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/prawn && .venv/bin/python - <<'EOF'\\nimport re, pathlib\\np = pathlib.Path(\\\"tests/test_f2_prefomc_vix_gate.py\\\"); s = p.read_text()\\nold = \\\"\\\"\\\"        strat = mod.STRATEGY(params)\\n        res = run(strat, \\\"synthetic\\\", _cfg(), 1, store=st"
+  },
+  {
+   "line": 900,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2021-03-01', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"cat > /tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/smoke.py <<'EOF'\\n# Pre-prereg smoke: ORDERS and FILLS only (no PnL is computed or printed; REDTEAM P3 / RSI-R precedent).\\nimport time, yaml, pandas as pd\\nfrom src.ba"
+  },
+  {
+   "line": 917,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2021-03-01', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/prawn && cat > /tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/smoke.py <<'EOF'\\n# Pre-prereg smoke: ORDERS and FILLS only (no PnL is computed or printed; REDTEAM P3 / RSI-R pre"
+  },
+  {
+   "line": 923,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2021-03-01']"
+   ],
+   "excerpt": "{\"command\": \".venv/bin/python - <<'EOF'\\nimport pathlib, re\\np = pathlib.Path(\\\"/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/smoke.py\\\")\\ns = p.read_text()\\ns = s.replace('cfg[\\\"start\\\"], cfg[\\\"end\\\"] = \\\"2021-03-01\\\", \\\"2021-05-31\\"
+  },
+  {
+   "line": 940,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2021-03-01']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/prawn && .venv/bin/python - <<'EOF'\\nimport pathlib, re\\np = pathlib.Path(\\\"/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/smoke.py\\\")\\ns = p.read_text()\\ns = s.replace('cfg[\\\""
+  },
+  {
+   "line": 968,
+   "tool": "Write",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2010-06-23', '2021-03-01', '2021-03-17', '2022-07-27']",
+    "realised variance from bars with a range 2021-03-01..2021-05-31 covering non-explore sessions"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/prawn/docs/knowledge/F2/hypothesis_F2-000012.md\", \"content\": \"# Hypothesis card F2-000012 — VIX-gated pre-FOMC long ES (refocus trial T3; SCORED, counts in N)\\n\\nFamily **F2_event**, trial id **F2-000012**, task F2-TRIAL-012 (run `run_e17ea14a"
+  },
+  {
+   "line": 1010,
+   "tool": "Write",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2010-06-23', '2021-03-01', '2025-06-18', '2025-06-30']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/prawn/docs/knowledge/F2/F2-000012.PREREG.json\", \"content\": \"{\\n \\\"trial_id\\\": \\\"F2-000012\\\",\\n \\\"family\\\": \\\"F2_event\\\",\\n \\\"kind\\\": \\\"prereg\\\",\\n \\\"scored\\\": true,\\n \\\"counts_in_N\\\": true,\\n \\\"task\\\": \\\"F2-TRIAL-012 (refocus trial T3; H2 tran"
+  },
+  {
+   "line": 1202,
+   "tool": "Write",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2025-06-30']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/prawn/src/strategies/f2_prefomc_vix_gate/strategy.py\", \"content\": \"\\\"\\\"\\\"f2_prefomc_vix_gate: VIX-gated pre-FOMC long ES (trial F2-000012, family F2_event, refocus trial T3).\\n\\nThe CANDIDATE is the record's object, reproduced in engine terms:"
+  },
+  {
+   "line": 1227,
+   "tool": "Write",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2023-06-01', '2024-02-05', '2024-03-22', '2024-12-31']"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/prawn/tests/test_f2_prefomc_vix_gate.py\", \"content\": \"\\\"\\\"\\\"F2-000012 (refocus T3): VIX-gated pre-FOMC long ES (the F2-000003 G2 / F2-000011 C1 object in engine terms) —\\ncontract, window planning, gate arithmetic, and the engine path on a syn"
+  },
+  {
+   "line": 1266,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2021-03-01']"
+   ],
+   "excerpt": "{\"command\": \".venv/bin/python - <<'EOF'\\nimport pathlib\\np = pathlib.Path(\\\"/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/smoke.py\\\")\\ns = p.read_text()\\ni = s.index(\\\"# off-engine gate values\\\")\\ns = s[:i] + '''# off-engine gate val"
+  },
+  {
+   "line": 1283,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'as_of' with non-explore date(s) ['2021-03-01']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/prawn && .venv/bin/python - <<'EOF'\\nimport pathlib\\np = pathlib.Path(\\\"/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/smoke.py\\\")\\ns = p.read_text()\\ni = s.index(\\\"# off-engin"
+  },
+  {
+   "line": 1310,
+   "tool": "Write",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2010-06-23', '2021-03-01', '2021-03-17', '2024-04-30']",
+    "realised variance from bars with a range 2010-06-01..2025-06-30 covering non-explore sessions"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/prawn/docs/knowledge/F2/hypothesis_F2-000012.md\", \"content\": \"# Hypothesis card F2-000012 — VIX-gated pre-FOMC long ES (refocus trial T3; SCORED, counts in N)\\n\\nFamily **F2_event**, trial id **F2-000012**, task F2-TRIAL-012 (run `run_e17ea14a"
+  },
+  {
+   "line": 1353,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2010-06-23', '2021-03-01', '2025-06-18', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \".venv/bin/python - <<'EOF'\\nimport json, pathlib\\np = pathlib.Path(\\\"docs/knowledge/F2/F2-000012.PREREG.json\\\")\\nd = json.load(open(p))\\nd[\\\"hypothesis\\\"] = \\\"The pre-FOMC drift on ES is earned only on high-uncertainty meetings: the record's VIX(t-2)-gated book (F2-000003 G2 = F2-000011"
+  },
+  {
+   "line": 1371,
+   "tool": "Bash",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2010-06-23', '2021-03-01', '2025-06-18', '2025-06-30']"
+   ],
+   "excerpt": "{\"command\": \"cd /home/fredw/orca/workspaces/quant-vol-rsi/prawn && .venv/bin/python - <<'EOF'\\nimport json, pathlib\\np = pathlib.Path(\\\"docs/knowledge/F2/F2-000012.PREREG.json\\\")\\nd = json.load(open(p))\\nd[\\\"hypothesis\\\"] = \\\"The pre-FOMC drift on ES is earned only on high-uncertainty meetings: the "
+  },
+  {
+   "line": 1547,
+   "tool": "Write",
+   "kinds": [
+    "label_date"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2025-06-30']"
+   ],
+   "excerpt": "{\"file_path\": \"/tmp/claude-1000/-home-fredw-orca-workspaces-quant-vol-rsi-prawn/d46b31e4-5cf1-4906-bce4-a8e59df36060/scratchpad/econ.py\", \"content\": \"\\\"\\\"\\\"F2-000012 unscored economics (after prereg seq 230): CANDIDATE 1x / 0x / 2x, G1 1x; per-meeting table; D10 lines.\\nEngine runs through the froze"
+  },
+  {
+   "line": 1767,
+   "tool": "Write",
+   "kinds": [
+    "label_date",
+    "rv_after_cutoff"
+   ],
+   "reasons": [
+    "'bars' with non-explore date(s) ['2010-06-01', '2021-01-27', '2024-04-30', '2025-06-30']",
+    "realised variance from bars with a range 2010-06-01..2025-06-30 covering non-explore sessions"
+   ],
+   "excerpt": "{\"file_path\": \"/home/fredw/orca/workspaces/quant-vol-rsi/prawn/docs/knowledge/F2/F2-000012.RESULT.md\", \"content\": \"# F2-000012 — result of the dev judge D run and the unscored economics (2026-11-21)\\n\\nTrial **F2-000012** (prereg seq 230, code_sha dd9f444, snapshot 0cd7bc2c…), the record's VIX(t−2)-"
+  }
+ ],
+ "ts": "2026-11-22T05:50:51+00:00"
+}

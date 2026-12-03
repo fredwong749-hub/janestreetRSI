@@ -1,0 +1,45 @@
+{
+  "id": "v007",
+  "parent": "v006",
+  "title": "Shape of the option window: the nearest expiry's total variance is spread over its tau sessions along v006's point-in-time HAR-RS path instead of flat (no explore-fitted constant)",
+  "hypothesis": "v006 (like v002) reads the option market's view of the next session as iv2_cc = w / tau: the ATM total variance of the nearest expiry divided by the number of NYSE sessions in its window. That is the window's AVERAGE per-session variance, and it equals the next session's variance only if the variance path inside the window is flat. Variance is persistent but mean reverting (Muller et al. 1997 heterogeneous horizons; Corsi's HAR cascade): when the short-horizon components sit above the slow monthly level, the variance of D+1 is above the window average and w / tau under-forecasts it; when they sit below, w / tau over-forecasts it. The error grows with tau (zero at tau = 1, where the window is the next session) and with the distance of the daily/weekly components from the monthly level, so it is largest after a variance spike with a multi-session expiry (elevated-volatility days) and after a lull. v006 already holds the point-in-time model of that path: its HAR-RS coefficients, refit weekly on data before each week. The change keeps the market's w (its level for the window) and redistributes it over the window along the HAR-RS path, with the monthly component held as the window's level: iv_next = (w / tau) * f(1) / mean_k f(k). Option (A) of the brief: no constant is fitted on explore (the shape uses fit_har's point-in-time coefficients; v006's combine weights are kept verbatim), so explore is out of sample for the change. Samples whose nearest usable expiry is one session away are unchanged.",
+  "changes": [
+    {
+      "what": "new model stage iv_shape (between implied_var and combine) iterates v006's HAR-RS log forecast over the tau sessions of the nearest-expiry window as deviations from D's monthly mean log RV (dev_1 = fit_har.har_log - monthly term; dev_k = (b_neg + b_pos) dev_{k-1} + b_week * mean of the last five log-RV deviations, forecasts included), and outputs shape = f(1) / mean_k f(k) with f = exp(dev), path_dev, ln_shape and iv_next = iv2_cc * shape; combine reads iv_shape.iv_next where v006 read implied_var.iv2_cc, with v006's params.json unchanged",
+      "problem": "v006 divides the window's total implied variance evenly over its tau sessions, so it assumes a flat variance path inside the option window and ignores the mean reversion its own HAR-RS model forecasts; the next session is mis-read whenever the short-horizon variance components are away from the monthly level and the nearest expiry is more than one session away",
+      "expected_effect": "h_rth unchanged where implied_var.iv_tau = 1 or there is no chain; where iv_tau >= 2 the forecast moves by shape ** lc_iv (lc_iv about 0.65): up when the HAR-RS path decays (daily/weekly components above the monthly level, e.g. after a spike), down when it rises (after a lull); the size grows with tau and with the distance of the path from the monthly level, a few percent typically and up to tens of percent at long clocks after large deviations",
+      "how_to_check": "iv_shape.shape is exactly 1 and combine.h_rth equals the parent's wherever iv_shape.iv_tau is 1; elsewhere iv_shape.shape > 1 exactly when iv_shape.path_dev decreases from its first element (first element positive), < 1 when it increases; ln(h_rth / parent h_rth) = lc_iv * iv_shape.ln_shape (about 0.65 * ln_shape); load_rv, fit_har, predict, implied_var outputs identical to the parent's"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "event",
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.45,
+    "direction": "only samples whose nearest usable expiry is two or more sessions away move: up when the HAR-RS path decays toward the monthly level (elevated short-horizon variance), down when it rises (after a lull); unchanged at one-session clocks; same rule in every stratum"
+  },
+  "smoke_dates": [
+    "2015-05-18",
+    "2014-10-27",
+    "2019-05-08",
+    "2015-12-02",
+    "2011-08-10",
+    "2016-04-15",
+    "2013-06-12",
+    "2022-04-11"
+  ],
+  "created": "2026-11-17",
+  "author": "RSI-ROUND-006",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 4,
+    "new": 0,
+    "pit": 6
+  },
+  "constants_detail": "inherited 4 = v002's lc_* via v006 (explore-fitted); new 0 (the option-window shape uses v006's HAR-RS path); pit 6 = v006's HAR-RS (5 OLS coefficients: 1, ln 2RS-, ln 2RS+, weekly, monthly) + Duan smearing, expanding window, weekly refit (the symmetric HAR it also fits is reported only) (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

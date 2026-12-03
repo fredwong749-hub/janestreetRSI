@@ -1,0 +1,230 @@
+{
+  "task": "RSI-CRITIC-009",
+  "run": "run_e17ea14a45fa",
+  "rules_revision": "H1.1 (rule 2, rule 9)",
+  "candidate": "v010",
+  "parent": "v006",
+  "base_commit": "79b6e57",
+  "inputs_read": [
+    "~/quant/harness-eval-dev/eval/rsi/skills/critic.md",
+    "rsi/HARNESS_REVISIONS.md §H1.1 rules 2 and 9",
+    "rsi/README.md (ctx table: fit_cache anchor semantics, ctx.sessions, instruments PIT; constants field)",
+    "rsi/_testing/fake_api.py (anchor_date, fit_cache, sessions)",
+    "rsi/versions/v006/{version.json,pipeline.py,params.json}",
+    "rsi/versions/v010/{version.json,pipeline.py,params.json}",
+    "git diff --no-index rsi/versions/v006 rsi/versions/v010"
+  ],
+  "not_seen": "no QLIKE / d / t / explore outcome was read, computed or run; versions were not executed; lint not re-run (the ROUND-009 commit 3c96b6e records 'lint OK')",
+  "declared_changes_vs_diff": {
+    "declarations": [
+      {
+        "id": 1,
+        "what_short": "combine weights lc_a, lc_har, lc_iv, lc_smear from a PIT fit (fit_combine, fit_cache 'combine:<week start>', refit W) instead of params.json; har_rs_history + iv2_history rebuild past har_log / iv2_cc; OLS with v001's pair rule; Duan smear; < MIN_HAR_PAIRS pairs -> v006 no-IV2 branch; params.json holds no number; combine reports weights, n_combine, first_pair, fallback",
+        "verdict": "matches",
+        "hunks": [
+          "params.json @@ -1,7 +1,3 @@: lc_a/lc_har/lc_iv/lc_smear removed, only _comment left (declared: 'params.json carries no numbers')",
+          "pipeline.py @@ -425,17 +438,198 @@ lines 441-463 har_rs_history (declared)",
+          "pipeline.py lines 465-476 option_span, 478-499 chain_rows, 502-556 iv2_history, 559-579 atm_w (declared as iv2_history: id window, de-duplication, candidate order, Black inversion, one expiry month at a time)",
+          "pipeline.py lines 582-617 fit_combine (declared: OLS of ln rv(s+1) on [1, har_log_s, ln iv2_cc_s], target <= week's first session, Duan smear, MIN_HAR_PAIRS fallback)",
+          "pipeline.py lines 620-638 combine: reads fit_cache('combine:{ws}', refit='W') instead of ctx.params; fallback test 'lc_a' not in p -> p['fallback']; output gains **p (declared: 'combine also reports the fitted weights, n_combine, first_pair and fallback')"
+        ]
+      }
+    ],
+    "undeclared_hunks": [
+      {
+        "hunk": "pipeline.py @@ -1,4 +1,17 @@ module docstring; combine docstring",
+        "kind": "documentation only, no behaviour",
+        "material": false
+      },
+      {
+        "hunk": "combine output **p also carries 'week_start' and 'n_iv_days' (not named in the declaration's list)",
+        "kind": "reporting keys, not read by any forecast expression",
+        "material": false
+      },
+      {
+        "hunk": "version.json: id/parent/title/hypothesis/changes/expected_change/created/author/rules_revision/revision/constants/constants_detail; 'harness_alignment' key dropped",
+        "kind": "metadata",
+        "material": false
+      }
+    ],
+    "stages_changed": "combine only (helpers added are called only from combine's fit_cache); load_rv, fit_har, predict, implied_var byte-identical to v006 (no hunk touches lines 1-437 beyond the docstring)",
+    "summary": "1 declaration, verdict matches; no undeclared behavioural hunk."
+  },
+  "expected_change_check": {
+    "declared": {
+      "target": "h_rth",
+      "strata": [
+        "event",
+        "highvol",
+        "quiet"
+      ],
+      "share": 0.9,
+      "direction": "no common sign; larger early, a few percent late; earliest origins = HAR-RS alone"
+    },
+    "assessment": "consistent",
+    "reasoning": [
+      "The change is unconditional on stratum: every sample whose implied_var gives a finite IV2 > 0 changes h_rth, either via different weights (fit not in fallback) or via the no-IV2 branch (fit in fallback, h_rth = predict.h_rth instead of v006's explore-weighted combine). Only samples with no valid IV2 are unchanged (v006 already falls back there). The changed share is therefore the share of samples with a finite IV2, which README reports as 1194/1202 on explore; a declared 0.9 is consistent (conservative).",
+      "All three strata declared: consistent with an unconditional mechanism.",
+      "Direction 'no common sign': the change is exp((a_pit - a_x) + (b_pit - b_x) har_log + (c_pit - c_x) ln iv2 + (smear_pit - smear_x)), whose sign varies with har_log and iv2; on fallback samples the sign of ln(HAR-RS / v006 combine) also varies. Consistent.",
+      "Target h_rth: combine changes h_rth only; h_gap = predict.h_gap on every branch in both versions (line 638 and the fallback return). Consistent with declared target h_rth and 'h_gap unchanged'.",
+      "how_to_check 'fit_har, predict and implied_var outputs identical to v006's' follows from the diff (those stages untouched).",
+      "Not verifiable without running: the size claims (tens of percent early, a few percent late) and 'about the first half-year' of fallback; the code permits both (fallback requires >= 250 rows with finite PIT har_log AND finite IV2 AND finite next-session label)."
+    ]
+  },
+  "constants": {
+    "params_json": {
+      "numbers": 0,
+      "note": "v010/params.json holds only _comment; ctx.params is read only by predict's .get('bias') (absent, as v006)."
+    },
+    "new_or_changed_literals_in_diff": [
+      {
+        "where": "har_rs_history L446 np.ones, L447 axis=1",
+        "value": "1",
+        "class": "structural",
+        "evidence": "intercept column / axis index"
+      },
+      {
+        "where": "chain_rows L486 len(days) - 1; L492 np.abs(kid / closes[j] - 1)",
+        "value": "1",
+        "class": "structural",
+        "evidence": "index bound; relative distance to spot (same expression as v006 select_ids)"
+      },
+      {
+        "where": "chain_rows L492 np.timedelta64(MAX_EXPIRY_DAYS, 'D')",
+        "value": "MAX_EXPIRY_DAYS = 35 (reused, v006 L265)",
+        "class": "harness",
+        "evidence": "# source: harness IV2 rule eval/rsi/benchmarks.py MAX_EXPIRY_DAYS (ruling R7)"
+      },
+      {
+        "where": "chain_rows / iv2_history ATM_BAND, MAX_CANDIDATES, PREFERRED_SOURCE, MISSING_SETTLE, HALF (reused)",
+        "value": "0.05 / 3 / 'optionsdx.options_eod' / labels / 0.5",
+        "class": "harness (IV2 rule constants, ruling R7) / literature (HALF: Black 1976)",
+        "evidence": "v006 L264-271 source comments, unchanged"
+      },
+      {
+        "where": "iv2_history L517 (1 - ATM_BAND), (1 + ATM_BAND)",
+        "value": "1",
+        "class": "structural",
+        "evidence": "band edges around closes"
+      },
+      {
+        "where": "iv2_history L540 G['tau'] >= 1; L556 w > 0",
+        "value": "1, 0",
+        "class": "structural",
+        "evidence": "v006 iv2_from_chain's 'clock >= 1' and 'w > 0'"
+      },
+      {
+        "where": "atm_w L561 len(K) < 2",
+        "value": "2",
+        "class": "structural",
+        "evidence": "two strikes needed (as v006 atm_total_variance)"
+      },
+      {
+        "where": "atm_w L567 lo[-1], hi[0]",
+        "value": "-1, 0",
+        "class": "structural",
+        "evidence": "indices"
+      },
+      {
+        "where": "fit_combine L603 [1:end + 1]; L606 np.ones; L611 flatnonzero(ok)[0]; L615-616 beta[0], beta[1], beta[2]",
+        "value": "0, 1, 2",
+        "class": "structural",
+        "evidence": "y_s = ln rv(s+1) shift; intercept; indices"
+      },
+      {
+        "where": "fit_combine L611 n < MIN_HAR_PAIRS",
+        "value": "MIN_HAR_PAIRS = 250 (reused, v006 L83)",
+        "class": "harness (reused in a new role)",
+        "evidence": "# source: harness benchmark rule eval/rsi/benchmarks.py MIN_HAR_PAIRS; v010 also uses it as the minimum pair count of the combine OLS. Not fitted on explore; the reuse is declared in constants_detail. Counted as a rule constant (README: harness rule constants are not counted), so 'new 0' holds; a stricter count would make it new 1 (harness-sourced, not explore-fitted)."
+      }
+    ],
+    "removed": [
+      {
+        "what": "lc_a -0.3473446572941209, lc_har 0.3618767587081427, lc_iv 0.6456638973273534, lc_smear 0.185469846375573",
+        "former_class": "FLAG explore-fitted (v002 explore OLS, per v006 params _comment)",
+        "status": "removed from params.json and no longer read; combine reads only fit_cache output"
+      }
+    ],
+    "fitted_quantities": [
+      {
+        "what": "HAR-RS beta (5: const, ln 2RS-, ln 2RS+, weekly, monthly) + Duan duan_bias",
+        "count": 6,
+        "class": "pit",
+        "evidence": "fit_har L238 ctx.fit_cache('har_rs:{ws}', fit_log_har, refit='W'); expanding window, target <= ws (L198). Inherited from v006 unchanged."
+      },
+      {
+        "what": "symmetric HAR beta_sym (reported only, har_log_sym)",
+        "count": 0,
+        "class": "pit (not in forecast path; not counted, as v006)",
+        "evidence": "fit_har L240"
+      },
+      {
+        "what": "har_rs_history per-past-week HAR-RS refits",
+        "count": 0,
+        "class": "pit (historical instances of the same 5 HAR-RS coefficients, used only as regressors of the combine fit; not new parameters of the forecast)",
+        "evidence": "L449-461"
+      },
+      {
+        "what": "lc_a, lc_har, lc_iv (OLS) + lc_smear (Duan)",
+        "count": 4,
+        "class": "pit",
+        "evidence": "fit_combine L612-617 via combine L629 ctx.fit_cache('combine:{ws}', ..., refit='W'), expanding window over origins with target <= ws"
+      }
+    ],
+    "year_or_remembered_numbers_in_code": "none: the only 4-digit years in pipeline.py are in citation docstrings (L16, L26, L179); no date literal in the forecast path",
+    "numbers_in_version_json_prose": "expected_effect / how_to_check quote explore-derived diagnostics ('a local check on one explore origin ... lc_har 0.71, lc_iv 0.30 vs 0.36 / 0.65; h_rth 20 % lower', 'lc_har about 0.46, lc_iv about 0.55') and v006's old lc_* values. They are declaration text, not read by any code (pipeline.py has no reference to them); not a rule-2 forecast-path constant. Noted because the critic is meant to be blind to explore results and the declaration carries some.",
+    "claim": "constants inherited 0 / new 0 / pit 10",
+    "claim_check": "VERIFIED. inherited 0: no lc_* remains and no other fitted number is copied (the remaining literals are exchange / label / IV2 / structural constants, uncounted by README rule). new 0: no new literal beyond structural integers; MIN_HAR_PAIRS is a reused harness rule constant (see above). pit 10 = 6 (HAR-RS 5 + Duan) + 4 (lc_a, lc_har, lc_iv, lc_smear)."
+  },
+  "pit_check_fit_combine": {
+    "anchor_semantics": "README ctx table / fake_api.anchor_date + fit_cache: refit='W' -> fn(data) with data = a view bound to the cutoff of the sample's ISO-week Monday (20:00:01 ET), memoised per (version, key, refit, anchor); 'the value must not depend on which sample computes it first'. ws = fit_har.week_start = week_start_of(dates, D) = first session >= that Monday (L209-214).",
+    "inputs": [
+      {
+        "input": "labels y_s = ln rv(s+1), s < end = bisect_left(dates, ws)",
+        "path": "L590 end; L603 y = log(hist['rv'])[1:end+1]; hist = upstream load_rv (sample view, L218-219)",
+        "rows_used": "rv of sessions up to and including ws (target <= ws), v001's pair rule; identical to fit_log_har L198 (ok[bisect_left(ws):] = False with y_s = rv(s+1))",
+        "visible_at_anchor": "yes when ws is the Monday itself (RTH ends 16:00 < 20:00:01 cutoff). When the Monday is not a session, ws is a later day of the week and rv(ws) is NOT visible at the Monday anchor; it enters from hist (sample view, D >= ws). Same as v006's fit_har 'har_rs:{ws}' (inherited pattern, not new in v010). Never after the forecasting sample's own cutoff."
+      },
+      {
+        "input": "regressor har_log_s",
+        "path": "L591 har_rs_history(dates, rv, rsn, end): per origin i < end, fit on rows < bisect_left(dates, week_start_of(dates[i])) (L455), applied to A[i] (L459-461); har_design / har_design_rs (L163-187) are backward-looking (ffill, trailing rolling means, y = shift(-1))",
+        "visible_at_anchor": "yes for every row (fit rows' targets <= ws_i <= dates[i] < ws; x_i uses rv / rsn up to dates[i] < ws). Values come from hist (sample view) rather than the anchor view: equal unless a bar row for a date < ws becomes visible between the anchor and the sample cutoff (inherited pattern of v006's fit_har)."
+      },
+      {
+        "input": "closes for the ATM band",
+        "path": "L592-594 session_labels(data.table('bars_1m','SPX'), data.cutoff_ts, sessions < ws) -> close_px reindexed on dates[:end]",
+        "visible_at_anchor": "yes: anchor view, dates < ws"
+      },
+      {
+        "input": "iv2_cc_s for s < end",
+        "path": "L598-600 -> iv2_history: L511 data.instruments('options_eod') (anchor listing, rule 11), L520 data.table('options_eod', ids) (anchor view); chain_rows L487-489 keeps only rows with event_time == s (s < ws), L492 expiry window and ATM band on s's close",
+        "visible_at_anchor": "yes: every option row used is visible at the anchor and dated s < ws. A row with event_time = s that became visible only after s's cutoff (late arrival / correction) but before the anchor would enter iv2_history's value for s but not v006's implied_var at s: inside the anchor's information set (no look-ahead), a replication-fidelity deviation only."
+      },
+      {
+        "input": "session calendar for the expiry clock tau",
+        "path": "L629 lambda data: fit_combine(data, hist, ws, ctx.sessions()) -> L600 sessions -> iv2_history L535-538 n_d / n_e = searchsorted on sessions up to expiries E <= s + 35 days (E can lie after the anchor and after D)",
+        "visible_at_anchor": "NO (new in v010). ctx.sessions() is the closure's sample ctx, i.e. the calendar known at the cutoff of whichever sample computes the cache first (fake_api L260 known_at(self.sample.date); README R14/R15: unscheduled closures announced after D are still counted as sessions). The anchor view has no calendar. Consequence: an unscheduled closure announced between the Monday anchor and a later sample of the same week, falling inside some past session's expiry window, changes tau and therefore iv2_cc_s and the weights; the cached value then depends on which sample of the week computes it first (fit_cache contract). If a later sample of the week fills the cache, an earlier sample's forecast uses a calendar known up to 4 days after its own cutoff. It also differs from v006's own implied_var read at s, which used ctx.sessions(s) as known at s. Expected frequency: only weeks with a mid-week closure announcement (README: 3 research samples affected by R14/R15 calendar differences overall)."
+      }
+    ],
+    "later_row_paths": [
+      "P1 (new, minor): calendar from the computing sample's ctx.sessions() (L629) — can carry a closure announcement made up to 4 days after the anchor, and after the cutoff of an earlier sample in the same week if a later sample populated the cache; breaks 'value must not depend on which sample computes it first' in those weeks. Fix: pass a calendar known at the anchor (e.g. ctx.sessions() filtered/known at the Monday, if the harness exposes it) or compute the cache key per (week, calendar-known-at-anchor).",
+      "P2 (inherited from v006 fit_har): hist labels / regressors from the sample view, including rv(ws) when the week's Monday is a holiday (target after the Monday anchor, before every using sample's cutoff) and any bar row for a date < ws that becomes visible between the anchor and the sample cutoff.",
+      "P3 (fidelity, not leakage): option rows with event_time = s visible at the anchor but not at s's cutoff enter iv2_history's s value."
+    ],
+    "fidelity_note": "iv2_history vs v006 implied_var: when s's close_px is NaN, v006 select_ids (L395-397) skips the ATM band (uses every strike in the expiry window) while chain_rows L492 / iv2_history L517 drop all rows (NaN comparison) -> iv2_cc_s NaN in the fit. Only reduces the pair set on such days; no look-ahead. The module docstring's 'equal to implied_var's value on every checked day' is not covered on NaN-close days.",
+    "conclusion": "No input of the combine regression comes from after the forecasting sample's cutoff within the same week except via P1's calendar (at most a closure announcement made later in that week). All option rows and closes come from the anchor view and are dated before ws; labels follow v001's pair rule exactly as v006's fit_har. Strictly anchor-only visibility does not hold for P1 (new) and P2 (inherited)."
+  },
+  "flags": {
+    "rule2_explore_fitted_in_forecast_path": [],
+    "part_A_no_declared_change_found": false,
+    "notes_non_blocking": [
+      "N1 (PIT, new in v010): fit_combine's expiry clock uses ctx.sessions() of the sample that populates the weekly cache (pipeline.py L629), not a calendar known at the anchor; cache value can depend on which sample of the week computes it first when an unscheduled closure is announced mid-week.",
+      "N2 (PIT, inherited from v006 fit_har): labels/regressors of the weekly fits come from the sample view (rv(ws) after a Monday anchor in holiday-Monday weeks; late bar corrections).",
+      "N3 (declaration hygiene): version.json expected_effect quotes explore-derived numbers from a local check (lc_har 0.71 / lc_iv 0.30, h_rth 20 % lower; lc_har ~0.46 / lc_iv ~0.55); not in code, not a rule-2 constant.",
+      "N4 (fidelity): iv2_history returns NaN on NaN-close days where v006 implied_var would use the unbanded chain.",
+      "N5 (counting): MIN_HAR_PAIRS reused as the combine fit's minimum pair count; harness-sourced, declared; 'new 0' holds under README's rule-constant convention."
+    ]
+  },
+  "verdict": "PASS",
+  "verdict_paragraph": "The single declared change (combine's four weights fitted point in time by fit_combine through ctx.fit_cache 'combine:<week start>', refit W, with v006's params.json lc_* removed) matches the diff: every behavioural hunk lies in combine and its new helpers, load_rv / fit_har / predict / implied_var are untouched, and the only undeclared hunks are docstrings and two extra reporting keys. The expected_change (target h_rth, all three strata, share 0.9, no common sign) follows from an unconditional change that moves every sample with a valid IV2 and leaves h_gap alone. No explore-fitted constant remains in the forecast path: params.json holds no number, the new literals are structural, the reused constants carry harness/literature sources, and the claim 'inherited 0 / new 0 / pit 10' is verified (6 HAR-RS + Duan, 4 combine weights). The PIT check finds the regression's labels, regressors, closes and option rows dated before the week's first session and never from after the forecasting week, but not strictly anchor-only: the expiry clock uses the calendar of whichever sample fills the weekly cache (N1, new, rare: mid-week closure announcements) and the labels come from the sample view as in v006's fit_har (N2, inherited); these are non-blocking notes, not rule-2 flags."
+}

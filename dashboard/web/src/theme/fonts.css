@@ -1,0 +1,9 @@
+/* Inter (rsms, OFL-1.1) bundled from the `inter-ui` npm package: the full variable font, which keeps the
+   OpenType features Kado names (tnum, zero, ss02, cv09). No runtime network: Vite copies the file into dist/. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("../../node_modules/inter-ui/variable/InterVariable.woff2") format("woff2");
+}

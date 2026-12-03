@@ -1,0 +1,6 @@
+note_id: R-Costs-004
+claim: No vendor reachable through our existing account sells the VIX INDEX at 1-minute resolution: Databento lists no index-value dataset (31 datasets; XCBF.PITCH carries VX futures, OPRA carries VIX options, neither carries the VIX index); FirstRate Data sells VIX index 1/5/30-minute, 1-hour and daily OHLC bars from 2008-01-02 (price not displayed on the product page; USD 99.95/yr update subscription mentioned); Cboe's VIX historical page offers daily values free and points to Cboe DataShop for custom data, with no 1-minute VIX index product found on the listing.
+source: Databento `metadata.list_datasets` (2026-11-13, `scripts/databento_quotes_out.txt` header run); FirstRate Data, https://firstratedata.com/i/index/VIX ; Cboe, https://www.cboe.com/tradable_products/vix/vix_historical_data . All retrieved 2026-11-13.
+grade: PRIMARY for each vendor's description of its own product; the FirstRate price is UNQUOTED (not displayed).
+relevance: DATA-MEMO (VIX 1-minute line); F1-000001 / F1-000002 / F1-000003 do_not_retry_unless mention "intraday VX/VIX data".
+usable_as: cost number = UNQUOTED; background for the memo's recommendation (the VIX index is not tradable, so 1-minute VIX only adds a signal input, never a payoff — it cannot satisfy any clause that asks for a payoff).

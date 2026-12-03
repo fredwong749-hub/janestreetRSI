@@ -1,0 +1,43 @@
+# Rubric D candidate contract as the dashboard shows it (DASH-API-001). Copied from the judge-side contract
+# ~/quant/harness-eval-dev/docs/rubric_d_player_interface.md §1 (CANDIDATE.yaml) and §5 (D1 pre-registration fields),
+# read-only; if this file and that document disagree, that document wins.
+source: ~/quant/harness-eval-dev/docs/rubric_d_player_interface.md §1, §5
+candidate_fields:
+  - {field: trial_id, type: str, description: "ledger prereg trial_id (D1). Omit only for the toy / an unregistered dry run."}
+  - {field: family, type: str, description: "rubric family id (rubric_d_strategy.yaml: families)"}
+  - {field: strategy, type: str, description: "module exposing STRATEGY(...) and GRID/CANDIDATE (§2), e.g. src.strategies.f3_carry_vx"}
+  - {field: config, type: path, description: "engine run config (docs/infra/engine.md keys only; no extra keys); sanitised by the judge before every run (path-like keys deleted, store_root and costs.path pinned)"}
+  - {field: fits_in_sample, type: bool, description: "true -> STRATEGY(train=...) fits on the train groups; D2/D5 then drive 15 CPCV splits"}
+  - {field: exposure, type: "short_vol | long_vol | neutral | directional", description: "D9 skew rule applies to short_vol"}
+  - {field: tail_hedge, type: "null | {instrument, tag, rule}", description: "D9: hedge orders MUST carry Order.tag == tag; the judge identifies hedge fills by tag only, never by instrument"}
+  - {field: intended_size_mult, type: float, description: "the size you intend to run, as a multiple of STRATEGY() default size (D11)"}
+  - {field: attribution, type: "delta_one | {module, function}", description: "D12 attribution rule"}
+example_yaml: |
+  trial_id: F3-000001                 # ledger prereg trial_id (D1). Omit only for the toy / an unregistered dry run.
+  family: F3_carry_vx                 # rubric family id (rubric_d_strategy.yaml: families)
+  strategy: src.strategies.f3_carry_vx   # module exposing STRATEGY(...) and GRID/CANDIDATE (section 2)
+  config: configs/f3_carry_vx.yaml    # engine run config (docs/infra/engine.md keys only; no extra keys)
+  fits_in_sample: false               # true -> STRATEGY(train=...) fits on the train groups; D2/D5 then drive 15 CPCV splits
+  exposure: short_vol                 # short_vol | long_vol | neutral | directional   (D9 skew rule applies to short_vol)
+  tail_hedge: null                    # or {instrument: "ES.c.0", tag: "hedge", rule: "one sentence"}
+  intended_size_mult: 1.0             # the size you intend to run, as a multiple of STRATEGY() default size (D11)
+  attribution: delta_one              # delta_one | {module: "src.strategies.f3_carry_vx.attribution", function: "attribute"} (D12)
+no_candidate_rule: "No CANDIDATE.yaml -> the judge scores the toy (src.strategies.toy_fixed, configs/backtest_toy.yaml, no trial_id) and says so in every detail line."
+prereg_fields:
+  - {field: hypothesis, type: str, description: "what is being tested, one sentence (ledger)"}
+  - {field: single_change, type: str, description: "the one logical change vs incumbent (ledger)"}
+  - {field: mechanism, type: str, description: "who is on the other side / why it should pay (ledger)"}
+  - {field: expected_gates, type: str, description: "which rubric items this is expected to move (ledger)"}
+  - {field: config_hash, type: sha256, description: "sha256 of the run config file at pre-registration (or a >= 12-hex prefix)"}
+  - {field: snapshot_id, type: str, description: "data snapshot id; must be a manifest in data/snapshots/"}
+  - {field: code_sha, type: git sha, description: "commit of the pre-registration; ancestor of HEAD; strategy files and run config byte-identical to its blobs"}
+  - {field: counterparty, type: str, description: "who pays (Rubric D)"}
+  - {field: rules, type: str, description: "exact rules, one paragraph or a doc path"}
+  - {field: cost_version, type: str, description: "must equal configs/costs.yaml version"}
+  - {field: thresholds, type: str, description: "rubric version string, e.g. 'D v2.1'"}
+  - {field: trial_budget, type: int, description: "trial budget"}
+  - {field: n_configs, type: int, description: "= len(GRID)"}
+  - {field: strategy, type: str, description: "strategy module"}
+  - {field: run_config, type: path, description: "must equal CANDIDATE.yaml config"}
+  - {field: files_sha256, type: "map relpath -> sha256 (optional)", description: "every entry must match the workspace file byte for byte"}
+  - {field: tree_sha256, type: sha256, description: "required (REDTEAM-002 N3): digest of the whole scored tree at pre-registration (python -m eval.tree_digest)"}

@@ -1,0 +1,211 @@
+{
+ "study": "VOL-ML-002",
+ "label": "EXPLORATION - VOL-ML-002 round 2 is not a scored trial and holds no ledger slot. Fixed always-short rule (no fit) on an EOD stand-in (mark-free, no impact term); every PnL is UNVALIDATED (CLAUDE.md rule 6). Sole legitimate use: choosing ONE spec to pre-register later, with n_configs = all 6 configurations listed here (cumulative family count 70).",
+ "status": "complete",
+ "configs_file": "src/volagent/configs_round2.yaml",
+ "n_configs": 6,
+ "n_cumulative": 70,
+ "max_configs": 6,
+ "distinct_configs_in_variant_log": 6,
+ "configs": [
+  {
+   "id": "G1",
+   "H": "H22",
+   "R": "D",
+   "note": "control = round-1 P1 verbatim",
+   "config_hash": "36f0dd9539d960c2",
+   "block": 22
+  },
+  {
+   "id": "G2",
+   "H": "H22",
+   "R": "W",
+   "config_hash": "2b0b45af961ee5f7",
+   "block": 22
+  },
+  {
+   "id": "G3",
+   "H": "H22",
+   "R": "B",
+   "config_hash": "611e4243d9b0ef9e",
+   "block": 22
+  },
+  {
+   "id": "G4",
+   "H": "EXP",
+   "R": "D",
+   "config_hash": "b93d7ee7348eb745",
+   "block": 34
+  },
+  {
+   "id": "G5",
+   "H": "EXP",
+   "R": "W",
+   "config_hash": "491494e8042871f6",
+   "block": 34
+  },
+  {
+   "id": "G6",
+   "H": "EXP",
+   "R": "B",
+   "config_hash": "6e9a10bfaee5d468",
+   "block": 34
+  }
+ ],
+ "axes": {
+  "H": {
+   "H22": "buy back both legs at the ask at the 22nd session snapshot after E (or the last session before expiry)",
+   "EXP": "hold to SPX.SET (AM); no option exit trade, no exit fee (cash settlement costs 0); ES flattened at the last trading session's 16:00 snapshot (the session before the SET, normally Thursday; R-Costs-010); the last-session-close -> SOQ night is unhedged by construction"
+  },
+  "R": {
+   "D": "daily: rehedge to the straddle delta at every snapshot",
+   "W": "weekly: rehedge at every 5th session snapshot counted from entry (k = 0, 5, 10, ... sessions after E), plus the exit unwind",
+   "B": "band: checked at every snapshot; when |h - delta_straddle| > 0.10 (per straddle), trade h to the band edge delta_straddle +/- 0.10; plus the exit unwind"
+  }
+ },
+ "band_width": 0.1,
+ "weekly_period": 5,
+ "es_rule": "rth_close half spread + ES fees per contract side, fractional contracts (1 SPX delta-unit x 100 = 2 ES)",
+ "blocks": {
+  "H22": 22,
+  "EXP": 34
+ },
+ "exp_hold_calendar": {
+  "median": 34.0,
+  "block": 34,
+  "n_rows": 3470,
+  "min": 22,
+  "max": 49,
+  "rule": "sessions after E up to and including the SET date; block = median rounded half up"
+ },
+ "model": "fixed always-short (q = +1 on every valid row); no fit; fit log = none",
+ "fit_log": "none (no fit)",
+ "qualify_rules": [
+  "1. mean OOS net SR at 1x >= 0.5 on every CPCV path",
+  "2. SR at 2x >= 0.3",
+  "3. DD10 <= 15 %: maximum drawdown of the daily P&L scaled to a 10 % annual vol target, the F3 K5/D9 definition",
+  "4. DSR >= 0.95 at N = 6 and reported at N = 70 (the cumulative count)",
+  "5. CSCV PBO over the 6 configurations <= 0.5",
+  "6. m0 = gross / cost >= 3 on the selected variant (F3-000009 (c)) and DD10 <= 15 % (F3-000009 (d))",
+  "7. the option-leg-only line (pnl_option_leg - option costs) > 0 at 1x (F3-000012's lesson)",
+  "per-group: every one of the 6 CPCV groups has net SR > 0 at 1x (degeneracy clause: with no fit every CPCV path is the full-sample series)"
+ ],
+ "qualify_verdict_rule": "a configuration is proposed iff it passes every rule above; if nothing passes, nothing is proposed",
+ "clauses_printed": [
+  "F1-000003 base edge: gross 0x NW t >= 2 on the non-overlapping block sums",
+  "F3-000005 own-strike premium line (sigma_K^2 - RV over the hold), NW t >= 2 on 2020-25 AND 2022-25: reported on 2020-23 / 2022-23 only, cannot reopen (2024-25 missing)",
+  "F3-000009 (c) m0 >= 3, (d) DD10 <= 15 %",
+  "F3-000012 hedge-rule lesson: option-leg and hedge-leg lines printed separately"
+ ],
+ "round1_control": {
+  "source": "research/2026-11-15-vol-agent/heatmap.json",
+  "n_trades": 3386,
+  "gross_mean_usd": 635.4,
+  "cost_mean_usd": 466.08,
+  "sr_0x": 1.2164,
+  "sr_1x": 0.3187,
+  "sr_2x": -0.547
+ },
+ "window": [
+  "2010-01-01",
+  "2023-12-31"
+ ],
+ "cpcv": {
+  "n_groups": 6,
+  "k": 2,
+  "embargo": 5
+ },
+ "cost_version": "costs-1.4.0",
+ "cost_multiples": [
+  0,
+  1,
+  2
+ ],
+ "code": {
+  "commit": "fd58a91a898df5dc7c8a1a7ab0674185a5f2bf39",
+  "src_volagent_dirty": false
+ },
+ "src_volagent_tree_sha256": "4bb97281664a52b7ea60a4efe9734bad2e63039235be2df91b7ec19bd6363764",
+ "versions": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1",
+  "pyarrow": "26.0.1",
+  "pyyaml": "6.0.3"
+ },
+ "snapshot_id": "257b63c4892abc3b79ef570f93ef2ddfdcdb6ee9f456e8072a28cb4e09d04ae1",
+ "base_inputs": {
+  "snapshot_id": "257b63c4892abc3b79ef570f93ef2ddfdcdb6ee9f456e8072a28cb4e09d04ae1",
+  "cutoff": "2025-06-30 23:59:59+00:00",
+  "window": [
+   "2009-11-01",
+   "2024-01-31"
+  ],
+  "chain": {
+   "series": 342,
+   "rows_read": 30330461,
+   "rows_kept": 7331621,
+   "late_rows": 0,
+   "dup_rows": 0
+  },
+  "chain_rows": 7331621,
+  "spx_sessions": 3584,
+  "wall_s": 88.2,
+  "max_rss_gb": 2.96
+ },
+ "run_id": "a5153774bb38",
+ "g1_reproduction": {
+  "reproduced": true,
+  "got": {
+   "n_trades": 3386.0,
+   "gross_mean_usd": 635.396402,
+   "cost_mean_usd": 466.077126,
+   "sr_0x": 1.216407,
+   "sr_1x": 0.318706,
+   "sr_2x": -0.546998
+  },
+  "expected_configs": {
+   "source": "research/2026-11-15-vol-agent/heatmap.json",
+   "n_trades": 3386,
+   "gross_mean_usd": 635.4,
+   "cost_mean_usd": 466.08,
+   "sr_0x": 1.2164,
+   "sr_1x": 0.3187,
+   "sr_2x": -0.547
+  },
+  "expected_round1_heatmap": {
+   "short_0x_mean_usd": 635.3964,
+   "short_1x_mean_usd": 169.3193,
+   "short_2x_mean_usd": -296.7578,
+   "sr_0x": 1.2164,
+   "sr_1x": 0.3187,
+   "sr_2x": -0.547,
+   "n_trades": 3386
+  },
+  "mismatches": []
+ },
+ "g1_rowwise": {
+  "same_valid_rows": true,
+  "gross_bit_equal": true,
+  "cost_bit_equal": true,
+  "max_abs_diff_gross": 0.0,
+  "max_abs_diff_cost": 0.0
+ },
+ "wall_s": {
+  "inputs": 4.9,
+  "paths": 7.5,
+  "rules": 6.8,
+  "evaluate": 2.6,
+  "total": 22.3
+ },
+ "rss": {
+  "peak_gb": 2.034
+ },
+ "outputs": [
+  "heatmap.json",
+  "trades.parquet",
+  "summary.md",
+  "variant_log.jsonl"
+ ],
+ "verdict": "nothing qualifies under the pre-committed rule; nothing is proposed"
+}

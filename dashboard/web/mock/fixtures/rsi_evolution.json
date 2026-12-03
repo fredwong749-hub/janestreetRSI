@@ -1,0 +1,710 @@
+{
+ "generated_at": "2026-11-17T06:10:00+00:00",
+ "champion": "v001",
+ "revisions": [
+  {
+   "id": "H1",
+   "title": "information metric first, two-layer loop",
+   "date": "2026-11-16",
+   "status": "adopted by the human; being built (judge side JUDGE-RSI-001 / JUDGE-RSI-002, player side PLAYER-RSI-001).",
+   "versions": [
+    "r-bar",
+    "r-level",
+    "v001",
+    "v002"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "r-bar",
+   "parent": "v001",
+   "title": "Bar: w * HAR + (1 - w) * (1 - phi) * IV2, times k on FOMC/CPI/NFP windows (never a champion)",
+   "hypothesis": "The market's own forecast (ATM implied variance interpolated to the next session) plus a fixed scheduled-event multiplier is the mechanical rule a candidate must beat.",
+   "changes": [
+    {
+     "what": "implied_var: harness IV2 (ruling R7): ATM-forward Black straddle total variance of the D 16:00 SPX/SPXW chain, NYSE session clock to the next session's 16:00, nearest expiry with clock >= 1 (PM before AM), iv2_cc = w / clock",
+     "problem": "the baseline ignores the option market's forward-looking information",
+     "expected_effect": "iv2_cc equal to benchmarks.iv2_from_chain on the same snapshot",
+     "how_to_check": "implied_var.iv2_cc, iv_method (exact / flat / _am), iv_tau, iv_expiry, iv_fwd"
+    },
+    {
+     "what": "event_day: a FOMC, CPI or NFP event_ts visible at the cutoff inside (cutoff, next session's RTH close] (the harness event stratum)",
+     "problem": "scheduled releases raise next-day variance predictably",
+     "expected_effect": "the flag equals the harness 'event' stratum flag",
+     "how_to_check": "event_day.events lists the release ids, window_end is the next session's close"
+    },
+    {
+     "what": "blend: h_rth = (w * HAR + (1 - w) * (1 - phi) * iv2_cc) * (k in event windows), w, k, phi from ctx.params (params.json written by the harness); HAR alone if IV2 is missing; h_gap = v001",
+     "problem": "neither HAR nor IV2 alone is the bar of docs/architecture/11 section 3",
+     "expected_effect": "equal to benchmarks 'r_bar' given the harness constants",
+     "how_to_check": "blend.h_rth equals the formula on every sample given the params"
+    }
+   ],
+   "expected_change": {
+    "strata": [
+     "all",
+     "event"
+    ],
+    "share": 1.0,
+    "direction": "mixed: toward the RTH share of IV2 everywhere, up by k in event windows"
+   },
+   "created": "2026-11-16",
+   "author": "player-rsi-001 (Opus worker, task PLAYER-RSI-001)",
+   "rules_revision": "H1",
+   "reference": true,
+   "status": "reference",
+   "status_source": "rule (r-* never a champion)",
+   "journal_status": null,
+   "score": {
+    "d": 0.017306204280769396,
+    "zone": "explore",
+    "vs": "v001",
+    "t": 3.948656159176678,
+    "baseline": false,
+    "step": "explore"
+   },
+   "steps": [
+    {
+     "id": "parent",
+     "label": "Pick parent",
+     "role": "proposer",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T15:43:33+00:00",
+     "source": "version.json",
+     "line": "parent v001"
+    },
+    {
+     "id": "diagnose",
+     "label": "Diagnose",
+     "role": "proposer",
+     "zone": "explore",
+     "state": "pass",
+     "ts": "2026-11-16T15:43:33+00:00",
+     "source": "version.json",
+     "line": "The market's own forecast (ATM implied variance interpolated to the next session) plus a fixed scheduled-event multiplier is the mechanical…"
+    },
+    {
+     "id": "propose",
+     "label": "Propose",
+     "role": "proposer",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T15:43:33+00:00",
+     "source": "version.json",
+     "line": "Bar: w * HAR + (1 - w) * (1 - phi) * IV2, times k on FOMC/CPI/NFP windows (never a champion)"
+    },
+    {
+     "id": "lint",
+     "label": "Lint",
+     "role": "runner",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "smoke",
+     "label": "Smoke",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "visibility",
+     "label": "Visibility",
+     "role": "critic",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "early",
+     "label": "Early elimination",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pass",
+     "ts": null,
+     "source": "implied",
+     "line": "passed (implied: explore runs only after early)"
+    },
+    {
+     "id": "explore",
+     "label": "Explore",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pass",
+     "ts": "2026-11-16T17:35:49+00:00",
+     "source": "explore_summary.json",
+     "line": "explore PASS d=0.01731 se=0.00438 d/se=3.95 (has an effect)"
+    },
+    {
+     "id": "decide",
+     "label": "Decide",
+     "role": "runner",
+     "zone": "decide",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "rerun",
+     "label": "Re-run",
+     "role": "runner",
+     "zone": "decide",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "gate",
+     "label": "Gate",
+     "role": "evaluator",
+     "zone": "gate",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "record",
+     "label": "Record",
+     "role": "coordinator",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    }
+   ],
+   "current_step": null,
+   "lesson": null,
+   "what_happened": null
+  },
+  {
+   "id": "r-level",
+   "parent": "v001",
+   "title": "Reference: v001 times a constant c fitted by the harness on explore (never a champion)",
+   "hypothesis": "Measures how much a pure level shift of the baseline, reading no information, gains on this sample; a candidate's gain must exceed it.",
+   "changes": [
+    {
+     "what": "scale_level: h_rth = c * v001 h_rth with c from ctx.params (params.json, written by the harness); h_gap unchanged",
+     "problem": "a sample whose variance level differs from the baseline's rewards any version that just scales up or down",
+     "expected_effect": "QLIKE gain over v001 equal to the pure-level component",
+     "how_to_check": "h_rth / v001 h_rth == c on every sample; h_gap identical"
+    }
+   ],
+   "expected_change": {
+    "strata": [
+     "all"
+    ],
+    "share": 1.0,
+    "direction": "every h_rth scaled by c (up if c > 1, down if c < 1)"
+   },
+   "created": "2026-11-16",
+   "author": "player-rsi-001 (Opus worker, task PLAYER-RSI-001)",
+   "rules_revision": "H1",
+   "reference": true,
+   "status": "reference",
+   "status_source": "rule (r-* never a champion)",
+   "journal_status": null,
+   "score": null,
+   "steps": [
+    {
+     "id": "parent",
+     "label": "Pick parent",
+     "role": "proposer",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T15:02:20+00:00",
+     "source": "version.json",
+     "line": "parent v001"
+    },
+    {
+     "id": "diagnose",
+     "label": "Diagnose",
+     "role": "proposer",
+     "zone": "explore",
+     "state": "pass",
+     "ts": "2026-11-16T15:02:20+00:00",
+     "source": "version.json",
+     "line": "Measures how much a pure level shift of the baseline, reading no information, gains on this sample; a candidate's gain must exceed it."
+    },
+    {
+     "id": "propose",
+     "label": "Propose",
+     "role": "proposer",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T15:02:20+00:00",
+     "source": "version.json",
+     "line": "Reference: v001 times a constant c fitted by the harness on explore (never a champion)"
+    },
+    {
+     "id": "lint",
+     "label": "Lint",
+     "role": "runner",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "smoke",
+     "label": "Smoke",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "visibility",
+     "label": "Visibility",
+     "role": "critic",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "early",
+     "label": "Early elimination",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "explore",
+     "label": "Explore",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "decide",
+     "label": "Decide",
+     "role": "runner",
+     "zone": "decide",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "rerun",
+     "label": "Re-run",
+     "role": "runner",
+     "zone": "decide",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "gate",
+     "label": "Gate",
+     "role": "evaluator",
+     "zone": "gate",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "record",
+     "label": "Record",
+     "role": "coordinator",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    }
+   ],
+   "current_step": null,
+   "lesson": null,
+   "what_happened": null
+  },
+  {
+   "id": "v001",
+   "parent": null,
+   "title": "Baseline: log HAR-RV (mean-of-logs) on the harness 5-minute RTH realised-variance label",
+   "hypothesis": "Tomorrow's RTH variance is persistent across day, week and month horizons (heterogeneous autoregression); a log-HAR refitted weekly on the expanding history is the simplest point-in-time forecast, the first champion, and identical to the harness benchmark 'har' (eval/rsi/benchmarks.py, ruling R6) up to numerical noise.",
+   "changes": [
+    {
+     "what": "load_rv: per NYSE session up to D, the harness label rv_rth (5-minute grid from the 09:30 open to the scheduled close, NaN when sparse / holed / no 09:30 bar) and gap2, from bars_1m via ctx.data",
+     "problem": "no forecast input exists yet",
+     "expected_effect": "the same RV series the harness labels and its HAR benchmark use",
+     "how_to_check": "load_rv: last date = D, rv equal to the harness labels of those sessions"
+    },
+    {
+     "what": "fit_har: expanding OLS of ln rv(s+1) on [1, ln RV_s, mean ln RV over 5 sessions, mean ln RV over 22 sessions] (NaN labels carried forward in the regressors), refit each ISO week on pairs whose target is at or before the week's first session (ctx.fit_cache refit W); har_log = x_D'b",
+     "problem": "no forecast model exists yet",
+     "expected_effect": "har_log equal to benchmarks.har_forecasts har_log; stable persistence (slope sum below 1)",
+     "how_to_check": "fit_har.beta identical within a week, fit_har.har_log, n_train grows week by week"
+    },
+    {
+     "what": "predict: h_rth = exp(har_log + bias); bias = ctx.params['bias'] (ln of the harness explore log-bias B) when params.json has it, else Duan smearing of the training residuals. SHIPPED STATE: params.json has no bias, so Duan smearing is active until the harness writes it. h_gap = mean gap2 of the last 22 sessions",
+     "problem": "exp of a log forecast is a median, not a mean; the overnight leg needs a trivial baseline",
+     "expected_effect": "with the harness bias, h_rth == benchmarks 'har'; positive finite outputs",
+     "how_to_check": "predict.h_rth / exp(fit_har.har_log) == exp(bias); coverage 100 %"
+    }
+   ],
+   "expected_change": {
+    "strata": [
+     "all"
+    ],
+    "share": 1.0,
+    "direction": "baseline (no parent)"
+   },
+   "created": "2026-11-16",
+   "author": "player-rsi-001 (Opus worker, task PLAYER-RSI-001)",
+   "rules_revision": "H1",
+   "reference": false,
+   "status": "champion",
+   "status_source": "baseline by definition",
+   "journal_status": null,
+   "score": null,
+   "steps": [
+    {
+     "id": "parent",
+     "label": "Pick parent",
+     "role": "proposer",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T15:43:33+00:00",
+     "source": "version.json",
+     "line": "parent —"
+    },
+    {
+     "id": "diagnose",
+     "label": "Diagnose",
+     "role": "proposer",
+     "zone": "explore",
+     "state": "pass",
+     "ts": "2026-11-16T15:43:33+00:00",
+     "source": "version.json",
+     "line": "Tomorrow's RTH variance is persistent across day, week and month horizons (heterogeneous autoregression); a log-HAR refitted weekly on the …"
+    },
+    {
+     "id": "propose",
+     "label": "Propose",
+     "role": "proposer",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T15:43:33+00:00",
+     "source": "version.json",
+     "line": "Baseline: log HAR-RV (mean-of-logs) on the harness 5-minute RTH realised-variance label"
+    },
+    {
+     "id": "lint",
+     "label": "Lint",
+     "role": "runner",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "smoke",
+     "label": "Smoke",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "visibility",
+     "label": "Visibility",
+     "role": "critic",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "early",
+     "label": "Early elimination",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "explore",
+     "label": "Explore",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "decide",
+     "label": "Decide",
+     "role": "runner",
+     "zone": "decide",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "rerun",
+     "label": "Re-run",
+     "role": "runner",
+     "zone": "decide",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "gate",
+     "label": "Gate",
+     "role": "evaluator",
+     "zone": "gate",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "record",
+     "label": "Record",
+     "role": "coordinator",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    }
+   ],
+   "current_step": null,
+   "lesson": null,
+   "what_happened": null
+  },
+  {
+   "id": "v002",
+   "parent": "v001",
+   "title": "Log-linear HAR x IV2: next-session implied variance enters the forecast multiplicatively (weights fitted on explore)",
+   "hypothesis": "v001 reads only past realised variance, so it is blind to two things the D 16:00 option chain already prices: after a variance spike HAR's persistence keeps the forecast high while the option market prices the decay, and before a scheduled release (FOMC in particular) HAR sees nothing while the nearest-expiry implied variance carries the event premium. Both are disagreements by a factor, not by an amount: on explore, r-bar's whole gain over v001 sits in the two tails of ln(IV2/HAR) and is zero in the middle. A level blend with a fixed HAR weight (r-bar) moves the forecast only part of the way toward IV2 when the two disagree by a factor; the log-linear encompassing regression ln rv = a + b ln HAR + c ln IV2 (Christensen & Prabhala 1998) lets the forecast follow IV2 proportionally, and the explore fit gives IV2 the larger weight (about 0.65 in logs, HAR about 0.36, sum near 1, i.e. a geometric blend with a level correction for the variance risk premium and the overnight share).",
+   "changes": [
+    {
+     "what": "new read stage implied_var (r-bar's IV2 read, ruling R7, helpers verbatim; also reports store_rows) and new final stage combine: ln h_rth = lc_a + lc_har * fit_har.har_log + lc_iv * ln implied_var.iv2_cc + lc_smear (constants fitted once on explore by OLS + Duan smearing, params.json); v001's h_rth when there is no IV2; h_gap unchanged",
+     "problem": "v001 forecasts from realised variance only, so it misses the option market's forward-looking information: decay after spikes (HAR too high) and scheduled-event premia (HAR too low); the disagreement is multiplicative, so a level blend under-reacts in both tails",
+     "expected_effect": "ln(h_rth / v001) is about 0.65 * ln(iv2_cc / v001 h_rth) minus a near-constant level shift (about 0.3, the variance risk premium plus the overnight share of close-to-close IV2): down where IV2 is low relative to HAR (decay after spikes), up where IV2 exceeds HAR by more than that margin (high-IV2 days, event eves with a large one-session premium); every stratum changes; QLIKE gain concentrated in the two tails of ln(IV2/HAR)",
+     "how_to_check": "combine.ln_iv_over_har vs combine.ln_h_over_v001: same ordering, slope about 0.65, intercept about -0.3; combine.used_iv true exactly when implied_var.iv_method != no_chain (else h_rth == combine.h_v001); combine.h_v001 equals the parent's predict.h_rth; implied_var.iv2_cc equals the harness IV2 (close-to-close)"
+    }
+   ],
+   "expected_change": {
+    "strata": [
+     "event",
+     "highvol",
+     "quiet"
+    ],
+    "share": 0.95,
+    "direction": "toward IV2 in logs: down where IV2 is low relative to HAR (after spikes), up where IV2 exceeds HAR by more than the VRP/overnight margin (high-IV2 and large event-premium eves); unchanged only on no_chain days"
+   },
+   "created": "2026-11-16",
+   "author": "RSI-ROUND-001",
+   "rules_revision": "H1",
+   "reference": false,
+   "status": "undecided",
+   "status_source": "in flight (no journal line yet)",
+   "journal_status": null,
+   "score": {
+    "d": 0.05084,
+    "zone": "decide",
+    "vs": "v001",
+    "t": null
+   },
+   "steps": [
+    {
+     "id": "parent",
+     "label": "Pick parent",
+     "role": "proposer",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T17:45:56+00:00",
+     "source": "version.json",
+     "line": "parent v001"
+    },
+    {
+     "id": "diagnose",
+     "label": "Diagnose",
+     "role": "proposer",
+     "zone": "explore",
+     "state": "pass",
+     "ts": "2026-11-16T17:45:56+00:00",
+     "source": "version.json",
+     "line": "v001 reads only past realised variance, so it is blind to two things the D 16:00 option chain already prices: after a variance spike HAR's …"
+    },
+    {
+     "id": "propose",
+     "label": "Propose",
+     "role": "proposer",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T17:45:56+00:00",
+     "source": "version.json",
+     "line": "Log-linear HAR x IV2: next-session implied variance enters the forecast multiplicatively (weights fitted on explore)"
+    },
+    {
+     "id": "lint",
+     "label": "Lint",
+     "role": "runner",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T17:52:31+00:00",
+     "source": "smoke_summary.json",
+     "line": "lint OK · changed stages predict, implied_var, combine"
+    },
+    {
+     "id": "smoke",
+     "label": "Smoke",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pass",
+     "ts": "2026-11-16T17:52:31+00:00",
+     "source": "smoke_summary.json",
+     "line": "smoke PASS n=17 · 16/17 target outputs changed (94.1%; need >= 5%)"
+    },
+    {
+     "id": "visibility",
+     "label": "Visibility",
+     "role": "critic",
+     "zone": null,
+     "state": "pass",
+     "ts": "2026-11-16T18:55:00+00:00",
+     "source": "v002_visibility.json",
+     "line": "PASS (visibility) · 17/17 by stage presence",
+     "who": "RSI-CRITIC-001 (ctx_7a23447e52d8, claude-opus-5-5, blinded A/B smoke, 17 samples)"
+    },
+    {
+     "id": "early",
+     "label": "Early elimination",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pass",
+     "ts": "2026-11-17T04:40:00+00:00",
+     "line": "early PASS (d/se 1.0)",
+     "source": "TASKS.md"
+    },
+    {
+     "id": "explore",
+     "label": "Explore",
+     "role": "runner",
+     "zone": "explore",
+     "state": "pass",
+     "ts": "2026-11-17T04:17:43+00:00",
+     "source": "explore_summary.json",
+     "line": "explore PASS d=0.03016 se=0.00603 d/se=5.00 (has an effect)"
+    },
+    {
+     "id": "decide",
+     "label": "Decide",
+     "role": "runner",
+     "zone": "decide",
+     "state": "pass",
+     "ts": "2026-11-17T06:04:05+00:00",
+     "source": "decide_line.json",
+     "line": "decide v002 vs champion v001: PASS (full) n=1020 d=0.05084 se=0.0154 d/se=3.31 d/aa_se=n/a d_vs_bar=0.011 d_vs_level=0.0526 changed=98% | event: d=0.066 n=132 t=2.54 | highvol: d=0.133 n=164 t=1.53 |…"
+    },
+    {
+     "id": "rerun",
+     "label": "Re-run",
+     "role": "runner",
+     "zone": "decide",
+     "state": "running",
+     "ts": null,
+     "line": null,
+     "source": null,
+     "elapsed_s": 95.0
+    },
+    {
+     "id": "gate",
+     "label": "Gate",
+     "role": "evaluator",
+     "zone": "gate",
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    },
+    {
+     "id": "record",
+     "label": "Record",
+     "role": "coordinator",
+     "zone": null,
+     "state": "pending",
+     "ts": null,
+     "line": null,
+     "source": null
+    }
+   ],
+   "current_step": "rerun",
+   "lesson": null,
+   "what_happened": null
+  }
+ ],
+ "edges": [
+  {
+   "from": "v001",
+   "to": "r-bar",
+   "accepted": false
+  },
+  {
+   "from": "v001",
+   "to": "r-level",
+   "accepted": false
+  },
+  {
+   "from": "v001",
+   "to": "v002",
+   "accepted": false
+  }
+ ],
+ "noise": {
+  "version": "v001",
+  "split_id": "h1s1",
+  "zone": "explore",
+  "n": 60,
+  "se_by_n": {
+   "10": 0.0,
+   "20": 0.0,
+   "30": 0.0,
+   "40": 0.0,
+   "60": 0.0
+  },
+  "deterministic": true,
+  "ts": "2026-11-16T17:04:50+00:00"
+ },
+ "score_note": "paired QLIKE difference d = opponent − candidate (> 0: the candidate forecasts better) on the deepest zone reached: decide vs the champion (its one agent-visible line), else explore vs the parent"
+}

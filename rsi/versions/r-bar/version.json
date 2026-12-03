@@ -1,0 +1,47 @@
+{
+  "id": "r-bar",
+  "parent": "v001",
+  "title": "Bar: w * HAR + (1 - w) * (1 - phi) * IV2, times k on FOMC/CPI/NFP windows (never a champion)",
+  "hypothesis": "The market's own forecast (ATM implied variance interpolated to the next session) plus a fixed scheduled-event multiplier is the mechanical rule a candidate must beat.",
+  "changes": [
+    {
+      "what": "implied_var: harness IV2 (ruling R7): ATM-forward Black straddle total variance of the D 16:00 SPX/SPXW chain, NYSE session clock to the next session's 16:00, nearest expiry with clock >= 1 (PM before AM), iv2_cc = w / clock",
+      "problem": "the baseline ignores the option market's forward-looking information",
+      "expected_effect": "iv2_cc equal to benchmarks.iv2_from_chain on the same snapshot",
+      "how_to_check": "implied_var.iv2_cc, iv_method (exact / flat / _am), iv_tau, iv_expiry, iv_fwd"
+    },
+    {
+      "what": "event_day: a FOMC, CPI or NFP event_ts visible at the cutoff inside (cutoff, next session's RTH close] (the harness event stratum)",
+      "problem": "scheduled releases raise next-day variance predictably",
+      "expected_effect": "the flag equals the harness 'event' stratum flag",
+      "how_to_check": "event_day.events lists the release ids, window_end is the next session's close"
+    },
+    {
+      "what": "blend: h_rth = (w * HAR + (1 - w) * (1 - phi) * iv2_cc) * (k in event windows), w, k, phi from ctx.params (params.json written by the harness); HAR alone if IV2 is missing; h_gap = v001",
+      "problem": "neither HAR nor IV2 alone is the bar of docs/architecture/11 section 3",
+      "expected_effect": "equal to benchmarks 'r_bar' given the harness constants",
+      "how_to_check": "blend.h_rth equals the formula on every sample given the params"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "all",
+      "event"
+    ],
+    "share": 1.0,
+    "direction": "mixed: toward the RTH share of IV2 everywhere, up by k in event windows"
+  },
+  "created": "2026-11-16",
+  "author": "player-rsi-001 (Opus worker, task PLAYER-RSI-001)",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 0,
+    "new": 3,
+    "pit": 5
+  },
+  "constants_detail": "new 3 = w, k, phi (harness:benchmarks_h1s1_p0-close_0930.json r_bar_w, r_bar_k, overnight_share_phi); pit 5 = v001's log-HAR (4 OLS coefficients) + Duan smearing, expanding window, weekly refit (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false,
+  "harness_alignment": "H1.1 labels + PIT listing (PLAYER-RSI-004)"
+}

@@ -1,0 +1,43 @@
+days 4401 2008-01-02 2025-06-30 7s maxrss GB 5.27
+macro rows 566 {('MACRO.CPI', True): 210, ('MACRO.FOMC', False): 7, ('MACRO.FOMC', True): 139, ('MACRO.NFP', True): 210}
+event rows on non-NYSE days: 9 instrument_id       date time_et  scheduled
+    MACRO.CPI 2017-04-14   08:30       True
+    MACRO.CPI 2020-04-10   08:30       True
+   MACRO.FOMC 2010-05-09    <NA>      False
+   MACRO.FOMC 2020-03-15   17:00      False
+    MACRO.NFP 2010-04-02   08:30       True
+    MACRO.NFP 2012-04-06   08:30       True
+    MACRO.NFP 2015-04-03   08:30       True
+    MACRO.NFP 2021-04-02   08:30       True
+    MACRO.NFP 2023-04-07   08:30       True
+FOMC release minutes (scheduled): {750: 8, 840: 98, 855: 33}
+CPI/NFP release minutes: {510: 420}
+
+== FOMC coverage in the ES window 2010-06-07..2025-06-30
+scheduled FOMC days 120 by year {2010: 5, 2011: 8, 2012: 8, 2013: 8, 2014: 8, 2015: 8, 2016: 8, 2017: 8, 2018: 8, 2019: 8, 2020: 7, 2021: 8, 2022: 8, 2023: 8, 2024: 8, 2025: 4}
+  early close 0  no ES RTH bars 0  roll-in day 0
+  missing exit fill (ES open of bar m-1) 0  missing SPX close m-1 0  missing ES close m+29 0
+pre-FOMC days 120  early close 0  no ES RTH bars 0  roll-in day 1
+  missing entry fill (ES open of bar m+1 on the pre day) 0
+  pre-day to decision-day gaps > 1 calendar day: 0 []
+  decision-day weekday counts: {1: 7, 2: 108, 3: 5}
+  FOMC days that are also CPI days 10  NFP days 0
+unscheduled FOMC statement days in window: [datetime.date(2019, 10, 11), datetime.date(2020, 3, 3)]
+
+== CPI coverage: days 179 by year {2010: 7, 2011: 12, 2012: 12, 2013: 12, 2014: 12, 2015: 12, 2016: 12, 2017: 11, 2018: 12, 2019: 12, 2020: 11, 2021: 12, 2022: 12, 2023: 12, 2024: 12, 2025: 6}
+  weekday counts {1: 41, 2: 60, 3: 45, 4: 33}  early close 0  no ES RTH bars (expiry Friday) 5  roll-in day 0
+  missing es_c0829: 0;  missing es_o0830: 0;  missing es_c0831: 0;  missing es_o0833: 0;  missing es_c0859: 0;  missing es_c0929: 0;  missing es_o0930: 5;  missing es_o0932: 5;  missing es_c1559: 5;  missing spx_close: 0;  missing vix_close: 0;
+  prev-day es_c1559 missing 0
+
+== NFP coverage: days 176 by year {2010: 6, 2011: 12, 2012: 11, 2013: 12, 2014: 12, 2015: 11, 2016: 12, 2017: 12, 2018: 12, 2019: 12, 2020: 12, 2021: 11, 2022: 12, 2023: 11, 2024: 12, 2025: 6}
+  weekday counts {1: 1, 3: 3, 4: 172}  early close 1  no ES RTH bars (expiry Friday) 0  roll-in day 0
+  missing es_c0829: 0;  missing es_o0830: 0;  missing es_c0831: 0;  missing es_o0833: 0;  missing es_c0859: 0;  missing es_c0929: 0;  missing es_o0930: 0;  missing es_o0932: 0;  missing es_c1559: 0;  missing spx_close: 0;  missing vix_close: 0;
+  prev-day es_c1559 missing 0
+
+== NFP overnight rule coverage: es_c1800_eve missing 0  es_o1802_eve missing 0  es_o0826 missing 0  es_c0825 missing 0  nights spanning a contract change 0
+  all-session overnight coverage: es_o1802_eve 3749  es_o0826 3780  both 3745  of 3790 ; nights spanning a contract change (all sessions) 0
+  CPI nights: es_o1802_eve missing 2  es_o0826 missing 0
+
+== all-day coverage of the 08:30 eth bars (for the no-mechanism control): es_c0829 present 3783 of 3790 ; es_o0833 3783 ; es_o0932 3722
+vx0_close first 2018-11-06 00:00:00  vix_close missing 0
+maxrss GB 5.27 7s

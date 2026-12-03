@@ -1,0 +1,33 @@
+{
+  "id": "r-level",
+  "parent": "v001",
+  "title": "Reference: v001 times a constant c fitted by the harness on explore (never a champion)",
+  "hypothesis": "Measures how much a pure level shift of the baseline, reading no information, gains on this sample; a candidate's gain must exceed it.",
+  "changes": [
+    {
+      "what": "scale_level: h_rth = c * v001 h_rth with c from ctx.params (params.json, written by the harness); h_gap unchanged",
+      "problem": "a sample whose variance level differs from the baseline's rewards any version that just scales up or down",
+      "expected_effect": "QLIKE gain over v001 equal to the pure-level component",
+      "how_to_check": "h_rth / v001 h_rth == c on every sample; h_gap identical"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "all"
+    ],
+    "share": 1.0,
+    "direction": "every h_rth scaled by c (up if c > 1, down if c < 1)"
+  },
+  "created": "2026-11-16",
+  "author": "player-rsi-001 (Opus worker, task PLAYER-RSI-001)",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 0,
+    "new": 1,
+    "pit": 5
+  },
+  "constants_detail": "new 1 = c (harness:benchmarks_h1s1_p0-close_0930.json r_level_c); pit 5 = v001's log-HAR (4 OLS coefficients) + Duan smearing, expanding window, weekly refit (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

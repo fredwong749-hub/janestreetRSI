@@ -1,0 +1,195 @@
+{
+  "task": "RSI-CRITIC-010",
+  "run": "run_e17ea14a45fa",
+  "rules_revision": "H1.1 (rule 2, rule 9)",
+  "candidate": "v011",
+  "parent": "v001",
+  "declared_target": "h_gap",
+  "base_commit": "bf44e2c",
+  "inputs_read": [
+    "~/quant/harness-eval-dev/eval/rsi/skills/critic.md",
+    "rsi/HARNESS_REVISIONS.md §H1.1 rules 2 and 9",
+    "rsi/README.md (ctx table: ctx.data.table = Store.as_of(cutoff_ts) with optional start, fit_cache anchor semantics, constants field)",
+    "rsi/_testing/fake_api.py (DataView.table, cutoff_ts)",
+    "DATA.md and docs/infra/bars.md (bars start-labelled; ES.c.0 calendar-rolled, holds the expiring contract on expiry Friday, last bar 08:29 CT; contract_id changes at the roll; ES +61 s ASSUMED latency)",
+    "src/data/store.py (rows sorted by instrument_id, event_time, source, source_seq)",
+    "rsi/versions/v001/{version.json,pipeline.py}",
+    "rsi/versions/v011/{version.json,pipeline.py}",
+    "git diff --no-index rsi/versions/v001 rsi/versions/v011"
+  ],
+  "not_seen": "No QLIKE, d or t number and no explore outcome was read, computed or run. The versions were not executed. No lint report exists for this round: commit 102a1f0 records none, so the changed stages were derived from the diff.",
+  "notes_on_brief": [
+    "The brief says 'constants table ... in v010'. This file treats that as a typo for v011, the candidate under review.",
+    "Neither version has a params.json: rsi/versions/v001 and rsi/versions/v011 contain only pipeline.py and version.json."
+  ],
+  "declared_changes_vs_diff": {
+    "declarations": [
+      {
+        "id": 1,
+        "what_short": "new read stage evening_es: g_known(S) = ln(last ES.c.0 bar before 20:00 ET / ES bar of the minute before S's cash close), same contract, NaN when missing, plus the signed SPX gap g(S) from session_labels over the last 23 sessions. New last stage gap_split: h_gap = g_known(D)^2 + mean over the last 22 s of (g(s) - g_known(s-1))^2, with a missing g_known counted as 0; h_rth = predict.h_rth; it reports gap_v001, known2 and rest_mean",
+        "verdict": "partly",
+        "verdict_note": "The diff makes the whole declared change in exactly the declared stages. It also adds one undeclared behavioural branch, which is small and degenerate (see undeclared_hunks[0]). Without that branch the verdict would be 'matches'.",
+        "hunks": [
+          "pipeline.py @@ -187,4 +213,67 @@ lines 219-220: ES_FRONT = 'ES.c.0', CUTOFF_MIN = 1200 (declared: 'front E-mini', '20:00 bound').",
+          "pipeline.py lines 223-247, evening_moves (pure). Bars are filtered to NY date in days and minute < 1200. ref_m = close_minute(day) - 1, which is 15:59 or 12:59 on early closes (declared: 'one minute before S's scheduled cash close'). The evening bars are those after ref_m with the reference bar's contract_id (declared: 'same contract'). The value is the log of the last evening close over the reference close, NaN when the reference or every later bar is missing (declared).",
+          "pipeline.py lines 250-260, evening_es: days = the last WINDOWS['gap']+1 = 23 sessions <= D (declared: 'last 23 (D and the 22 before it)'). It reads ES.c.0 and SPX bars_1m from days[0] 00:00 NY. g = ln(open_px / close_px.shift(1)) from v001's session_labels (declared). It returns dates, g_known, g and g_known_D.",
+          "pipeline.py lines 263-275, gap_split: gk = nan_to_num(g_known, 0) (declared: 'missing counted as 0'). rest = (g[1:] - gk[:-1])[-22:], keeping finite values. h_gap = known_d^2 + mean(rest^2) (declared). h_rth = pred['h_rth'] (declared). It reports gap_v001, known2 and rest_mean (declared).",
+          "pipeline.py lines 278-279: STAGES gains ('evening_es', evening_es) and ('gap_split', gap_split) after predict (declared: 'new last stage gap_split')."
+        ]
+      }
+    ],
+    "undeclared_hunks": [
+      {
+        "hunk": "gap_split line 272: 'h_gap = known_d*known_d + rest_mean if np.isfinite(rest_mean) else pred[\"h_gap\"]'. When no finite unknown-part term exists in the window, h_gap falls back to the parent's h_gap, and known2 is not added in that branch.",
+        "kind": "behavioural fallback branch, not named in the declaration",
+        "material": false,
+        "why_not_material": "The branch is reached only when all 22 g(s) in the window are NaN. Because gk has NaN replaced by 0, rest is NaN only where g is NaN, and v001's predict then has the same empty-window problem. On such a sample the output is the parent's h_gap, so the branch can only remove the change, never add an undeclared one."
+      },
+      {
+        "hunk": "gap_split output key 'n_rest'",
+        "kind": "reporting key; no forecast expression reads it",
+        "material": false
+      },
+      {
+        "hunk": "pipeline.py @@ -1,4 +1,30 @@ new module docstring (v001's is kept below it); two blank lines before the v011 block",
+        "kind": "documentation and whitespace only",
+        "material": false
+      },
+      {
+        "hunk": "version.json: every field rewritten for v011; target changed from h_rth to h_gap; smoke_dates added",
+        "kind": "metadata; nothing in the forecast path reads it",
+        "material": false
+      }
+    ],
+    "stages_changed": "Two new stages, evening_es and gap_split, are added. load_rv, fit_har, predict and their helpers (lines 59-213) are byte-identical to v001's: the only hunks are the docstring at lines 1-30 and the appended block from line 216 on. h_rth = predict.h_rth, so v001's h_rth reaches the output unchanged.",
+    "summary": "1 declaration, verdict partly: the full declared change is present, plus one immaterial undeclared fallback branch. No declaration is unmet."
+  },
+  "how_to_check_vs_code": [
+    {
+      "claim": "gap_split.h_gap equals known2 + rest_mean",
+      "holds": "yes, except in the undeclared fallback branch (rest_mean NaN), where h_gap = gap_v001"
+    },
+    {
+      "claim": "known2 equals evening_es.g_known_D squared",
+      "holds": "yes when g_known_D is finite. When it is NaN, known2 = 0 while g_known_D**2 is NaN, which is the declared 'counted as 0'"
+    },
+    {
+      "claim": "gap_v001 equals the parent's predict.h_gap",
+      "holds": "yes: it is upstream['predict']['h_gap'] and predict is unchanged"
+    },
+    {
+      "claim": "h_rth, load_rv, fit_har and predict identical to the parent's",
+      "holds": "yes, from the diff (no hunk touches them)"
+    },
+    {
+      "claim": "on an expiry Friday g_known_D is NaN and known2 is 0",
+      "holds": "consistent with docs/infra/bars.md:90. On expiry Friday ES.c.0 holds the expiring contract and its last bar is 08:29 CT, so there is no 15:59 ET reference bar and g_known is NaN, which gives known2 = 0. This is consistent, not run."
+    }
+  ],
+  "expected_change_check": {
+    "declared": {
+      "target": "h_gap",
+      "strata": [
+        "event",
+        "highvol",
+        "quiet"
+      ],
+      "share": 0.9,
+      "direction": "h_gap up by the squared evening move where the futures moved after the close (by a large factor on the few big-move evenings), slightly down elsewhere; no stratum condition; h_rth unchanged everywhere"
+    },
+    "assessment": "consistent",
+    "reasoning": [
+      "Target: the change reaches h_gap only. gap_split passes h_rth through from predict, and both versions use the same upstream stages for it. The declared target h_gap and 'h_rth unchanged everywhere' follow from the diff.",
+      "Share: the change is unconditional. h_gap differs from the parent whenever g_known(D) is nonzero or any finite g_known(s-1) in the 22-session window is nonzero. The ES front trades after the cash close on essentially every session, so the code changes h_gap on essentially every sample. Even on an expiry-Friday D (known2 = 0), rest_mean differs from gap2's mean through the other 21 sessions. The only exception is the fallback branch. A declared 0.9 is therefore consistent and conservative.",
+      "Strata: no stratum condition is in the code, so declaring all three strata is consistent.",
+      "Direction, 'up' part: known2 >= 0 is added unconditionally, so after a large evening move h_gap rises above the parent's whenever known2 > gap_v001 - rest_mean. This follows from the code.",
+      "Direction, 'slightly down elsewhere' part: on a calm evening (known2 near 0), h_gap < gap_v001 iff mean (g - gk_prev)^2 < mean g^2, which means 2 mean(g*gk_prev) > mean(gk_prev^2) over the window. The code does not guarantee this. It is an empirical claim that the ES evening move is a component of the next SPX gap (true by construction up to the cash-futures basis and the 15:59-bar vs SPX-close mismatch). It is plausible and cannot be verified without data, and this critic does not check it. It is not a FLAG."
+    ]
+  },
+  "constants": {
+    "params_json": {
+      "numbers": 0,
+      "note": "Neither v001 nor v011 has a params.json, so ctx.params is {} and predict's .get('bias') returns None (unchanged)."
+    },
+    "new_or_changed_literals_in_diff": [
+      {
+        "line": 219,
+        "literal": "ES_FRONT = \"ES.c.0\"",
+        "class": "structural (instrument id, not a number)",
+        "evidence": "DATA.md / docs/infra/bars.md: the continuous front E-mini series in bars_1m"
+      },
+      {
+        "line": 220,
+        "literal": "CUTOFF_MIN = 1200",
+        "class": "harness",
+        "evidence": "'# source: harness cutoff 20:00:01 ET (eval/rsi/problem.cutoff_ts, 00-task)'. 20:00 = 1200 minutes after midnight, and rsi/README.md:13 gives the cutoff as 20:00 America/New_York + 1 s. It is a code constant with a harness source, not a params.json value. It is redundant for PIT because the Store already bounds visibility (see pit_check)."
+      },
+      {
+        "line": 233,
+        "literal": "60 (loc.dt.hour * 60)",
+        "class": "structural",
+        "evidence": "'# source: minutes per hour'; the same expression as v001 line 112"
+      },
+      {
+        "line": 238,
+        "literal": "- 1 (ref_m = close_minute(day) - 1)",
+        "class": "structural (exchange rule + bar labelling)",
+        "evidence": "Bars are start-labelled (docs/infra/bars.md:17), so the bar labelled 15:59 (12:59) closes at the 16:00 (13:00) cash close. close_minute is v001's NYSE rule function."
+      },
+      {
+        "line": "240, 243",
+        "literal": "> 0 (positive-price checks)",
+        "class": "structural",
+        "evidence": "validity guard, as in v001 line 123"
+      },
+      {
+        "line": 253,
+        "literal": "WINDOWS[\"gap\"] + 1",
+        "class": "structural",
+        "evidence": "the window is v001's WINDOWS['gap'] = 22 (inherited structural window); +1 gives the previous close for the first gap and the g_known(s-1) of the first term"
+      },
+      {
+        "line": "246, 260, 266-272",
+        "literal": "indices [-1], [1:], [:-1], [-WINDOWS['gap']:], nan=0",
+        "class": "structural",
+        "evidence": "array alignment, plus 0 = 'nothing known' as declared"
+      }
+    ],
+    "fitted_quantities": [
+      {
+        "name": "v001 log-HAR beta (4) + Duan smearing (1)",
+        "class": "pit",
+        "evidence": "fit_har line 196: ctx.fit_cache(f'har:{ws}', ..., refit='W') on pairs whose target is <= the week's first session (expanding). It is unchanged from v001 and feeds h_rth only."
+      },
+      {
+        "name": "rest_mean = mean over 22 sessions of (g(s) - g_known(s-1))^2",
+        "class": "pit trailing statistic (not counted as a fitted constant)",
+        "evidence": "gap_split lines 268-271. It is recomputed at every sample from realised values up to D and plays the same role as v001's 22-session gap2 mean, which v001's constants line also does not count."
+      },
+      {
+        "name": "g_known(D)",
+        "class": "pit observation (not a parameter)",
+        "evidence": "evening_moves: an ES price ratio visible at D's cutoff"
+      }
+    ],
+    "explore_fitted_flags": [],
+    "remembered_numbers_or_dates": "None in the forecast path. pipeline.py has no year 2010-2025 (grep of 19xx/20xx finds only line 8, the literature citation 'Andersen & Bollerslev 1998 / French & Roll 1986', which is pre-2010 and attached to no number). version.json smoke_dates (2013-2021) are metadata the version does not read.",
+    "claim": "constants inherited 0 / new 0 / pit 5",
+    "claim_check": "verified under v001's counting convention, which does not count exchange/harness rule constants and structural integers. inherited 0: v001's literals are all exchange, harness or structural rules and it has no fixed fitted constant. new 0: the only new number is CUTOFF_MIN = 1200, a harness rule constant (not fitted); everything else is structural. If rule constants were counted, new would be 1 (harness), still with no FLAG. pit 5: v001's 4 OLS coefficients + Duan smearing, carried for h_rth; v011 adds no fitted parameter."
+  },
+  "pit_check": {
+    "assessment": "point in time; no path found by which a row after D's cutoff can enter",
+    "paths": [
+      "Data access: evening_es reads only ctx.data.table('bars_1m', 'ES.c.0', start=...) and ctx.data.table('bars_1m', 'SPX', start=...). Per rsi/README.md:156 and fake_api.DataView.table, that is Store.as_of(cutoff_ts, ...) with rows event_time >= start kept, and 'there is no argument that moves the cutoff'. start only narrows the read to days[0] 00:00 NY. It cannot widen it.",
+      "g_known(D): the bars are filtered to NY date == D and minute < 1200, i.e. labelled 19:59 or earlier. A 19:59 bar (start-labelled) closes at 20:00:00 <= 20:00:01. Under ES's +61 s ASSUMED latency the Store may not yet show the 19:59 bar at 20:00:01, in which case the last visible bar (about 19:58) is used. The Store decides visibility either way, so no later bar can enter. The docstring's 'last bar labelled before 20:00' describes the upper bound, not necessarily the bar used. This is descriptive only, not a leak.",
+      "iloc[-1] ordering: evening_moves does not sort, unlike session_labels. src/data/store.py returns rows sorted by (instrument_id, event_time, source, source_seq), and groupby(sort=True) keeps the within-group order, so iloc[-1] is the latest visible bar. All rows are pre-cutoff regardless of order, so this is not a PIT issue.",
+      "Trailing term: rest = g[1:] - gk[:-1] pairs g(s) = ln(P0(s)/close(s-1)) for s in days[1..22] = D-21..D with g_known(s-1) for s-1 in D-22..D-1. g(D) uses D's 09:30 bar close and D-1's close, both realised before D's cutoff, and g_known(s-1) uses bars of s-1 before 20:00 of s-1. No term uses D+1. days comes from ctx.sessions() filtered d <= sample.date (the cutoff-aware calendar), and session_labels additionally drops days after the cutoff's NY date (line 104).",
+      "No fit_cache in the new stages: evening_es and gap_split compute everything at the sample's own cutoff. The fit_cache anchor semantics (README: the view is bound to the anchor's cutoff, the Monday for 'W') apply only to v001's unchanged fit_har, whose pair rule (targets <= the week's first session) keeps the weekly fit independent of which sample computes it first.",
+      "Contract roll: the same-contract filter (cid == the reference bar's contract_id) stops a calendar-roll jump from entering g_known. If ES.c.0 rolls inside the 16:00-20:00 window, g_known uses only the pre-roll bars. This is a definition choice, not a leak."
+    ],
+    "later_row_paths_found": []
+  },
+  "verdict": "PASS",
+  "flags": [],
+  "verdict_paragraph": "PASS. The diff makes the one declared change: the new stages evening_es and gap_split, h_gap = g_known(D)^2 + the trailing 22-session mean of (g(s) - g_known(s-1))^2, with a missing g_known counted as 0. load_rv, fit_har and predict are byte-identical to v001's and h_rth is passed through. The only undeclared behaviour is a degenerate fallback to the parent's h_gap when the trailing window has no finite term, which can only remove the change, so part A is 'partly' with nothing material undeclared. The declared expected_change (target h_gap, all three strata, share 0.9, direction) follows from an unconditional mechanism that changes h_gap on essentially every sample. The 'slightly down on calm evenings' half of the direction rests on an empirical covariance between the evening ES move and the next SPX gap that the code does not guarantee; it is plausible and unverified here. There is no explore-fitted constant. The only new number is CUTOFF_MIN = 1200 (the harness 20:00 cutoff), plus structural integers. 'constants inherited 0 / new 0 / pit 5' holds under v001's counting convention. Both new stages read only through ctx.data.table, which is Store.as_of(cutoff_ts) with no way to move the cutoff. They use ES bars of D's NY date before 20:00 ET and realised gaps of D-21..D paired with prior evenings' moves, so no later row can enter."
+}

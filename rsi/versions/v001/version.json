@@ -1,0 +1,45 @@
+{
+  "id": "v001",
+  "parent": null,
+  "title": "Baseline: log HAR-RV (mean-of-logs) on the harness 5-minute RTH realised-variance label",
+  "hypothesis": "Tomorrow's RTH variance is persistent across day, week and month horizons (heterogeneous autoregression); a log-HAR refitted weekly on the expanding history is the simplest point-in-time forecast, the first champion, and identical to the harness benchmark 'har' (eval/rsi/benchmarks.py, ruling R6) up to numerical noise.",
+  "changes": [
+    {
+      "what": "load_rv: per NYSE session up to D, the harness label rv_rth (5-minute grid from the 09:30 open to the scheduled close, NaN when sparse / holed / no 09:30 bar) and gap2, from bars_1m via ctx.data",
+      "problem": "no forecast input exists yet",
+      "expected_effect": "the same RV series the harness labels and its HAR benchmark use",
+      "how_to_check": "load_rv: last date = D, rv equal to the harness labels of those sessions"
+    },
+    {
+      "what": "fit_har: expanding OLS of ln rv(s+1) on [1, ln RV_s, mean ln RV over 5 sessions, mean ln RV over 22 sessions] (NaN labels carried forward in the regressors), refit each ISO week on pairs whose target is at or before the week's first session (ctx.fit_cache refit W); har_log = x_D'b",
+      "problem": "no forecast model exists yet",
+      "expected_effect": "har_log equal to benchmarks.har_forecasts har_log; stable persistence (slope sum below 1)",
+      "how_to_check": "fit_har.beta identical within a week, fit_har.har_log, n_train grows week by week"
+    },
+    {
+      "what": "predict: h_rth = exp(har_log + bias); bias = ctx.params['bias'] (ln of the harness explore log-bias B) when params.json has it, else Duan smearing of the training residuals. SHIPPED STATE: params.json has no bias, so Duan smearing is active until the harness writes it. h_gap = mean gap2 of the last 22 sessions",
+      "problem": "exp of a log forecast is a median, not a mean; the overnight leg needs a trivial baseline",
+      "expected_effect": "with the harness bias, h_rth == benchmarks 'har'; positive finite outputs",
+      "how_to_check": "predict.h_rth / exp(fit_har.har_log) == exp(bias); coverage 100 %"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "all"
+    ],
+    "share": 1.0,
+    "direction": "baseline (no parent)"
+  },
+  "created": "2026-11-16",
+  "author": "player-rsi-001 (Opus worker, task PLAYER-RSI-001)",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 0,
+    "new": 0,
+    "pit": 5
+  },
+  "constants_detail": "no fixed constant; pit 5 = v001's log-HAR (4 OLS coefficients) + Duan smearing, expanding window, weekly refit (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

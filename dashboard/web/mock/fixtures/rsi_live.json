@@ -1,0 +1,355 @@
+{
+ "generated_at": "2026-11-17T06:10:00+00:00",
+ "champion": "v001",
+ "round": {
+  "version": "v002",
+  "parent": "v001",
+  "title": "Log-linear HAR x IV2: next-session implied variance enters the forecast multiplicatively (weights fitted on explore)",
+  "author": "RSI-ROUND-001",
+  "rules_revision": "H1",
+  "current_step": "rerun",
+  "steps": [
+   {
+    "id": "parent",
+    "label": "Pick parent",
+    "role": "proposer",
+    "zone": null,
+    "state": "pass",
+    "ts": "2026-11-16T17:45:56+00:00",
+    "source": "version.json",
+    "line": "parent v001"
+   },
+   {
+    "id": "diagnose",
+    "label": "Diagnose",
+    "role": "proposer",
+    "zone": "explore",
+    "state": "pass",
+    "ts": "2026-11-16T17:45:56+00:00",
+    "source": "version.json",
+    "line": "v001 reads only past realised variance, so it is blind to two things the D 16:00 option chain already prices: after a variance spike HAR's …"
+   },
+   {
+    "id": "propose",
+    "label": "Propose",
+    "role": "proposer",
+    "zone": null,
+    "state": "pass",
+    "ts": "2026-11-16T17:45:56+00:00",
+    "source": "version.json",
+    "line": "Log-linear HAR x IV2: next-session implied variance enters the forecast multiplicatively (weights fitted on explore)"
+   },
+   {
+    "id": "lint",
+    "label": "Lint",
+    "role": "runner",
+    "zone": null,
+    "state": "pass",
+    "ts": "2026-11-16T17:52:31+00:00",
+    "source": "smoke_summary.json",
+    "line": "lint OK · changed stages predict, implied_var, combine"
+   },
+   {
+    "id": "smoke",
+    "label": "Smoke",
+    "role": "runner",
+    "zone": "explore",
+    "state": "pass",
+    "ts": "2026-11-16T17:52:31+00:00",
+    "source": "smoke_summary.json",
+    "line": "smoke PASS n=17 · 16/17 target outputs changed (94.1%; need >= 5%)"
+   },
+   {
+    "id": "visibility",
+    "label": "Visibility",
+    "role": "critic",
+    "zone": null,
+    "state": "pass",
+    "ts": "2026-11-16T18:55:00+00:00",
+    "source": "v002_visibility.json",
+    "line": "PASS (visibility) · 17/17 by stage presence",
+    "who": "RSI-CRITIC-001 (ctx_7a23447e52d8, claude-opus-5-5, blinded A/B smoke, 17 samples)"
+   },
+   {
+    "id": "early",
+    "label": "Early elimination",
+    "role": "runner",
+    "zone": "explore",
+    "state": "pass",
+    "ts": "2026-11-17T04:40:00+00:00",
+    "line": "early PASS (d/se 1.0)",
+    "source": "TASKS.md"
+   },
+   {
+    "id": "explore",
+    "label": "Explore",
+    "role": "runner",
+    "zone": "explore",
+    "state": "pass",
+    "ts": "2026-11-17T04:17:43+00:00",
+    "source": "explore_summary.json",
+    "line": "explore PASS d=0.03016 se=0.00603 d/se=5.00 (has an effect)"
+   },
+   {
+    "id": "decide",
+    "label": "Decide",
+    "role": "runner",
+    "zone": "decide",
+    "state": "pass",
+    "ts": "2026-11-17T06:04:05+00:00",
+    "source": "decide_line.json",
+    "line": "decide v002 vs champion v001: PASS (full) n=1020 d=0.05084 se=0.0154 d/se=3.31 d/aa_se=n/a d_vs_bar=0.011 d_vs_level=0.0526 changed=98% | event: d=0.066 n=132 t=2.54 | highvol: d=0.133 n=164 t=1.53 |…"
+   },
+   {
+    "id": "rerun",
+    "label": "Re-run",
+    "role": "runner",
+    "zone": "decide",
+    "state": "running",
+    "ts": "2026-11-17T06:08:25+00:00",
+    "line": null,
+    "source": "/proc",
+    "elapsed_s": 95.0
+   },
+   {
+    "id": "gate",
+    "label": "Gate",
+    "role": "evaluator",
+    "zone": "gate",
+    "state": "pending",
+    "ts": null,
+    "line": null,
+    "source": null
+   },
+   {
+    "id": "record",
+    "label": "Record",
+    "role": "coordinator",
+    "zone": null,
+    "state": "pending",
+    "ts": null,
+    "line": null,
+    "source": null
+   }
+  ],
+  "score": {
+   "d": 0.05084,
+   "zone": "decide",
+   "vs": "v001",
+   "t": null
+  }
+ },
+ "others_in_flight": [],
+ "processes": [
+  {
+   "pid": 4242,
+   "pids": [
+    4242
+   ],
+   "command": "rerun",
+   "version": "v002",
+   "champion": null,
+   "elapsed_s": 95.0,
+   "argv": "python -m eval.rsi rerun --version v002"
+  }
+ ],
+ "hub": {
+  "available": true,
+  "error": null,
+  "source": "mock"
+ },
+ "agents": [
+  {
+   "name": "JaneStreet-RSI",
+   "role": "coordinator",
+   "status": "working",
+   "model": "claude-fable-5-1",
+   "task": "RSI loop coordinator",
+   "last_tool": "Bash",
+   "last_text": "v002 rerun running; gate next (needs the human's sudoers line)",
+   "age_s": 12.0,
+   "last_message": null
+  },
+  {
+   "name": "rsi-round-001",
+   "role": "proposer",
+   "status": "idle",
+   "model": "claude-opus-5-5",
+   "task": "RSI-ROUND-001: propose v002",
+   "last_tool": null,
+   "last_text": "v002 written: log-linear HAR x IV2",
+   "age_s": 40000.0,
+   "last_message": {
+    "ts": "2026-11-16 09:50:00",
+    "type": "status",
+    "text": "done: v002 proposed"
+   }
+  },
+  {
+   "name": "rsi-critic-001",
+   "role": "critic",
+   "status": "idle",
+   "model": "claude-opus-5-5",
+   "task": "RSI-CRITIC-001: blinded visibility",
+   "last_tool": null,
+   "last_text": "PASS (visibility) 17/17",
+   "age_s": 38000.0,
+   "last_message": null
+  },
+  {
+   "name": "dash-rsi-001",
+   "role": "dashboard",
+   "status": "working",
+   "model": "claude-opus-5-5",
+   "task": "DASH-RSI-001: RSI tracker",
+   "last_tool": "Edit",
+   "last_text": "building the tracker",
+   "age_s": 3.0,
+   "last_message": null
+  }
+ ],
+ "messages": [
+  {
+   "id": 12,
+   "ts": "2026-11-16 20:02:00",
+   "from": "JaneStreet-RSI",
+   "to": "all",
+   "type": "status",
+   "subject": "mock message 12",
+   "reply_to": null
+  },
+  {
+   "id": 11,
+   "ts": "2026-11-16 23:01:00",
+   "from": "rsi-critic-001",
+   "to": "all",
+   "type": "decision",
+   "subject": "mock message 11",
+   "reply_to": null
+  },
+  {
+   "id": 10,
+   "ts": "2026-11-16 22:00:00",
+   "from": "rsi-round-001",
+   "to": "all",
+   "type": "note",
+   "subject": "mock message 10",
+   "reply_to": null
+  },
+  {
+   "id": 9,
+   "ts": "2026-11-16 21:09:00",
+   "from": "JaneStreet-RSI",
+   "to": "all",
+   "type": "status",
+   "subject": "mock message 9",
+   "reply_to": null
+  },
+  {
+   "id": 8,
+   "ts": "2026-11-16 20:08:00",
+   "from": "rsi-critic-001",
+   "to": "all",
+   "type": "decision",
+   "subject": "mock message 8",
+   "reply_to": null
+  },
+  {
+   "id": 7,
+   "ts": "2026-11-16 23:07:00",
+   "from": "rsi-round-001",
+   "to": "all",
+   "type": "note",
+   "subject": "mock message 7",
+   "reply_to": null
+  },
+  {
+   "id": 6,
+   "ts": "2026-11-16 22:06:00",
+   "from": "JaneStreet-RSI",
+   "to": "all",
+   "type": "status",
+   "subject": "mock message 6",
+   "reply_to": null
+  },
+  {
+   "id": 5,
+   "ts": "2026-11-16 21:05:00",
+   "from": "rsi-critic-001",
+   "to": "all",
+   "type": "decision",
+   "subject": "mock message 5",
+   "reply_to": null
+  },
+  {
+   "id": 4,
+   "ts": "2026-11-16 20:04:00",
+   "from": "rsi-round-001",
+   "to": "all",
+   "type": "note",
+   "subject": "mock message 4",
+   "reply_to": null
+  },
+  {
+   "id": 3,
+   "ts": "2026-11-16 23:03:00",
+   "from": "JaneStreet-RSI",
+   "to": "all",
+   "type": "status",
+   "subject": "mock message 3",
+   "reply_to": null
+  },
+  {
+   "id": 2,
+   "ts": "2026-11-16 22:02:00",
+   "from": "rsi-critic-001",
+   "to": "all",
+   "type": "decision",
+   "subject": "mock message 2",
+   "reply_to": null
+  },
+  {
+   "id": 1,
+   "ts": "2026-11-16 21:01:00",
+   "from": "rsi-round-001",
+   "to": "all",
+   "type": "note",
+   "subject": "mock message 1",
+   "reply_to": null
+  }
+ ],
+ "tasks": [
+  "**2026-11-16 21:30 A14 fixed judge-side:** JUDGE-A14-001 adds a14_workers (default 4, file-sharded concurrent pytest + merged coverage): 403 s vs 1086 s serial, coverage 95.0% → merged into judge dev master; pytest-xdist not needed (INFRA-B-000011 = scipy-only, prereg 206). Pending human: judge_sync (judge dev = RSI-001..004 + A14-001 + scratch-cleaner fix), sudoers line for scripts/rsi_gate.sh, `sudo rm -rf /tmp/eval-scratch-*`, rulings H1.1 (09:30 close as P0) and instruments() PIT index.",
+  "**2026-11-16 20:40 ROUND 1 (v002 = log-linear HAR × IV2, parent v001):** lint OK; smoke 16/17; visibility PASS (critic, blinded A/B 17/17); early PASS (d/se 1.0); explore PASS d 0.0302 t 5.0 (event t 3.4, quiet t 4.1, highvol t 0.5; vs r-bar +0.0076). Next: decide → rerun (queued) → gate (needs human: sudoers for scripts/rsi_gate.sh + judge_sync; judge dev master now has JUDGE-RSI-001..004 and the scratch-cleaner fix; JUDGE-A14-001 pending). A re-audit alone: A14 still at the 900 s cap (seq 205).",
+  "**2026-11-16 07:20 RSI v4 build landed:** judge dev master 841f853 = JUDGE-RSI-001 (measurement; zones h1s1 explore 1202 / decide 1023 / gate 1195, test tail 374; QLIKE HAR .2145/.2474/.2510, r-bar .1933/.2049/.2038, NW se ≈ 0.016 at prefix 200) + JUDGE-RSI-002 (loop CLI, gate wrapper, skills; 557 judge tests) + scratch-cleaner fix. Player master 64125cd = PLAYER-RSI-001 (rsi/ v001, r-level, r-bar). Follow-ups dispatched: JUDGE-RSI-003 (ctx API requests, params writer, h_gap ruler, gap2 label check), PLAYER-RSI-002 (reference versions reproduce the judge's HAR/IV2; fake cutoff 20:00:01). Human items: sudoers line for scripts/rsi_gate.sh; judge_sync (tag rsi-v4-h1); `sudo rm -rf /tmp/eval-scratch-*` (31 dirs). Frozen all-audit on master 20f4caa running; player suite on 64125cd running.",
+  "**2026-11-16 05:40 ADOPTED:** INFRA-A-000019 (gate seq 200, adopt 201) and INFRA-D-000003 (gate 199, adopt 202) on master 7f0d002; merged-master suite 1617 passed / 2 skipped / exit 0 (docs/audits/gates/master_62395c4_suite.log). Post-merge frozen `--component all` audit queued behind the three RSI build workers' suites. Ledger head 202.",
+  "**2026-11-16 05:10:** MEMORY-PROBE-001 merged (near-verbatim memory of the whole period → docs/11 §2.3 rules (i)(ii)). INFRA-A-000019 worker_done (gate A 14/14, deviations recorded; its suite self-deadlocked → merged-master suite 62395c4 running). Follow-up INFRA-B: declare scipy in pyproject (tests/test_features_volreg.py imports it; fresh worktrees lack it).",
+  "**2026-11-16 04:40 STANDARD CHANGE (human decision): docs/10 = the RSI guide (information metrics first, two-layer loop) is now the project's RSI standard; docs/11 = v4 mapping (H1).** Inner loop unit becomes a forecasting VERSION scored by paired QLIKE vs champion / HAR-RV / IV² / r-bar; PnL moves to the realisation layer after gate (existing Rubric D + lockbox). Build dispatched: JUDGE-RSI-001 (measurement: problem/labels/benchmarks/splits/ruler, judge repo), JUDGE-RSI-002 (api/lint/runner/accept/gate/test one-shot/journal/skills, judge repo), PLAYER-RSI-001 (rsi/ layout, v001 HAR-RV, r-level, r-bar), MEMORY-PROBE-001. **RSI-PANEL-009 (F2-000012) is ON HOLD** (PnL-first panel); INFRA-A-000019's features merge as registry features for versions. In flight: INFRA-A-000019 merge (gate A 14/14; suite running), INFRA-D-000003 merged e002c9a (gate seq 199; merged-master suite + adopt pending).",
+  "**2026-11-16 02:40 INFRA-D-000002 (F4 scaffold) status:** worker stalled 21:20–02:15 waiting for a finished dev judge (nudged); its dev dry run showed the F4 probes passing (D12/D13 clean, no \"F4 ML probe failed\") with the merit lines failing on toy economics; code committed 3303b62. The original prereg (seq 186) lacked the four F4 keys → the static probe would fail; the ledger allows one prereg per trial_id, so the coordinator appended the conforming prereg under a NEW id **INFRA-D-000003** (seq 198, supersedes seq 186; same worktree/code; model_spec = module MODEL_SPEC, n_configs_fitted 2, seeds [11,12], features [rv_rth_30m, vix_term_state], config_hash of configs/backtest_infra_d_toy.yaml, code_sha 3303b62; `validate-prereg` OK). Worker told to set trial_id INFRA-D-000003 in its gate-time CANDIDATE.yaml, re-run the frozen D after its current run, then the suite, then report; root CANDIDATE.yaml must stay out of the commit.",
+  "**2026-11-16 02:00 post-merge frozen full audit on master 1d6ef54 / snapshot 0cd7bc2c: A 14/14, B 13/13, C 12/12 PASS VERIFIED; D toy-only (audit seq 196; 1 h 04 min).** INFRA-A-000019 dispatched (worker infra-a-basisfeat; prereg 197): the four F2-BASIS-FULL features (minute-synchronous ES–SPX basis with the daily T-bill and the SPY-only PIT q̂, calendar spread minus r, 4-week change, cross-asset IV gap) as pure PIT functions with A12 parity + K0 facts (weekly coverage, AR(1), correlation); frozen A gate and suite under the idle-wait rule. After it merges: RSI-PANEL-009 = F2-000012 (F2-BASIS-FULL). Still running: INFRA-D-000002 F4 scaffold."
+ ],
+ "ledger": [
+  {
+   "seq": 203,
+   "ts": "2026-11-16T15:43:50+00:00",
+   "kind": "note",
+   "trial_id": "",
+   "text": "{\"counts_in_N\": false, \"date\": \"2026-11-16\", \"event\": \"RSI v4 standard adopted and harness built (docs/10 = the human RSI guide, docs/11 = H1 mapping)\", \"judge_dev\": \"841f853 (JUDGE-RSI-001 measurement + JUDGE-RSI-002 l…"
+  },
+  {
+   "seq": 201,
+   "ts": "2026-11-16T13:37:42+00:00",
+   "kind": "adopt",
+   "trial_id": "INFRA-A-000019",
+   "text": "{\"canonical_rebuilt\": false, \"code_sha\": \"7f0d002\", \"etl_changed\": false, \"features_added\": [\"es_basis_full_bpw\", \"es_calspread_minus_r_bpw\", \"es_basis_full_bpw_chg4\", \"xasset_iv_gap\"], \"follow_up\": \"declare scipy in py…"
+  },
+  {
+   "seq": 191,
+   "ts": "2026-11-16T07:27:56+00:00",
+   "kind": "gate",
+   "trial_id": "INFRA-A-000018",
+   "text": "{\"A10\": \"Shiller P vs SPX 184/186 within 0.1%; GS10 vs DGS10 184/186 within 1 bp; 10xSPY TTM yield vs D/P 186/186 within 25 bp; option-implied q vs D/P 59/168 within 50 bp (noisy)\", \"A14\": \"799 s of the 900 s cap\", \"cod…"
+  }
+ ],
+ "journal_tail": []
+}

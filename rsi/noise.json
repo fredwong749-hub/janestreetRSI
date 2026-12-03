@@ -1,0 +1,39 @@
+{
+ "version": "v006",
+ "split_id": "h1s1",
+ "zone": "explore",
+ "n": 60,
+ "se_by_n": {
+  "10": 0.0,
+  "20": 0.0,
+  "30": 0.0,
+  "40": 0.0,
+  "60": 0.0
+ },
+ "max_rel_diff_h": 0.0,
+ "deterministic": true,
+ "order": "second pass reversed",
+ "ts": "2026-11-17T12:16:57+00:00",
+ "runs": [
+  {
+   "version": "v006",
+   "n": 60,
+   "returncode": 0,
+   "max_rss_mb": 5226.4,
+   "wall_s": 139.85,
+   "killed": null,
+   "snapshot_id": "0cd7bc2ce8551492551d64275733b4917ee3560b13ac86c1a4ddfdbe905ff4eb",
+   "cache_hits": 0
+  },
+  {
+   "version": "v006",
+   "n": 60,
+   "returncode": 0,
+   "max_rss_mb": 5208.4,
+   "wall_s": 153.37,
+   "killed": null,
+   "snapshot_id": "0cd7bc2ce8551492551d64275733b4917ee3560b13ac86c1a4ddfdbe905ff4eb",
+   "cache_hits": 0
+  }
+ ]
+}

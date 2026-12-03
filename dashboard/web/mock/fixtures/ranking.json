@@ -1,0 +1,266 @@
+{
+ "items": [
+  {
+   "id": "F2-000011",
+   "title": "SPXW event-IV gap gated pre-FOMC drift",
+   "family": "F2",
+   "k1_t": 2.24,
+   "k2_m0": 0.99,
+   "verdict": "KILL (beta, D10)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000006",
+   "title": "ES third-Friday SOQ price spike",
+   "family": "F2",
+   "k1_t": 1.43,
+   "k2_m0": 0.76,
+   "verdict": "KILL (no-mechanism)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000003",
+   "title": "Pre-FOMC announcement drift (Lucca & Moench 2015): long 1 ES",
+   "family": "F2",
+   "k1_t": 1.03,
+   "k2_m0": 0.99,
+   "verdict": "KILL (forecast-fails)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000005",
+   "title": "Daily-active overnight-drift windows on ES",
+   "family": "F2",
+   "k1_t": 0.66,
+   "k2_m0": 0.6,
+   "verdict": "KILL (cost)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F1-000003",
+   "title": "Delta-hedged ATM SPX straddle held to the SET, sign and size from the HAR forecast",
+   "family": "F1",
+   "k1_t": 0.6,
+   "k2_m0": 0.42,
+   "verdict": "KILL (cost, D2)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000013",
+   "title": "Last-day SPXW put premium",
+   "family": "F3",
+   "k1_t": 0.47,
+   "k2_m0": 0.89,
+   "verdict": "KILL (no-mechanism)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000009",
+   "title": "Weekly ES timing on CFTC dealer net-positioning extremes",
+   "family": "F2",
+   "k1_t": 0.38,
+   "k2_m0": 0.83,
+   "verdict": "KILL (beta)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F1-000001",
+   "title": "HAR4 forecast of SPX 10:00→10:00 variance (opening-window regressor)",
+   "family": "F1",
+   "k1_t": 0.34,
+   "k2_m0": 0.72,
+   "verdict": "KILL (forecast-fails)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000014",
+   "title": "VVIX (vol-of-vol) state → next-week same-contract VX return, Stage 1",
+   "family": "F3",
+   "k1_t": -0.02,
+   "k2_m0": 0.96,
+   "verdict": "KILL (no-mechanism)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000002",
+   "title": "ES month-end liquidity cycle (Etula et al. 2020)",
+   "family": "F2",
+   "k1_t": -0.17,
+   "k2_m0": 0.95,
+   "verdict": "KILL (D10)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F1-000002",
+   "title": "F1 mapping closure: no trading mapping of the validated HAR forecast",
+   "family": "F1",
+   "k1_t": -0.33,
+   "k2_m0": 0.52,
+   "verdict": "KILL (no-mechanism)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000007",
+   "title": "Static skew premium (KNS 2013 §4.4)",
+   "family": "F3",
+   "k1_t": -0.61,
+   "k2_m0": 0.95,
+   "verdict": "KILL (D9)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000007",
+   "title": "FOMC-cycle even weeks",
+   "family": "F2",
+   "k1_t": -0.64,
+   "k2_m0": 0.6,
+   "verdict": "KILL (forecast-fails)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000005",
+   "title": "Front-month SPX-root variance risk premium held to the SET",
+   "family": "F3",
+   "k1_t": -0.66,
+   "k2_m0": 1.02,
+   "verdict": "KILL (D9, cost)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000008",
+   "title": "Post-FOMC monetary momentum",
+   "family": "F2",
+   "k1_t": -0.7,
+   "k2_m0": 0.68,
+   "verdict": "KILL (forecast-fails)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000002",
+   "title": "F3 carry closure: no fixed-size short-VX book with a VX/ES-only hedge",
+   "family": "F3",
+   "k1_t": -0.98,
+   "k2_m0": 0.85,
+   "verdict": "KILL (D9, D2)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000010",
+   "title": "Weekly ES timing on the option-implied futures basis",
+   "family": "F2",
+   "k1_t": -1.12,
+   "k2_m0": 0.81,
+   "verdict": "KILL (forecast-fails)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000009",
+   "title": "SET-eve premium to the SOQ",
+   "family": "F3",
+   "k1_t": -1.25,
+   "k2_m0": 0.84,
+   "verdict": "KILL (no-mechanism)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000004",
+   "title": "Non-univariate VIX-at-expiry forecast",
+   "family": "F3",
+   "k1_t": -1.55,
+   "k2_m0": 0.85,
+   "verdict": "KILL (forecast-fails)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000001",
+   "title": "ES last-half-hour timing on the sign of the SPX rest-of-day return",
+   "family": "F2",
+   "k1_t": -1.85,
+   "k2_m0": 0.88,
+   "verdict": "KILL (cost)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000011",
+   "title": "Event-spanning SPXW variance (Londono-Samadi)",
+   "family": "F3",
+   "k1_t": -2,
+   "k2_m0": 0.62,
+   "verdict": "KILL (forecast-fails)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000008",
+   "title": "SET-weekend variance premium",
+   "family": "F3",
+   "k1_t": -2.11,
+   "k2_m0": 0.46,
+   "verdict": "KILL (cost)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000012",
+   "title": "Vol-of-vol premium (HSST 2019 Table 6B)",
+   "family": "F3",
+   "k1_t": -3.12,
+   "k2_m0": 0.44,
+   "verdict": "KILL (cost)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000010",
+   "title": "Scheduled-release (FOMC + CPI) variance premium on the front",
+   "family": "F3",
+   "k1_t": -4.11,
+   "k2_m0": 0.9,
+   "verdict": "KILL (D10)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F2-000004",
+   "title": "Pre-NFP overnight heightened-uncertainty premium",
+   "family": "F2",
+   "k1_t": null,
+   "k2_m0": 0.54,
+   "verdict": "KILL (D9)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000001",
+   "title": "Weekly short of the nearest VX contract (≥ 10 trading days to expiry)",
+   "family": "F3",
+   "k1_t": null,
+   "k2_m0": 0.91,
+   "verdict": "KILL (D9)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000003",
+   "title": "VIX premium state (Cheng 2019)",
+   "family": "F3",
+   "k1_t": null,
+   "k2_m0": 0.54,
+   "verdict": "KILL (forecast-fails)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F3-000006",
+   "title": "Model-free variance premium on the wing",
+   "family": "F3",
+   "k1_t": null,
+   "k2_m0": 0.49,
+   "verdict": "KILL (cost)",
+   "gate0": "not reached"
+  },
+  {
+   "id": "F4-000001",
+   "title": "Gradient-boosted next-day VX return on the feature registry (ML candidate)",
+   "family": "F4",
+   "k1_t": null,
+   "k2_m0": null,
+   "verdict": "HELD (no reading)",
+   "gate0": "not reached"
+  }
+ ],
+ "banner": "29 hypotheses closed, 0 scored trials, N = 0; no model has passed Gate 0. Ranked by the pre-registered K1 line only."
+}

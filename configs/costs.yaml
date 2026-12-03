@@ -1,0 +1,149 @@
+# Cost model for INFRA-B (Rubric B5). The judge hashes this file: any edit needs a new `version`.
+# Formula (HARNESS v2 section 4):  total = half_spread + impact + fees.  Latency is a timing-risk
+# parameter (bars of delay), never a bp constant.  The two impact formulas are different objects:
+# they are computed side by side and never mixed or averaged.
+# Every number below carries a `source`.  "ASSUMED" = a documented assumption, not a measurement;
+# recalibrate against broker fills before using absolute PnL (all PnL stays UNVALIDATED anyway).
+version: "costs-1.4.0"           # 1.4.0 (INFRA-B-000010): sourced fees (sweep-4 R-Costs-007/008) - VX exchange 0.75 ASSUMED -> 1.51 CFE customer, SPXO exchange 0.60 ASSUMED -> 0.83 Cboe customer + surcharge + licence, + VIXO cost class (VIX options; cost class only, not traded by the engine); no engine logic changed; 1.3.0 (INFRA-B-000009): SPXO proxy half_spread_ticks floor rth 1 -> 2 (cbbo calibration); 1.2.0 (INFRA-B-000008): SPXO + quote_half_spread_mult / quote_fill (cbbo quote fills); 1.1.0 (INFRA-B-000007): + SPXO block; ES/VX numbers unchanged
+currency: USD
+participation_cap: 0.10        # hard cap, fraction of ADV per order; above it the order is rejected or split
+
+sessions:                      # ET wall-clock buckets inside the rth phase (phase itself comes from src/etl/sessions.py)
+  rth_open:  {start: "09:30", end: "10:00"}
+  rth_close: {start: "15:30", end: "16:00"}
+  # rth_mid = rest of rth;  eth = every other tradable phase (futures overnight)
+
+latency:
+  kind: timing_risk
+  bars_of_delay: 1             # a signal on bar t can fill no earlier than the open of bar t+1
+  source: "ASSUMED: minimum causal delay for 1-minute bars (Rubric B4 forbids signal-bar fills and zero latency)"
+
+impact:
+  sqrt_toth:
+    formula: "Y * sigma * sqrt(Q/ADV)"
+    attribution: "Toth, Lemperiere, Deremble, de Lataillade, Kockelkoren, Bouchaud (2011), Phys. Rev. X 1, 021006 (metaorder peak impact; NOT Almgren)"
+    Y_gate: 1.0                # scoring gate (conservative)
+    Y_sensitivity: 0.5
+    sigma_units: "daily return volatility, as a fraction"
+  almgren2005:
+    formula: "cost_frac = 0.5*gamma*sigma*(X/V)*(Theta/V)^delta + eta*sigma*(X/(V*T))^beta"
+    attribution: "Almgren, Thum, Hauptmann, Li (2005), 'Direct estimation of equity market impact', Risk 18(7)"
+    beta: 0.6                  # temporary exponent, 0.600 +- 0.038 (3/5); the sqrt form is rejected at 95%
+    gamma: 0.314               # permanent, +- 0.041
+    eta: 0.142                 # temporary, +- 0.0062
+    delta: 0.25                # permanent turnover exponent (paper: 1/4)
+    theta_over_adv: 150.0      # Theta/V = shares outstanding / daily volume.  ASSUMED: typical S&P 500 stock (about 0.67% daily turnover), the paper's sample.
+    execution_days: 1.0        # T: schedule duration in trading days; X/(V*T) is the daily-volume participation rate.  Default = one-day plan.
+    conventions: "sigma = daily volatility; V = ADV in the order's units; X = order size; T in trading days; constant-rate schedule (permanent impact is paid on half the order on average, temporary on all of it)"
+
+instruments:
+  ES:
+    class: es_futures
+    match: ["ES", "ES.c.0", "ES_c0"]
+    tick_size: 0.25
+    multiplier: 50
+    tick_size_source: "CME Group E-mini S&P 500 contract specs: minimum tick 0.25 index points = $12.50"
+    half_spread_ticks:         # half of the quoted bid-ask spread, in ticks
+      rth_open:  {value: 1.0,  source: "ASSUMED: first 30 min after the cash open, spread often 1-2 ticks"}
+      rth_mid:   {value: 0.5,  source: "ASSUMED: ES sits at the 1-tick minimum spread almost continuously (half = 0.5 tick)"}
+      rth_close: {value: 0.75, source: "ASSUMED: modestly wider into the cash close and settlement"}
+      eth:       {value: 1.0,  source: "ASSUMED: thinner overnight book, 2-tick spread"}
+    fees_per_contract_per_side:
+      exchange: {value: 1.38, source: "ASSUMED: CME Globex non-member E-mini fee schedule, approximate; confirm with the CME fee notice"}
+      clearing: {value: 0.10, source: "ASSUMED: typical clearing fee per contract"}
+      broker:   {value: 0.85, source: "ASSUMED: typical discount futures commission plus NFA fee"}
+  VX:
+    class: vx_futures
+    match: ["VX", "VX.c.0", "VX_c0", "VX.F."]   # prefix match
+    tick_size: 0.05
+    multiplier: 1000
+    tick_size_source: "Cboe Futures Exchange VX contract specs: minimum tick 0.05 index points = $50 (0.05 outright)"
+    half_spread_ticks:
+      rth_open:  {value: 1.5, source: "ASSUMED: wide at the open, front-month spread 2-4 ticks"}
+      rth_mid:   {value: 1.0, source: "ASSUMED: front-month spread about 2 ticks"}
+      rth_close: {value: 1.5, source: "ASSUMED: wider into the close"}
+      eth:       {value: 2.5, source: "ASSUMED: thin overnight book"}
+    fees_per_contract_per_side:
+      # Era rule (costs-1.4.0): the gate number is the LATEST sourced CFE customer schedule (1.51, effective 2024-10-14), applied
+      # to every date; it is the highest sourced customer rate, so earlier eras are over-charged by at most 0.11 per side:
+      # 1.40 effective 2018-01-01 (unchanged at 2018-09-10), 1.47 effective 2022-01-01 (unchanged at 2023-04-01), 1.51 effective
+      # 2024-10-14; pre-2018 not sourced. TPH (member) rates 1.00 / 1.10 / 1.14 are lower and not used. Block trades +1.00 not modelled.
+      exchange: {value: 1.51, source: "SOURCED (R-Costs-007, research/2026-11-15-sweep-4/R-Costs-007-cfe-vx-fees.md): CFE Fee Schedule s1.a 'Transaction Fees in Cboe Volatility Index (VX) Futures', Customer 1.51 per contract side, CFE-2024-022 rule certification to the CFTC, Exhibit 1, dated 2024-09-13, effective 2024-10-14, https://cftc.gov/filings/orgrules/rules0913246037.pdf (earlier eras: https://cftc.gov/filings/orgrules/rule121417cfedcm009.pdf 1.40 from 2018-01-01; https://cftc.gov/filings/orgrules/rule112221cfedcm001.pdf 1.47 from 2022-01-01). Retrieved 2026-11-15. Was ASSUMED 0.75 in costs-1.3.0"}
+      clearing: {value: 0.10, source: "ASSUMED: typical clearing fee per contract"}
+      broker:   {value: 0.85, source: "ASSUMED: typical discount futures commission plus NFA fee"}
+  SPXO:
+    # SPX / SPXW index options from options_daily (Databento OPRA ohlcv-1d: OHLCV of TRADES per UTC day, NO bid/ask).
+    # INFRA-B-000007; numbers and risk: research R-Options-001 section 4 and docs/infra/engine.md 'Options'.
+    class: spx_index_options
+    match: ["SPXO."]           # prefix match: SPXO.<SPX|SPXW>.<YYYY-MM-DD>.<C|P>.<strike>
+    multiplier: 100
+    tick_size: 0.05            # below 3.00 premium
+    tick_size_at_or_above: {price: 3.00, tick: 0.10}
+    tick_size_source: "Cboe SPX options contract specs: minimum tick 0.05 for series trading below 3.00, 0.10 otherwise (https://www.cboe.com/tradable_products/sp_500/spx_options/specifications/)"
+    # half spread per contract = max(half_spread_ticks * tick(premium), half_spread_premium_frac * premium) * 100,
+    # premium = the quoted row's close (the engine's quote price convention). Daily-row fills are quoted in rth_open.
+    half_spread_ticks:         # floor, in ticks of the premium's tick size
+      rth_open:  {value: 2.0, source: "CALIBRATED (INFRA-B-000009; judge cbbo memo, 132 SPX cycle days of Databento OPRA cbbo-1m, 2026-11-13): the 1-tick floor + 2% proxy understated the observed NBBO half spread on 35% of OTM <= 70 DTE contract-samples (47% on VIX-gated stress days) while over-charging 2.1x in aggregate; a 2-tick floor with 2% understates 11% (stress 28%) at aggregate 2.16x. The floor binds on cheap wings (premium < ~5.00, where 2% x premium < 0.10); the judge keeps D2's 3x leg for > 70 DTE wings and stress days"}
+      rth_mid:   {value: 2.0, source: "CALIBRATED (INFRA-B-000009): two-tick floor, same cbbo evidence as rth_open"}
+      rth_close: {value: 2.0, source: "CALIBRATED (INFRA-B-000009): two-tick floor, same cbbo evidence as rth_open"}
+      eth:       {value: 2.0, source: "ASSUMED: GTH book is thinner"}
+    half_spread_premium_frac:  # PROXY for the missing bid/ask (R-Options-001 section 4: max(1 tick, s x premium))
+      rth_open:  {value: 0.02,  source: "ASSUMED (R-Options-001 s4, uncalibrated): 2% of premium; liquid SPX/SPXW strikes. RISK: wing spreads widen 3-10x on stress days; calibrate from a cbbo-1m pull before scoring; D2 2x/3x cost legs"}
+      rth_mid:   {value: 0.015, source: "ASSUMED: mid-day spreads tighter than the open"}
+      rth_close: {value: 0.02,  source: "ASSUMED: wider into the 16:15 ET close"}
+      eth:       {value: 0.04,  source: "ASSUMED: GTH session, thin"}
+    impact_sigma_floor: {value: 0.05, source: "ASSUMED: floor on the premium's own daily return vol fed to the impact formulas (an option premium moves ~5-15% a day; the engine's 0.01 fallback is an index number)"}
+    fees_per_contract_per_side:
+      # Rule (costs-1.4.0): one flat number for SPX and SPXW = the most expensive customer combination (top premium tier):
+      # customer 0.45 (premium >= 1.00; 0.36 below) + SPX index licence surcharge 0.17 + SPX execution surcharge 0.21 = 0.83.
+      # SPXW = 0.45 + 0.17 + SPXW execution surcharge 0.13 = 0.75; sub-1.00 premiums 0.09 less. Flat because the judge's D2
+      # cost legs scale every fees_*.value linearly (a premium-tiered fee would not scale). Later (2021-25) schedules not read.
+      exchange: {value: 0.83, source: "SOURCED (R-Costs-003 + R-Costs-008): SR-CBOE-2020-011 (Cboe Exchange Form 19b-4 / Exhibit 5, filed 2020-02-06, https://cdn.cboe.com/resources/regulation/rule_filings/approved/2020/SR-CBOE-2020-011.pdf, retrieved 2026-11-15; Federal Register 2020-03646, https://www.govinfo.gov/content/pkg/FR-2020-02-25/pdf/2020-03646.pdf, retrieved 2026-11-13): SPX/SPXW customer transaction fee 0.45 (premium >= 1.00) / 0.36 (< 1.00), SPX Index License Surcharge 0.16 -> 0.17, SPX Execution Surcharge 0.21, SPXW Execution Surcharge 0.10 -> 0.13. Gate = 0.45 + 0.17 + 0.21 = 0.83 (max over roots); was ASSUMED 0.60 in costs-1.3.0"}
+      clearing: {value: 0.05, source: "ASSUMED: OCC clearing fee per contract (tiered, https://www.theocc.com/company-information/schedule-of-fees) plus the options regulatory fee"}
+      broker:   {value: 0.65, source: "ASSUMED: typical per-contract options commission"}
+    # Liquidity: impact sqrt_toth / almgren with ADV = the contract's own causal daily volume (mean of its previous
+    # rows); no volume history / ADV 0 -> rejected 'no_adv'; participation_cap applies (1 lot needs ADV >= 10);
+    # a zero-volume row is not fillable. No expiry fee (cash settlement). Latency unchanged: 1 bar = the next daily row.
+    # Quote fills (INFRA-B-000008, docs/infra/engine.md 'Options: quote fills'): an instrument declared with
+    # `quotes: options_quotes_marks` fills at the Databento OPRA cbbo-1m 09:31 ET `open` sample on the days that table
+    # holds (the purchased SPX monthly cycle days); every other day keeps the proxy above.
+    quote_half_spread_mult: {value: 1.0, source: "ASSUMED 1.0 = the observed NBBO half spread; the judge scales it for the D2 2x/3x legs"}
+    quote_fill:
+      rule: "ref = mid = (bid+ask)/2; half_spread = quote_half_spread_mult * (ask-bid)/2 * multiplier * qty; impact = sqrt_toth / almgren2005 as above on the mid premium (ADV and sigma from the options_daily rows dated before the fill date, impact_sigma_floor applies); fees = fees_per_contract_per_side; price = ref + side*(half_spread+impact)/(qty*multiplier) clipped to [bid, ask] (a buy fills at exactly the ask, a sell at exactly the bid); what does not fit inside the clip ((mult-1) x the spread and all of the impact) is booked as cost_as_cash, so total cost = half_spread + impact + fees"
+      no_bid: "bid = 0: a sell is not fillable (waits like a non-tradable bar, max_wait_bars); a buy fills at the ask"
+      mark: "daily settlement on a quoted day = the 16:15 ET close sample mid (ask/2 when bid = 0, ASSUMED); trade close otherwise"
+      frictionless: "price still at the ask / bid; half_spread = impact = fees = cost_as_cash = 0"
+      source: "Databento OPRA.PILLAR cbbo-1m (consolidated NBBO sampled once per minute), SPX root, 132 cycle days 2020-01-17..2025-06-23 (ledger seq 114)"
+  VIXO:
+    # VIX index options (Cboe Options root VIX; store ids VIXO.VIX.<YYYY-MM-DD>.<C|P>.<strike>, options_eod OptionsDX 16:00 ET bid/ask).
+    # INFRA-B-000010 (costs-1.4.0). COST CLASS ONLY: the engine / OMS / strategies do NOT trade VIXO yet - the tradable
+    # instrument (VIXO ids in the engine parser, settlement = VRO = the futures_daily VX.F.<expiry> final settle on the VX
+    # expiry, multiplier 100, quote fills from options_eod bid/ask) is INFRA-A's separate item (docs/knowledge/F3/killed/F3-000012.md).
+    # Same mechanics as SPXO: half spread per contract = max(half_spread_ticks * tick(premium), half_spread_premium_frac * premium) * 100;
+    # impact sqrt_toth / almgren2005 with ADV = the contract's own causal daily volume (ASSUMED handling as SPXO: no history / ADV 0
+    # -> 'no_adv', participation_cap applies) and the impact_sigma_floor below; fees = fees_per_contract_per_side. Cash settled: no expiry fee.
+    class: vix_index_options
+    match: ["VIXO."]           # prefix match
+    multiplier: 100
+    tick_size: 0.05            # below 3.00 premium
+    tick_size_at_or_above: {price: 3.00, tick: 0.10}
+    tick_size_source: "ASSUMED: Cboe VIX options contract specs, minimum tick 0.05 below 3.00 and 0.10 at or above (as SPX); confirm with https://www.cboe.com/tradable_products/vix/vix_options/specifications/ (penny-interval series would be tighter: the floor is then conservative)"
+    half_spread_ticks:         # floor, in ticks of the premium's tick size; 0.5 tick = half of a one-tick quoted spread
+      rth_open:  {value: 1.0, source: "ASSUMED: wider than mid-day after the 09:30 ET open (no intraday VIX-option quotes in the store)"}
+      rth_mid:   {value: 0.5, source: "ASSUMED: half of a one-tick quoted spread (0.025 pts below 3.00), below the measured 16:00 mean 0.033 pts"}
+      rth_close: {value: 1.0, source: "ASSUMED: wider into the 16:15 ET close, as SPXO"}
+      eth:       {value: 2.0, source: "ASSUMED: GTH book is thinner, as SPXO"}
+    half_spread_premium_frac:  # PROXY: a store measurement on OptionsDX 16:00 ET quotes, applied to every bucket with session scaling
+      rth_open:  {value: 0.13, source: "ASSUMED: measured 0.110 (rth_close) + 0.02, open wider than the 16:00 snapshot"}
+      rth_mid:   {value: 0.11, source: "STORE MEASUREMENT (proxy): OptionsDX options_eod VIXO.VIX.* 16:00 ET quotes, 0.80-0.90 F_parity puts of the next monthly expiry, 164 cycles 2010-23: quoted half spread mean 0.033 pts = 0.110 of mid (mean of per-put ratios; band put mid mean 0.600), docs/knowledge/F3/scripts/f3_000012_volvol_out.md 'Descriptives' (F3-000012 debate 13, snapshot 20163b17e003). Cheap OTM puts only: not calibrated for ATM / calls / > 0.90 F"}
+      rth_close: {value: 0.13, source: "ASSUMED: measured 0.110 at the 16:00 snapshot + 0.02 for fills into the close (as SPXO close > mid)"}
+      eth:       {value: 0.22, source: "ASSUMED: GTH session, 2x the measured 16:00 fraction"}
+    impact_sigma_floor: {value: 0.05, source: "ASSUMED: as SPXO, floor on the premium's own daily return vol (VIX option premia move > 5% a day)"}
+    # Tier rule: Cboe VIX-option customer fee by premium (simple orders, SR-CBOE-2020-011): 0.10 (0.00-0.10), 0.25 (0.11-0.99),
+    # 0.40 (1.00-1.99; 0.45 before the filing), 0.45 (2.00+); complex orders 0.05 / 0.17 / 0.30 / 0.45. The gate is the flat TOP
+    # tier 0.45 (the judge's D2 cost legs scale every fees_*.value linearly, a tiered fee would not): over-charges a 0.60 put by
+    # 0.20 per contract (0.002 pts). VIX index-licence surcharge 0.10 applies to non-customer capacities only: not charged.
+    fees_per_contract_per_side:
+      exchange: {value: 0.45, source: "SOURCED (R-Costs-008, research/2026-11-15-sweep-4/R-Costs-008-cboe-vix-spx-option-fees.md): Cboe Options 'VIX Fees' customer simple-order fee, top tier 0.45 (premium 2.00+), SR-CBOE-2020-011 Form 19b-4 pp. 5-7 and Exhibit 5 p. 42, filed 2020-02-06, https://cdn.cboe.com/resources/regulation/rule_filings/approved/2020/SR-CBOE-2020-011.pdf, retrieved 2026-11-15. Later (2021-25) VIX schedules not read"}
+      clearing: {value: 0.05, source: "ASSUMED: OCC clearing fee per contract (tiered, https://www.theocc.com/company-information/schedule-of-fees) plus the options regulatory fee, as SPXO"}
+      broker:   {value: 0.65, source: "ASSUMED: typical per-contract options commission, as SPXO"}

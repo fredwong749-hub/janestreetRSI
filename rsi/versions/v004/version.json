@@ -1,0 +1,44 @@
+{
+  "id": "v004",
+  "parent": "v002",
+  "title": "Calendar clock for implied variance: weekend and holiday days in the option window take their share of the priced variance",
+  "hypothesis": "v002 reads the option market's view as iv2_cc = w / clock: the ATM total variance w of the nearest expiry divided by the number of NYSE sessions to that expiry. But the straddle prices the variance of the whole calendar window (D 16:00, E], and when that window contains non-session calendar days (a weekend or holiday) part of w is the variance of the overnight gap that absorbs the news arriving while the cash market is closed (French & Roll 1986), plus the calendar-time decay option prices carry over those days (Black 1976 total variance in calendar time). The target rv_rth excludes the gap, so whenever the window holds non-session days v002's per-session IV2 is too high for the next RTH session, by a factor that grows with the share of non-session days in the window: largest for a Friday origin with a Monday expiry (one session, two weekend days), small for a five-session window across a weekend, nil for windows with no weekend or holiday. On explore v002's mean log error ln(rv/h) is about -0.37 on sessions after a weekend vs about -0.13 elsewhere, and the market's own error ln(rv/iv2) carries most of that gap (about -0.62 vs -0.33); HAR's residual history carries little of it point in time. The fix reads the calendar of the option window: iv2_sess = w / (clock + theta * n_off), one parameter theta (the weight of a non-session calendar day relative to a session), fitted on explore at about 0.22, with v002's log-linear weights unchanged. It is a new reading of the option chain's clock, not a re-fit of v002's blend and not v003's evening futures read.",
+  "changes": [
+    {
+      "what": "new read stage iv_clock between implied_var and combine: n_off = calendar days in (D, implied_var.iv_expiry] that are not sessions in ctx.sessions(D); iv2_sess = iv2_cc * clock / (clock + cal_theta * n_off) (cal_theta in params.json, fitted on explore); combine (otherwise v002's code and constants) uses ln iv_clock.iv2_sess in place of ln implied_var.iv2_cc",
+      "problem": "v002 divides the nearest-expiry ATM total variance by sessions only, so the variance the option market prices for weekend/holiday calendar days (the gap they feed and calendar decay) is attributed to the next RTH session: the forecast is too high for sessions after a weekend and for any origin whose option window straddles non-session days",
+      "expected_effect": "h_rth unchanged (identical to v002) when n_off = 0 (about 73 % of explore samples); lower by a factor (clock / (clock + 0.22 n_off))^0.65 otherwise: about -0.23 in logs for a 1-session window across a weekend (Friday origin, Monday expiry), about -0.05 to -0.07 for 4-6-session windows across a weekend, about -0.13 for one holiday day in a 1-session window; never up. QLIKE gain expected on Monday-target (Friday-origin) days in quiet and highvol; event days rarely change (few event next-sessions follow a weekend)",
+      "how_to_check": "iv_clock.n_off, .clock, .iv2_cc, .iv2_sess, .ln_sess_over_cc in the smoke outputs: n_off = 0 exactly when implied_var.iv_expiry lies before the next weekend/holiday, and then iv2_sess == implied_var.iv2_cc and combine.h_rth equals v002's combine.h_rth; n_off >= 2 on Friday origins; ln_sess_over_cc = ln(clock / (clock + cal_theta n_off)) < 0; ln(v004 h_rth / v002 h_rth) = lc_iv (0.646) * ln_sess_over_cc"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "highvol",
+      "quiet"
+    ],
+    "share": 0.25,
+    "direction": "down only, on origins whose nearest option window contains a weekend or holiday (mostly Friday origins: about -20 % for a 1-session window across a weekend, a few % for longer windows); unchanged elsewhere (event days mostly unchanged)"
+  },
+  "smoke_dates": [
+    "2023-10-13",
+    "2018-03-09",
+    "2011-10-28",
+    "2014-01-24",
+    "2020-09-04",
+    "2022-11-23",
+    "2016-07-20",
+    "2019-08-29"
+  ],
+  "created": "2026-11-17",
+  "author": "RSI-ROUND-003",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 4,
+    "new": 1,
+    "pit": 5
+  },
+  "constants_detail": "inherited 4 = v002's lc_a, lc_har, lc_iv, lc_smear (explore-fitted); new 1 = cal_theta (explore-fitted); pit 5 = v001's log-HAR (4 OLS coefficients) + Duan smearing, expanding window, weekly refit (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

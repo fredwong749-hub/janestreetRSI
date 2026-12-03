@@ -1,0 +1,43 @@
+{
+  "id": "v008",
+  "parent": "v006",
+  "title": "Regime-conditional weight of the implied side: on days the harness's high-vol rule holds at D, the IV-vs-HAR weight of v006's combine is shifted by a coefficient fitted point in time (no explore-fitted constant)",
+  "hypothesis": "v006 combines its realised side (HAR-RS) and the option market's next-session variance (IV2) in logs with ONE pair of weights for every day, fitted over all regimes. The option price carries the expected variance plus a variance risk premium, and that premium is not a constant fraction: it grows with the level of variance and of risk aversion (Bollerslev, Tauchen & Zhou 2009 working paper; Bakshi & Kapadia 2003; Pan 2002), and in an elevated regime the persistence of realised variance is better measured by the realised side itself (Corsi HAR cascade). So on high-vol days, when the market prices more variance than HAR does, the pooled weight carries too much of that excess into the forecast; when IV sits near or below HAR it carries too little of the gap. The forecast's log error on high-vol days therefore falls with ln(IV/HAR), while on quiet and event days the pooled weight is about right. The change keeps v006 verbatim and adds one model stage: on days where the harness's own high-vol rule holds at the cutoff (VIX_D above the 80th percentile of its trailing 252 closes, from index_daily), ln h moves by g * (z_D - zbar_high) with z = 2 ln VIX - HAR-RS log forecast, i.e. weight is moved from the implied to the realised side (g < 0) or back, centred on the high-regime mean so the high-regime level is not shifted. g is the interaction coefficient of an expanding-window regression, refit weekly on pairs before each week, of the residual of v006's own pooled combine (v006's weights lc_har and lc_iv kept verbatim, with the VIX close standing in for IV2 because the IV2 history is not available point in time) on [1, high, high * (z - zbar_high)]: it asks directly whether v006's pooled implied-vs-realised weight is wrong on high-vol days (option (i) of the round brief: rule known at the cutoff, weight fitted point in time, nothing fitted on explore). This is neither a re-fit of v002's pooled weights (they are kept verbatim and still apply on every day), nor a calendar, evening or window-shape change.",
+  "changes": [
+    {
+      "what": "new last stage regime_iv_weight (reads ctx.data index_daily VIX): computes the harness high-vol rule for D and for every past session (VIX close above the trailing-252 80th percentile); fits point in time through ctx.fit_cache(refit W) an expanding-window OLS, on pairs before the week, of u_s = ln rv(s+1) - lc_har * hh_s - lc_iv * 2 ln VIX_s (v006's pooled weights from params.json, hh_s the week's HAR-RS fitted log forecast) on [1, high_s, high_s * (z_s - zbar_high)] with z_s = 2 ln VIX_s - hh_s; on high days with IV2 used sets ln h_rth = ln h_v006 + g * (z_D - zbar_high); h_gap unchanged; outputs vix_d, high_d, z_d, fit_g, fit_g_se, fit_zbar_high, fit_n_high, ln_adj, applied, h_v006 (no correction before the history holds 252 high-flagged pairs)",
+      "problem": "v006's combine uses one implied-vs-realised weight on every day; on high-vol days the variance risk premium in the option price is larger and HAR's persistence carries more information, so the pooled weight lets IV's excess over HAR pass into the forecast too strongly when the market prices more than HAR, and too weakly when it prices less",
+      "expected_effect": "on high-vol days only (applied true), the forecast falls relative to v006 when 2 ln VIX - HAR-RS is above its point-in-time high-regime mean and rises when it is below; no change on other days; on average no level shift within the high regime; g fitted point in time is negative",
+      "how_to_check": "regime_iv_weight.applied is true exactly when high_d is true and combine.used_iv; there ln(h_rth / h_v006) = ln_adj = fit_g * (z_d - fit_zbar_high), ln_adj has the opposite sign of z_d - fit_zbar_high (fit_g < 0); on days with high_d false h_rth equals combine.h_rth (v006's); all earlier stage outputs identical to the parent's"
+    }
+  ],
+  "expected_change": {
+    "strata": [
+      "highvol"
+    ],
+    "share": 0.6,
+    "direction": "down on high-vol days where the market's implied variance stands far above HAR (relative to the high-regime norm), up where it stands close to or below HAR; unchanged on days the day-level high-vol rule does not hold (most event and quiet days; the few event/quiet days with a high VIX move by the same rule)"
+  },
+  "smoke_dates": [
+    "2011-08-09",
+    "2016-01-22",
+    "2020-03-03",
+    "2011-09-21",
+    "2011-08-19",
+    "2014-12-31",
+    "2022-11-29",
+    "2021-07-01"
+  ],
+  "created": "2026-11-17",
+  "author": "RSI-ROUND-007",
+  "rules_revision": "H1",
+  "target": "h_rth",
+  "revision": "H1",
+  "constants": {
+    "inherited": 4,
+    "new": 0,
+    "pit": 8
+  },
+  "constants_detail": "inherited 4 = v002's lc_* via v006 (explore-fitted); new 0 (the high-vol rule's 0.8 / 252 are harness stratum rules); pit 8 = v006's HAR-RS (5 OLS coefficients: 1, ln 2RS-, ln 2RS+, weekly, monthly) + Duan smearing, expanding window, weekly refit (the symmetric HAR it also fits is reported only) + g and zbar_high of the weekly point-in-time regime fit (PLAYER-RSI-004 count; rule constants of the exchange / harness label, IV2 and stratum rules and structural integers are not counted)",
+  "stochastic": false
+}

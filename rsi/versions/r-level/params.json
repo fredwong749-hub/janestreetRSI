@@ -1,0 +1,9 @@
+{
+  "_comment": "Written by the harness (python -m eval.rsi.measure params): c = mean(rv_rth / HAR) over the explore zone of the split (benchmarks.build_benchmarks, r_level_c). Do not edit by hand.",
+  "_source": {
+    "split_id": "h1s1",
+    "file": "/home/fredw/quant/ext/rsi-measure-h1s1/benchmarks_h1s1_p0-close_0930.json",
+    "sha256": "0b3e6dc6d532d6acfc1f8934b777a84c78c45574f1c6c7812d436300fb5f053f"
+  },
+  "c": 1.0109322107814607
+}

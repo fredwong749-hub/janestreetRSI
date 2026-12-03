@@ -1,0 +1,8 @@
+{
+  "_comment": "lc_a, lc_har, lc_iv, lc_smear: v002's explore fit, copied verbatim from rsi/versions/v002/params.json (RSI-ROUND-001: OLS of ln rv_rth on [1, fit_har.har_log, ln implied_var.iv2_cc] over the explore zone + Duan smearing). cal_theta: fitted once on the explore zone by RSI-ROUND-003, the single parameter of the new calendar clock, by bounded scalar minimisation of mean QLIKE of rv_rth over the 1202 explore samples of rsi/runs/v002/explore.jsonl (v002's stage outputs: fit_har.har_log, implied_var.iv2_cc, iv_tau, iv_expiry; n_off from the harness NYSE calendar), the lc_* constants held fixed at v002's values.",
+  "lc_a": -0.3473446572941209,
+  "lc_har": 0.3618767587081427,
+  "lc_iv": 0.6456638973273534,
+  "lc_smear": 0.185469846375573,
+  "cal_theta": 0.21739521719385768
+}

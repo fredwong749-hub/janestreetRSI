@@ -1,0 +1,13 @@
+# Rubric D candidate handle (harness-eval docs/rubric_d_player_interface.md §1 + docs/f4_candidate_contract.md §1).
+# INFRA-D-000002: plumbing only, the F4 (ML) candidate scaffold src/strategies/f4_scaffold with toy economics;
+# scored: false, no strategy claim. Copy to <workspace>/CANDIDATE.yaml to score it.
+trial_id: INFRA-D-000002
+family: F4_ml
+scored: false
+strategy: src.strategies.f4_scaffold
+config: configs/backtest_infra_d_toy.yaml   # ES.c.0 bars_1m, 2024-01-02..2024-12-31 (shared with infra_d_toy)
+fits_in_sample: true                         # FIT runs inside every CPCV training path (STRATEGY(train=...))
+exposure: directional
+tail_hedge: null
+intended_size_mult: 1.0
+attribution: delta_one

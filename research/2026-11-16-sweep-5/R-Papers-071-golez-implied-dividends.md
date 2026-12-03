@@ -1,0 +1,10 @@
+note_id: R-Papers-071
+claim: Dividend growth implied by derivative markets (S&P 500 index futures and index options, via the cost-of-carry and put-call-parity relations) reliably forecasts future dividend growth, January 1994 to June 2011. The dividend-price ratio corrected with this implied growth predicts S&P 500 returns substantially better than the plain dividend-price ratio, in-sample and out-of-sample. The plain D/P ratio is a noisy proxy for expected returns because expected dividend growth is time-varying and correlated with expected returns.
+source: Golez, B., "Expected Returns and Dividend Growth Rates Implied by Derivative Markets", Review of Financial Studies 27(3), 2014, 790-822 (DOI 10.1093/rfs/hht131), abstract via https://ideas.repec.org/a/oup/rfinst/v27y2014i3p790-822..html ; CFA Digest summary https://rpc.cfainstitute.org/research/cfa-digest/2014/11/expected-returns-and-dividend-growth-rates-implied-by-derivative-markets-digest-summary . Retrieved 2026-11-16.
+grade: PRIMARY (peer-reviewed; abstract only).
+relevance: beat (d): the full futures-spot basis (F2-000009 / F2-000010 clauses). The F2-000010 debate cited "Golez 2014" as UNVERIFIED method precedent; this note verifies the paper's claim at the abstract level.
+usable_as: 证伪证据 design + 仅背景:
+* Expected dividends move over time and are visible in futures/options prices. So a basis built with a NAIVE expected-dividend proxy (trailing or realised) mixes the liquidity-demand state of Hazelkorn-Moskowitz-Vasudevan (R-Papers-006) with dividend-expectation error.
+* That error is slow-moving, so it would show up as the "persistent component" the HMV mechanism needs.
+* The basis card in this sweep (README rank 1) therefore carries a pre-registered decomposition line: the basis with a point-in-time trailing-dividend proxy vs the same basis with the option-implied r − q (F2-000010 helper, owned 2010-2023), and their correlation.
+* Realised future dividends (perfect foresight) are a diagnostic only. In any tradable state they would be look-ahead (B3 leakage).

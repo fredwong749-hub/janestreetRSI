@@ -1,0 +1,11 @@
+# Rubric D candidate handle (docs/rubric_d_player_interface.md §1, judge side). INFRA-D-000001: plumbing only,
+# the toy rules wrapped in the candidate contract; scored: false, no strategy claim.
+trial_id: INFRA-D-000001
+family: INFRA-D
+strategy: src.strategies.infra_d_toy
+config: configs/backtest_infra_d_toy.yaml
+fits_in_sample: false
+exposure: directional
+tail_hedge: null
+intended_size_mult: 1.0
+attribution: delta_one

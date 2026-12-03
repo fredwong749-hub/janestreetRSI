@@ -1,0 +1,11 @@
+{
+  "_comment": "Written by the harness (python -m eval.rsi.measure params): w, k = the explore-QLIKE-optimal grid point of (w HAR + (1 - w) IV2_rth) k^event, phi = the explore overnight share sum gap2 / sum (gap2 + rv_rth) with IV2_rth = (1 - phi) IV2_cc (benchmarks.build_benchmarks: r_bar_w, r_bar_k, overnight_share_phi). Do not edit by hand.",
+  "_source": {
+    "split_id": "h1s1",
+    "file": "/home/fredw/quant/ext/rsi-measure-h1s1/benchmarks_h1s1_p0-close_0930.json",
+    "sha256": "0b3e6dc6d532d6acfc1f8934b777a84c78c45574f1c6c7812d436300fb5f053f"
+  },
+  "w": 0.6,
+  "k": 1.0,
+  "phi": 0.35240449496173387
+}

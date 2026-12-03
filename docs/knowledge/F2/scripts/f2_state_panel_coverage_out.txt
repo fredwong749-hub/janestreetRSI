@@ -1,0 +1,28 @@
+  out["asof_date"] = pd.Series(np.where(ok, x["asof_date"].to_numpy()[np.clip(i, 0, len(x) - 1)], np.datetime64("NaT")), index=out.index)
+  out["avail_ts"] = pd.Series(np.where(ok, a[np.clip(i, 0, len(x) - 1)], np.datetime64("NaT")), index=out.index)
+  out["asof_date"] = pd.Series(np.where(ok, x["asof_date"].to_numpy()[np.clip(i, 0, len(x) - 1)], np.datetime64("NaT")), index=out.index)
+  out["avail_ts"] = pd.Series(np.where(ok, a[np.clip(i, 0, len(x) - 1)], np.datetime64("NaT")), index=out.index)
+days 4401 2008-01-02 2025-06-30 6s maxrss GB 5.29
+
+== macro_surprises MPS.FOMC coverage
+rows in the ES window 115 scheduled 108 unscheduled 7 last scheduled 2023-12-13 vintage ['frbsf-2024-10-11 (FOMC (update 2023) sheet; change log: 2022-04-28 initial release, 2022-05-09, 2022-08-15 de-meaned PCA, 2024-10-11 update 2020-2023)']
+announcement minutes (scheduled): {750: 8, 840: 86, 855: 14}  available_ts ET minute: {900: 108}
+calendar_scheduled flag on the scheduled rows: {True: 108}
+decision days with a surprise on the NYSE panel 108 ; exact-zero mps 0 ; mps_orth null 6 ; ff1 null 0 ; sp500_emini null 0
+  sign counts: mps > 0 (contractionary) 79  mps < 0 (expansionary) 29  by era: {'2010-15': (32, 13), '2016-19': (21, 11), '2020-23': (26, 5)}
+  |mps| quantiles {0.25: 0.0058, 0.5: 0.0156, 0.75: 0.0291}  pre-2010 scheduled |mps| quantiles {0.25: 0.011, 0.5: 0.0233, 0.75: 0.0533}
+  missing es_o1501 fill on decision days 0  labels {901.0: 108}  early close 0  es_rth_n == 0 0  roll-in day 0
+  day +15 exists for every decision: True ; decisions whose +15 window spans a vendor roll-in: 39 ; windows overlapping the next decision (<= 15 NYSE days apart): 0
+  missing es_c1559 inside the +1..+15 windows: 43 (expiry Fridays carried, as in debate 7)
+  unscheduled statement days in the window: ['2019-10-11', '2020-03-03', '2020-03-19', '2020-03-23', '2020-03-31', '2020-08-27']
+  NYSE days after the last surprise (flat by construction): 385
+
+== positioning_weekly coverage
+CFTC.ES 994 2006-06-13 .. 2025-06-24 ; avail weekday counts {0: 71, 4: 923} ; avail ET minute {930: 994} ; delay days p50/max 3.81 81.81
+CFTC.ES_CONS 785 2010-06-15 .. 2025-06-24 ; avail weekday counts {0: 55, 4: 730} ; avail ET minute {930: 785} ; delay days p50/max 3.81 81.81
+CFTC.VX 953 2006-08-29 .. 2025-06-24 ; avail weekday counts {0: 65, 4: 888} ; avail ET minute {930: 953} ; delay days p50/max 3.81 81.81
+CFTC.ES rows 2010-06..:  787 ; avail_date on a NYSE day: 771 ; es_o1531 present on those days: 701 ; early-close release days: 0
+  net/OI describe: {'dealer': {'mean': -0.143, 'std': 0.114, 'min': -0.444, 'max': 0.158}, 'asset_mgr': {'mean': 0.261, 'std': 0.095, 'min': 0.051, 'max': 0.522}, 'lev_money': {'mean': -0.106, 'std': 0.053, 'min': -0.255, 'max': 0.053}}
+  self-test row asof 2012-05-01 avail 2012-05-04 19:30:00+00:00: visible at Wed 16:00 ET -> asof 2012-04-24 (must be the PREVIOUS week); visible at avail_ts -> asof 2012-05-01 (must be this row)
+  weeks per year with a release: {2010: 30, 2011: 53, 2012: 52, 2013: 52, 2014: 52, 2015: 52, 2016: 53, 2017: 52, 2018: 51, 2019: 53, 2020: 52, 2021: 52, 2022: 53, 2023: 52, 2024: 52, 2025: 26}
+maxrss GB 5.29 6s

@@ -1,0 +1,10 @@
+{
+  "_comment": "v005 (parent v002). lc_har and lc_iv are v002's values verbatim (v002/params.json). lc_a, lc_clock1 and lc_smear fitted once on the explore zone by RSI-ROUND-004 from the parent's explore run (rsi/runs/v002/explore.jsonl): OLS of [ln rv_rth - lc_har * fit_har.har_log - lc_iv * ln implied_var.iv2_cc] on [1, 1(implied_var.iv_tau == 1)] over the 1194 explore samples with a finite IV2 (8 no_chain samples excluded); lc_smear = ln mean exp(OLS residual) (Duan 1983 smearing). 'bias' is absent as in v001/v002. v002_lc_a / v002_lc_smear are v002's lc_a / lc_smear verbatim, used only to report the parent's forecast h_v002 and clock_shift in the combine output.",
+  "lc_a": -0.2580334180035028,
+  "lc_har": 0.3618767587081427,
+  "lc_iv": 0.6456638973273534,
+  "lc_clock1": -0.1768451404859036,
+  "lc_smear": 0.17995159235959843,
+  "v002_lc_a": -0.3473446572941209,
+  "v002_lc_smear": 0.185469846375573
+}

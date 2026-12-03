@@ -1,0 +1,70 @@
+{
+ "ts": "2026-11-14T15:36:45+00:00",
+ "judge_root": "/home/fredw/quant/harness-eval",
+ "workspace": "/home/fredw/quant/quant-vol-rsi",
+ "argv": [
+  "/home/fredw/quant/harness-eval/eval/run.py",
+  "--component",
+  "B",
+  "--only",
+  "B13",
+  "--workspace",
+  "/home/fredw/quant/quant-vol-rsi",
+  "--json",
+  "/tmp/harness-gates/master_9fe1b49_B13_frozen98e192a.json"
+ ],
+ "filtered": [
+  "B13"
+ ],
+ "components": {
+  "B": {
+   "title": "Backtest Infra",
+   "version": "2.1",
+   "pass": 1,
+   "total": 1,
+   "scored_total": 1,
+   "not_implemented": 0,
+   "full_marks": false,
+   "filtered": [
+    "B13"
+   ],
+   "items": [
+    {
+     "id": "B13",
+     "title": "引擎覆盖率 + 账目守恒 property 测试（Σ成交=Δ仓位、PnL=现金Δ−费用）",
+     "threshold": "覆盖 ≥90%；随机运行 100% 守恒",
+     "status": "PASS",
+     "detail": "1341 tests, src/backtest coverage 95.7%, property tests present",
+     "metrics": {
+      "tests_passed": 1341,
+      "coverage_src_backtest": 0.957
+     },
+     "scored": true,
+     "elapsed_s": 1548.93,
+     "peak_rss_mb": 162.8,
+     "judge_rss_mb": 162.8,
+     "player_rss_mb": 0.0
+    }
+   ],
+   "peak_rss_mb": 162.8,
+   "peak_rss_budget_mb": 8192
+  }
+ },
+ "evaluator": "VERIFIED",
+ "ledger": {
+  "path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "canonical": true,
+  "canonical_path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "ok": true,
+  "n_records": 139,
+  "head_seq": 138,
+  "head_hash": "1cba383a4b1475f39dc9f5e95dc5eed74461c84613c39c74aeeb1d509a2d9fc3",
+  "error": "",
+  "line_no": 0,
+  "head_check": "head ok (mirror seq 138, current seq 138)",
+  "n_total": 0,
+  "n_by_family": {},
+  "append_only": true,
+  "append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+ }
+}

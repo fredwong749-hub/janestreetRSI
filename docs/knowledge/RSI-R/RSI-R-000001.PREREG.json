@@ -1,0 +1,67 @@
+{
+ "trial_id": "RSI-R-000001",
+ "family": "RSI-R",
+ "kind": "prereg",
+ "scored": true,
+ "task": "RSI-MONET-001 (H1.1 rule 8; AUDIT-RSI-001 proposal 8)",
+ "hypothesis": "Champion v006's information gain over IV2 (gate d_iv2 0.03 QLIKE) is monetisable on EOD data at costs-1.4.0: a one-day delta-hedged SPX ATM straddle, short when v006's next-session RTH variance forecast is far below (1-phi) IV2 and long when far above, earns a positive net Sharpe that passes Rubric D. Prior: negative (AUDIT-RSI-001 proposal 8; P1 straddle family closed on EOD costs).",
+ "single_change": "First realisation of the RSI inner-loop champion: v006 (verbatim pipeline, params) run point in time at the 16:00 ET trading cutoff through a real-data ctx adapter; signal s = ln h_rth - ln((1-phi) IV2_cc) on the D-1 chain; one rule, three preregistered k.",
+ "mechanism": "A delta-hedged ATM straddle held one day earns about 0.5 Gamma S^2 (realised - implied variance). v006 forecasts rv_rth(D+1) better than IV2 (QLIKE), so trading the sign of ln(h/IV2_rth) beyond a threshold should collect the variance the market misprices; at k from the explore zone the book is short straddles only (s < 0 on 95 % of explore dates: variance risk premium).",
+ "counterparty": "SPX option market makers and hedgers on the near-dated monthly ATM straddle: the buyers of short-dated index protection who pay the variance risk premium (short side; long side never triggers at the preregistered k).",
+ "rules": "docs/knowledge/RSI-R/RSI-R-000001.md section 'Exact rules (engine, scored)' and docs/decisions/2026-11-17-rsi-monet-001.md R1-R11: decision at the scheduled NYSE close of D; s from v006 at that cutoff (D-1 chain); s > k long / s < -k short the SPX AM monthly ATM straddle (nearest expiry with AM clock >= 1, strike of the 3 nearest causal-universe strikes with ADV >= qty/0.10), 5 straddles at size_mult 1, netted daily re-target, ES.c.0 Black-delta hedge tag delta_hedge; run 2020-01-02..2023-12-29.",
+ "k_by_quantile": {
+  "0.5": 0.2416438474615985,
+  "0.75": 0.3328782227033322,
+  "0.9": 0.4358178586714903
+ },
+ "k_source": "docs/knowledge/RSI-R/explore_s.json (h1s1 explore zone, 1194 finite of 1202 dates, |s| quantiles at the trading cutoff; no labels, no PnL)",
+ "grid": [
+  {
+   "k_quantile": 0.75,
+   "size": 5
+  },
+  {
+   "k_quantile": 0.5,
+   "size": 5
+  },
+  {
+   "k_quantile": 0.9,
+   "size": 5
+  }
+ ],
+ "n_configs": 3,
+ "trial_budget": 3,
+ "expected_gates": "D1 PASS if registered; D2-D7 FAIL on merit expected (net Sharpe at proxy costs; CPCV degenerate, fits_in_sample false); D8 not run (human lockbox); D9 FAIL expected (short_vol, no tail hedge); D10/D11 on merit; D12 PASS (options-rule reconciliation); D13 PASS (not triggered).",
+ "cost_version": "costs-1.4.0",
+ "thresholds": "D v2.2",
+ "strategy": "src.strategies.rsi_monet_v006",
+ "run_config": "configs/backtest_rsi_monet_v006.yaml",
+ "snapshot_id": "0cd7bc2ce8551492551d64275733b4917ee3560b13ac86c1a4ddfdbe905ff4eb",
+ "code_sha": "0223ee2",
+ "config_hash": "ab73325d17690c93529c99e5a034b8ec6b5b79035c78e4d8c7aa16c95de5f003",
+ "files_sha256": {
+  "src/strategies/rsi_monet_v006/__init__.py": "2064d209b8d2c7d0720a1bfec49062c072f07002b0511b37c29b3a7140b6861a",
+  "src/strategies/rsi_monet_v006/ctx_adapter.py": "26c6c43b3ebcd6d4800947624137cc21e07852a45112b5886bb874475c0469c5",
+  "src/strategies/rsi_monet_v006/strategy.py": "e123f590a473940cae2e5b997f267696e8f6bf2db05ccbea45c15c20c28571ed",
+  "src/strategies/rsi_monet_v006/v006_pipeline.py": "e671d44a9a976a6322a157a18ab5ef7ab4dd504b254984498128854624e27017",
+  "configs/backtest_rsi_monet_v006.yaml": "ab73325d17690c93529c99e5a034b8ec6b5b79035c78e4d8c7aa16c95de5f003"
+ },
+ "tree_sha256": "c548c9b95e3058b7102eee0c72edea3114ca44161b9cb3ab9fbdd93e2b2be026",
+ "tree_sha256_cmd": "cd ~/quant/harness-eval-dev && uv run --frozen --no-sync python -m eval.tree_digest <worktree> --scope scored --config configs/backtest_rsi_monet_v006.yaml --strategy src/strategies/rsi_monet_v006",
+ "fits_in_sample": false,
+ "exposure": "short_vol",
+ "tail_hedge": null,
+ "intended_size_mult": 1.0,
+ "attribution": "delta_one",
+ "data_window": "2020-01-02..2023-12-29 (options_daily SPX root from 2020-01 x options_eod to 2023-12-29); contains h1s1 explore dates (v006 lc_* fitted there), split reported unscored",
+ "deviations_from_brief": "R2: the frozen engine trades options only on options_daily trade prints (SPX AM monthlies, next daily row's open), never at an options_eod 16:00 mid; the brief's EOD-mid SPX/SPXW version is an unscored off-engine diagnostic. See the decisions file.",
+ "diagnostics_unscored": [
+  "gross/net SR, cost anatomy, 0x and 2x cost series",
+  "hit rate and mean PnL by |s| bucket",
+  "explore vs non-explore split",
+  "EOD-mid off-engine version 2020-2023 and 2010-2023 + unconditional short baseline"
+ ],
+ "pnl_seen_before_prereg": false,
+ "rulings": "docs/decisions/2026-11-17-rsi-monet-001.md",
+ "card": "docs/knowledge/RSI-R/RSI-R-000001.md"
+}

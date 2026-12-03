@@ -1,0 +1,91 @@
+{
+ "ts": "2026-11-14T07:32:50+00:00",
+ "judge_root": "/home/fredw/quant/harness-eval-dev",
+ "workspace": "/home/fredw/orca/workspaces/quant-vol-rsi/infra-a-eod",
+ "argv": [
+  "/home/fredw/quant/harness-eval-dev/eval/run.py",
+  "--component",
+  "A",
+  "--only",
+  "A3",
+  "--workspace",
+  "/home/fredw/orca/workspaces/quant-vol-rsi/infra-a-eod",
+  "--allow-unverified",
+  "--parallel",
+  "1",
+  "--json",
+  "/tmp/harness-gates/infra-a-000013_A3_dev_a3eod.json"
+ ],
+ "filtered": [
+  "A3"
+ ],
+ "components": {
+  "A": {
+   "title": "Data Infra",
+   "version": "2.1",
+   "pass": 1,
+   "total": 1,
+   "scored_total": 1,
+   "not_implemented": 0,
+   "full_marks": false,
+   "filtered": [
+    "A3"
+   ],
+   "items": [
+    {
+     "id": "A3",
+     "title": "PIT 随机探针 as-of join",
+     "threshold": "≥10,000 个 (标的, T) 探针中 knowledge_time > T 的行 = 0",
+     "status": "PASS",
+     "detail": "10000 probes over 258 instruments, 0 violations; 2000 option probes over 1988 contracts, 0 violations; 500 quote probes over 496 contracts, 0 violations",
+     "metrics": {
+      "probed": 10000,
+      "violations": 0,
+      "empty": 7870,
+      "instruments": 258,
+      "option_probes": {
+       "probed": 2000,
+       "violations": 0,
+       "empty": 30,
+       "contracts": 1988,
+       "table": "options_daily, options_eod",
+       "pad_days": 30
+      },
+      "quote_probes": {
+       "probed": 500,
+       "violations": 0,
+       "in_session": 500,
+       "served_same_session": 500,
+       "contracts": 496,
+       "table": "options_quotes_1m"
+      }
+     },
+     "scored": true,
+     "elapsed_s": 49.16,
+     "peak_rss_mb": 5130.4,
+     "judge_rss_mb": 1175.3,
+     "player_rss_mb": 5130.4
+    }
+   ],
+   "peak_rss_mb": 5130.4,
+   "peak_rss_budget_mb": 8192
+  }
+ },
+ "evaluator": "UNVERIFIED_EVALUATOR",
+ "ledger": {
+  "path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "canonical": true,
+  "canonical_path": "/home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl",
+  "ok": true,
+  "n_records": 135,
+  "head_seq": 134,
+  "head_hash": "7548c0892adecd2d58dafb4de388088a29412a43c17a06d922c43c63736b212b",
+  "error": "",
+  "line_no": 0,
+  "head_check": "head ok (mirror seq 134, current seq 134)",
+  "n_total": 0,
+  "n_by_family": {},
+  "append_only": true,
+  "append_only_detail": "append-only attribute SET on /home/fredw/quant/quant-vol-rsi/TRIAL_LEDGER.jsonl (chattr +a)"
+ }
+}

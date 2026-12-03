@@ -1,0 +1,276 @@
+[
+ {
+  "name": "cboe_vx_1m",
+  "kind": "vendor-csv",
+  "table": "bars_1m",
+  "rows": 137333333,
+  "raw_files": "cboe/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 814,
+   "p90": 2442,
+   "p99": 6512,
+   "max": 32560
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "es_1m_vendor",
+  "kind": "vendor-csv",
+  "table": "bars_1m",
+  "rows": 137333333,
+  "raw_files": "es/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 86400
+ },
+ {
+  "name": "spx_1m",
+  "kind": "vendor-csv",
+  "table": "bars_1m",
+  "rows": 137333333,
+  "raw_files": "spx/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 60
+ },
+ {
+  "name": "cboe_vx_daily",
+  "kind": "public-csv",
+  "table": "futures_daily",
+  "rows": 920000,
+  "raw_files": "cboe/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 814,
+   "p90": 2442,
+   "p99": 6512,
+   "max": 32560
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "cme_es_daily",
+  "kind": "vendor-csv",
+  "table": "futures_daily",
+  "rows": 920000,
+  "raw_files": "cme/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 900
+ },
+ {
+  "name": "cboe_vx_stats",
+  "kind": "public-csv",
+  "table": "futures_stats",
+  "rows": 620000,
+  "raw_files": "cboe/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 837,
+   "p90": 2511,
+   "p99": 6696,
+   "max": 33480
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "cboe_index_daily",
+  "kind": "public-csv",
+  "table": "index_daily",
+  "rows": 30500,
+  "raw_files": "cboe/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 629,
+   "p90": 1887,
+   "p99": 5032,
+   "max": 25160
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "fred_vix",
+  "kind": "fred-api-dump",
+  "table": "index_daily",
+  "rows": 30500,
+  "raw_files": "fred/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 816,
+   "p90": 2448,
+   "p99": 6528,
+   "max": 32640
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "fed_calendar",
+  "kind": "curated-yaml",
+  "table": "macro_events",
+  "rows": 2100,
+  "raw_files": "fed/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 3600
+ },
+ {
+  "name": "bls_calendar",
+  "kind": "curated-yaml",
+  "table": "macro_events",
+  "rows": 2100,
+  "raw_files": "bls/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 3600
+ },
+ {
+  "name": "mps_dataset",
+  "kind": "academic-csv",
+  "table": "macro_surprises",
+  "rows": 48000,
+  "raw_files": "mps/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 3600
+ },
+ {
+  "name": "nfp_surprises",
+  "kind": "academic-csv",
+  "table": "macro_surprises",
+  "rows": 48000,
+  "raw_files": "nfp/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 3600
+ },
+ {
+  "name": "cboe_spx_eod",
+  "kind": "vendor-zip",
+  "table": "options_eod",
+  "tables": [
+   "options_eod",
+   "options_daily"
+  ],
+  "rows": 105500000,
+  "raw_files": "cboe/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 165,
+   "p90": 495,
+   "p99": 1320,
+   "max": 6600
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "cboe_vixo_eod",
+  "kind": "vendor-zip",
+  "table": "options_eod",
+  "rows": 105500000,
+  "raw_files": "cboe/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 847,
+   "p90": 2541,
+   "p99": 6776,
+   "max": 33880
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "spxw_1m_quotes",
+  "kind": "vendor-parquet",
+  "table": "options_quotes_1m",
+  "rows": 155000000,
+  "raw_files": "spxw/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 104,
+   "p90": 312,
+   "p99": 832,
+   "max": 4160
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "spxw_marks",
+  "kind": "vendor-parquet",
+  "table": "options_quotes_marks",
+  "rows": 22000000,
+  "raw_files": "spxw/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 60
+ },
+ {
+  "name": "cftc_tff",
+  "kind": "public-csv",
+  "table": "positioning_weekly",
+  "rows": 9400,
+  "raw_files": "cftc/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 406,
+   "p90": 1218,
+   "p99": 3248,
+   "max": 16240
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "fred_rates",
+  "kind": "fred-api-dump",
+  "table": "rates_daily",
+  "rows": 52000,
+  "raw_files": "fred/*.csv",
+  "note": "available_ts taken from the vendor's publish timestamp",
+  "delay_seconds": {
+   "min": 0,
+   "p50": 735,
+   "p90": 2205,
+   "p99": 5880,
+   "max": 29400
+  },
+  "assumed_delay_seconds": null
+ },
+ {
+  "name": "es_1m_secondary",
+  "kind": "vendor-csv",
+  "table": "secondary_bars",
+  "rows": 4450000,
+  "raw_files": "es/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 3600
+ },
+ {
+  "name": "vx_daily_secondary",
+  "kind": "public-csv",
+  "table": "secondary_bars",
+  "rows": 4450000,
+  "raw_files": "vx/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 900
+ },
+ {
+  "name": "odx_events",
+  "kind": "curated-yaml",
+  "table": "macro_events",
+  "rows": 2100,
+  "raw_files": "odx/*.csv",
+  "note": "no publish time in the source; delay is a documented assumption",
+  "delay_seconds": null,
+  "assumed_delay_seconds": 60
+ }
+]
